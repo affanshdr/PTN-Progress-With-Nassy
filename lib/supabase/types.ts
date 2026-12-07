@@ -193,3 +193,14 @@ export interface CoinPackageOption {
   badge?: string;
   description: string;
 }
+
+export type CommunityTopic = "Umum" | SnbtSubtestCode;
+
+export interface CommunityPost {
+  id: string;
+  user_id: string;
+  parent_id: string | null;
+  topic: CommunityTopic;
+  content: string;
+  created_at: string;
+}

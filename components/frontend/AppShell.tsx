@@ -44,8 +44,8 @@ const topNavItems: readonly TopNavItem[] = [
     children: [
       {
         href: "/komunitas",
-        label: "Komunitas Pejuang",
-        desc: "Lihat target PTN dan progres belajar teman seperjuangan",
+        label: "Komunitas & Diskusi",
+        desc: "Tanya jawab soal dan diskusi bareng pejuang SNBT",
       },
       {
         href: "/peringkat",
@@ -189,7 +189,7 @@ function MobileMenuDrawer({
     { href: "/bank-soal", label: "Materi (7 Subtes)" },
     { href: "/tryout", label: "Tryout Mingguan" },
     { href: "/live-class", label: "Live Class" },
-    { href: "/komunitas", label: "Komunitas Pejuang" },
+    { href: "/komunitas", label: "Komunitas & Diskusi" },
     { href: "/peringkat", label: "Leaderboard & Peringkat" },
     { href: "/progres", label: "Catatan Progres" },
     { href: "/coin", label: "Dompet Coin" },
