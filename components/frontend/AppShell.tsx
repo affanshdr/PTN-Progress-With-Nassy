@@ -357,7 +357,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Skilvul-style Top Navbar: Left Logo | Center Features | Right Coin & User Button */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] w-[min(1160px,92%)] items-center justify-between gap-2 sm:h-[72px] sm:gap-3 lg:gap-4">
-          <Link href="/dashboard" className="min-w-0 lg:shrink-0">
+          <Link
+            href="/dashboard"
+            className="flex min-w-0 shrink overflow-hidden lg:shrink-0"
+          >
             <NassyLogo compact />
           </Link>
 

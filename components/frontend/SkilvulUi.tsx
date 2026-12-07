@@ -38,7 +38,7 @@ export function NassyLogo({
   light?: boolean;
 }) {
   return (
-    <span className="inline-flex min-w-0 items-center gap-2 sm:gap-2.5">
+    <span className="flex max-w-full min-w-0 items-center gap-2 overflow-hidden sm:gap-2.5">
       <span
         className={`relative shrink-0 ${
           compact ? "h-9 w-9" : "h-10 w-10"
