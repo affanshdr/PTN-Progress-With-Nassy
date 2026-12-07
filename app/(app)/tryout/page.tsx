@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { formatDateTimeId } from "@/lib/progress-utils";
+import { COIN_PRICING, formatDateTimeId } from "@/lib/progress-utils";
 import { getSupabaseClient, isSupabaseBrowserConfigured } from "@/lib/supabase/client";
 import { getErrorMessage, isMissingSchemaError } from "@/lib/supabase/errors";
 import type { TryoutCatalogItem } from "@/lib/supabase/types";
 import { useNassy } from "@/components/frontend/NassyProvider";
-import { WorkspaceHeroBanner } from "@/components/frontend/SkilvulUi";
+import {
+  PromoCoinLabel,
+  WorkspaceHeroBanner,
+} from "@/components/frontend/SkilvulUi";
 
 export default function TryoutPage() {
   const {
@@ -91,10 +94,17 @@ export default function TryoutPage() {
       }
       await refreshWallet();
       setReloadNonce((prev) => prev + 1);
+      const paid =
+        payload.coins_paid ??
+        (COIN_PRICING.IS_EXHIBITION_PROMO
+          ? COIN_PRICING.TRYOUT_PROMO_COST
+          : confirmTarget.coin_cost);
       showToast(
         payload.already_unlocked
           ? "Kamu sudah terdaftar di Tryout ini."
-          : `Berhasil membuka Tryout (-${payload.coins_paid ?? confirmTarget.coin_cost} Coin)!`,
+          : paid === 0
+            ? "Berhasil membuka Tryout (Promo 0 Coin)!"
+            : `Berhasil membuka Tryout (-${paid} Coin)!`,
       );
       setConfirmTarget(null);
     } catch (error) {
@@ -205,6 +215,13 @@ export default function TryoutPage() {
             const isUpcoming = nowMs > 0 && nowMs < startsAt;
             const isEnded = nowMs > 0 && nowMs > endsAt;
             const isOpenNow = !isUpcoming && !isEnded;
+            const regularCost =
+              item.coin_cost > 0
+                ? item.coin_cost
+                : COIN_PRICING.TRYOUT_WEEKLY_COST;
+            const effectiveCost = COIN_PRICING.IS_EXHIBITION_PROMO
+              ? COIN_PRICING.TRYOUT_PROMO_COST
+              : item.coin_cost;
 
             return (
               <article
@@ -234,8 +251,18 @@ export default function TryoutPage() {
                         Periode Berakhir
                       </span>
                     ) : (
-                      <span className="rounded-full bg-[#fff8e1] px-3 py-1 text-xs font-extrabold text-[#8a5300]">
-                        🪙 {item.coin_cost} Coin
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+                          effectiveCost < regularCost
+                            ? "bg-[#ecfdf3] text-[#147a4b]"
+                            : "bg-[#fff8e1] text-[#8a5300]"
+                        }`}
+                      >
+                        🪙{" "}
+                        <PromoCoinLabel
+                          regularCost={regularCost}
+                          promoCost={effectiveCost}
+                        />
                       </span>
                     )}
                   </div>
@@ -312,7 +339,13 @@ export default function TryoutPage() {
                       onClick={() => setConfirmTarget(item)}
                       className="w-full cursor-pointer rounded-[10px] bg-[var(--navy)] px-4 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5"
                     >
-                      Daftar & Buka Tryout ({item.coin_cost} Coin)
+                      Daftar &amp; Buka Tryout (
+                      <PromoCoinLabel
+                        regularCost={regularCost}
+                        promoCost={effectiveCost}
+                        strikeClassName="line-through opacity-65"
+                      />
+                      )
                     </button>
                   )}
                 </div>
@@ -323,7 +356,16 @@ export default function TryoutPage() {
       )}
 
       {/* Confirmation Dialog for Tryout Unlock */}
-      {confirmTarget ? (
+      {confirmTarget ? (() => {
+        const confirmRegularCost =
+          confirmTarget.coin_cost > 0
+            ? confirmTarget.coin_cost
+            : COIN_PRICING.TRYOUT_WEEKLY_COST;
+        const confirmEffectiveCost = COIN_PRICING.IS_EXHIBITION_PROMO
+          ? COIN_PRICING.TRYOUT_PROMO_COST
+          : confirmTarget.coin_cost;
+
+        return (
         <div
           role="dialog"
           aria-modal="true"
@@ -351,25 +393,34 @@ export default function TryoutPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-[var(--muted)]">Biaya Tryout</span>
-                <span className="font-bold text-[#b45309]">
-                  -{confirmTarget.coin_cost} Coin
+                <span
+                  className={`font-bold ${
+                    confirmEffectiveCost < confirmRegularCost
+                      ? "text-[#147a4b]"
+                      : "text-[#b45309]"
+                  }`}
+                >
+                  <PromoCoinLabel
+                    regularCost={confirmRegularCost}
+                    promoCost={confirmEffectiveCost}
+                  />
                 </span>
               </div>
               <div className="flex justify-between border-t border-[var(--border)] pt-2">
                 <span className="font-bold text-[var(--ink)]">Sisa Saldo</span>
                 <span
                   className={`font-extrabold ${
-                    coinBalance >= confirmTarget.coin_cost
+                    coinBalance >= confirmEffectiveCost
                       ? "text-[#147a4b]"
                       : "text-[#d92d20]"
                   }`}
                 >
-                  🪙 {coinBalance - confirmTarget.coin_cost} Coin
+                  🪙 {coinBalance - confirmEffectiveCost} Coin
                 </span>
               </div>
             </div>
 
-            {coinBalance < confirmTarget.coin_cost ? (
+            {coinBalance < confirmEffectiveCost ? (
               <div className="mt-4 rounded-xl border border-[#ffd4d4] bg-[#fff1f1] p-3 text-xs font-medium text-[#a52b36]">
                 Saldo Coin kamu belum cukup. Isi ulang Coin terlebih dahulu
                 untuk mendaftar Tryout ini.
@@ -386,7 +437,7 @@ export default function TryoutPage() {
                 Batal
               </button>
 
-              {coinBalance < confirmTarget.coin_cost ? (
+              {coinBalance < confirmEffectiveCost ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -404,15 +455,26 @@ export default function TryoutPage() {
                   onClick={() => void handleConfirmUnlock()}
                   className="w-full cursor-pointer rounded-[10px] bg-[var(--navy)] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60 sm:w-auto"
                 >
-                  {isUnlocking
-                    ? "Memproses..."
-                    : `Bayar ${confirmTarget.coin_cost} Coin & Buka`}
+                  {isUnlocking ? (
+                    "Memproses..."
+                  ) : (
+                    <>
+                      {confirmEffectiveCost === 0 ? "Buka Gratis (" : "Bayar "}
+                      <PromoCoinLabel
+                        regularCost={confirmRegularCost}
+                        promoCost={confirmEffectiveCost}
+                        strikeClassName="line-through opacity-65"
+                      />
+                      {confirmEffectiveCost === 0 ? ")" : " & Buka"}
+                    </>
+                  )}
                 </button>
               )}
             </div>
           </div>
         </div>
-      ) : null}
+        );
+      })() : null}
     </div>
   );
 }

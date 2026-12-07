@@ -90,8 +90,11 @@ export const CLASS_OPTIONS = [
 export const COIN_PRICING = {
   WELCOME_BONUS: 100,
   LIVECLASS_MONTHLY_COST: 100,
+  LIVECLASS_PROMO_COST: 0,
   LIVECLASS_DURATION_DAYS: 30,
   TRYOUT_WEEKLY_COST: 25,
+  TRYOUT_PROMO_COST: 0,
+  IS_EXHIBITION_PROMO: true,
 } as const;
 
 export const COIN_PACKAGES: readonly CoinPackageOption[] = [

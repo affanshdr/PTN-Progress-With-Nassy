@@ -16,7 +16,10 @@ import {
 import type { SnbtSubtestCode } from "@/lib/supabase/types";
 import { useNassy } from "@/components/frontend/NassyProvider";
 import { ProgressFeedList } from "@/components/frontend/ProgressFeedList";
-import { SubtestThumbnail } from "@/components/frontend/SkilvulUi";
+import {
+  PromoCoinLabel,
+  SubtestThumbnail,
+} from "@/components/frontend/SkilvulUi";
 
 export default function DashboardPage() {
   const {
@@ -209,7 +212,17 @@ export default function DashboardPage() {
                     Tryout Mingguan
                   </div>
                   <div className="text-xs text-[var(--muted)]">
-                    Simulasi berwaktu ({COIN_PRICING.TRYOUT_WEEKLY_COST} Coin)
+                    Simulasi berwaktu (
+                    <PromoCoinLabel
+                      regularCost={COIN_PRICING.TRYOUT_WEEKLY_COST}
+                      promoCost={
+                        COIN_PRICING.IS_EXHIBITION_PROMO
+                          ? COIN_PRICING.TRYOUT_PROMO_COST
+                          : COIN_PRICING.TRYOUT_WEEKLY_COST
+                      }
+                      promoClassName="font-bold text-[#147a4b]"
+                    />
+                    )
                   </div>
                 </div>
                 <span className="text-xs font-bold text-[var(--blue)]">
@@ -226,9 +239,23 @@ export default function DashboardPage() {
                     Live Class Bulanan
                   </div>
                   <div className="text-xs text-[var(--muted)]">
-                    {hasPass
-                      ? `Pass aktif (${daysLeft} hari tersisa)`
-                      : `Akses 30 hari (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin)`}
+                    {hasPass ? (
+                      `Pass aktif (${daysLeft} hari tersisa)`
+                    ) : (
+                      <>
+                        Akses 30 hari (
+                        <PromoCoinLabel
+                          regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+                          promoCost={
+                            COIN_PRICING.IS_EXHIBITION_PROMO
+                              ? COIN_PRICING.LIVECLASS_PROMO_COST
+                              : COIN_PRICING.LIVECLASS_MONTHLY_COST
+                          }
+                          promoClassName="font-bold text-[#147a4b]"
+                        />
+                        )
+                      </>
+                    )}
                   </div>
                 </div>
                 <span className="text-xs font-bold text-[var(--blue)]">

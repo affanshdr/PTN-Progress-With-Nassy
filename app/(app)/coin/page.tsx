@@ -11,7 +11,10 @@ import {
 } from "@/lib/progress-utils";
 import type { CoinTopupOrder } from "@/lib/supabase/types";
 import { useNassy } from "@/components/frontend/NassyProvider";
-import { WorkspaceHeroBanner } from "@/components/frontend/SkilvulUi";
+import {
+  PromoCoinLabel,
+  WorkspaceHeroBanner,
+} from "@/components/frontend/SkilvulUi";
 import { TopupGatewayModal } from "@/components/frontend/TopupGatewayModal";
 
 export default function CoinPage() {
@@ -65,9 +68,23 @@ export default function CoinPage() {
             {hasPass ? `✓ Aktif (${daysLeft} hari lagi)` : "Belum Aktif"}
           </div>
           <div className="mt-2 text-xs text-[var(--muted)]">
-            {hasPass && currentUser.liveclass_pass_until
-              ? `Berlaku hingga ${formatDateTimeId(currentUser.liveclass_pass_until)}`
-              : `Aktifkan 30 hari penuh dengan ${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin di menu Live Class.`}
+            {hasPass && currentUser.liveclass_pass_until ? (
+              `Berlaku hingga ${formatDateTimeId(currentUser.liveclass_pass_until)}`
+            ) : (
+              <>
+                Aktifkan 30 hari penuh dengan{" "}
+                <PromoCoinLabel
+                  regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+                  promoCost={
+                    COIN_PRICING.IS_EXHIBITION_PROMO
+                      ? COIN_PRICING.LIVECLASS_PROMO_COST
+                      : COIN_PRICING.LIVECLASS_MONTHLY_COST
+                  }
+                  promoClassName="font-bold text-[#147a4b]"
+                />{" "}
+                di menu Live Class.
+              </>
+            )}
           </div>
         </div>
       </div>

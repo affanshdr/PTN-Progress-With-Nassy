@@ -367,3 +367,36 @@ export function WorkspaceHeroBanner({
     </section>
   );
 }
+
+/**
+ * Displays a promotional 0 Coin price alongside the crossed-out regular Coin price.
+ */
+export function PromoCoinLabel({
+  regularCost,
+  promoCost,
+  suffix = "",
+  strikeClassName = "line-through opacity-60",
+  promoClassName = "",
+}: {
+  regularCost: number;
+  promoCost: number;
+  suffix?: string;
+  strikeClassName?: string;
+  promoClassName?: string;
+}) {
+  if (promoCost < regularCost) {
+    return (
+      <>
+        <span className={strikeClassName}>{regularCost}</span>{" "}
+        <span className={promoClassName}>
+          {promoCost} Coin{suffix}
+        </span>
+      </>
+    );
+  }
+  return (
+    <>
+      {regularCost} Coin{suffix}
+    </>
+  );
+}

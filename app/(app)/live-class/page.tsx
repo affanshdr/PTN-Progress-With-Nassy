@@ -14,6 +14,7 @@ import { getErrorMessage, isMissingSchemaError } from "@/lib/supabase/errors";
 import type { LiveClassSession, SnbtSubtestCode } from "@/lib/supabase/types";
 import { useNassy } from "@/components/frontend/NassyProvider";
 import {
+  PromoCoinLabel,
   SubtestThumbnail,
   WorkspaceHeroBanner,
 } from "@/components/frontend/SkilvulUi";
@@ -82,6 +83,9 @@ export default function LiveClassPage() {
 
   const hasActivePass = isLiveClassPassActive(currentUser?.liveclass_pass_until);
   const daysLeft = getDaysRemaining(currentUser?.liveclass_pass_until);
+  const effectivePassCost = COIN_PRICING.IS_EXHIBITION_PROMO
+    ? COIN_PRICING.LIVECLASS_PROMO_COST
+    : COIN_PRICING.LIVECLASS_MONTHLY_COST;
 
   const filteredSessions = useMemo(() => {
     return sessions.filter((item) => {
@@ -153,9 +157,20 @@ export default function LiveClassPage() {
               {hasActivePass ? "PASS AKTIF 30 HARI" : "PASS BELUM AKTIF"}
             </div>
             <h2 className="mt-2.5 font-[family-name:var(--font-jakarta)] text-lg font-extrabold text-[var(--ink)] sm:text-xl">
-              {hasActivePass
-                ? `Live Class Pass aktif — sisa ${daysLeft} hari`
-                : `Buka Semua Live Class & Rekaman (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin / 30 Hari)`}
+              {hasActivePass ? (
+                `Live Class Pass aktif — sisa ${daysLeft} hari`
+              ) : (
+                <>
+                  Buka Semua Live Class &amp; Rekaman (
+                  <PromoCoinLabel
+                    regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+                    promoCost={effectivePassCost}
+                    suffix=" / 30 Hari"
+                    promoClassName="text-[#147a4b]"
+                  />
+                  )
+                </>
+              )}
             </h2>
             {hasActivePass && currentUser?.liveclass_pass_until ? (
               <p className="mt-1 text-sm text-[var(--muted)]">
@@ -169,9 +184,13 @@ export default function LiveClassPage() {
             onClick={() => setShowConfirmModal(true)}
             className="w-full shrink-0 cursor-pointer rounded-lg bg-[var(--navy)] px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] md:w-auto"
           >
-            {hasActivePass
-              ? `Perpanjang +30 Hari (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin)`
-              : `Aktifkan Pass (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin)`}
+            {hasActivePass ? "Perpanjang +30 Hari (" : "Aktifkan Pass ("}
+            <PromoCoinLabel
+              regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+              promoCost={effectivePassCost}
+              strikeClassName="line-through opacity-65"
+            />
+            )
           </button>
         </div>
       </section>
@@ -312,7 +331,13 @@ export default function LiveClassPage() {
                       onClick={() => setShowConfirmModal(true)}
                       className="w-full cursor-pointer rounded-lg border border-[#d6e3f5] bg-[#f6f9ff] px-4 py-2.5 text-xs font-bold text-[var(--navy)] transition hover:bg-[var(--blue-soft)] hover:text-[var(--blue)]"
                     >
-                      🔒 Aktifkan Pass ({COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin)
+                      🔒 Aktifkan Pass (
+                      <PromoCoinLabel
+                        regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+                        promoCost={effectivePassCost}
+                        promoClassName="text-[#147a4b]"
+                      />
+                      )
                     </button>
                   )}
                 </div>
@@ -369,28 +394,37 @@ export default function LiveClassPage() {
                 <span className="text-[var(--muted)]">
                   Biaya Pass 30 Hari
                 </span>
-                <span className="font-bold text-[#b45309]">
-                  -{COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin
+                <span
+                  className={`font-bold ${
+                    effectivePassCost < COIN_PRICING.LIVECLASS_MONTHLY_COST
+                      ? "text-[#147a4b]"
+                      : "text-[#b45309]"
+                  }`}
+                >
+                  <PromoCoinLabel
+                    regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+                    promoCost={effectivePassCost}
+                  />
                 </span>
               </div>
               <div className="flex justify-between border-t border-[#e5eaf1] pt-2">
                 <span className="font-bold text-[var(--ink)]">Sisa Saldo</span>
                 <span
                   className={`font-extrabold ${
-                    coinBalance >= COIN_PRICING.LIVECLASS_MONTHLY_COST
+                    coinBalance >= effectivePassCost
                       ? "text-[#147a4b]"
                       : "text-[#d92d20]"
                   }`}
                 >
-                  🪙 {coinBalance - COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin
+                  🪙 {coinBalance - effectivePassCost} Coin
                 </span>
               </div>
             </div>
 
-            {coinBalance < COIN_PRICING.LIVECLASS_MONTHLY_COST ? (
+            {coinBalance < effectivePassCost ? (
               <div className="mt-4 rounded-xl border border-[#ffd4d4] bg-[#fff1f1] p-3 text-xs font-medium text-[#a52b36]">
-                Saldo Coin kamu kurang dari {COIN_PRICING.LIVECLASS_MONTHLY_COST}{" "}
-                Coin. Silakan isi Coin dulu lewat Payment Gateway.
+                Saldo Coin kamu kurang dari {effectivePassCost} Coin. Silakan
+                isi Coin dulu lewat Payment Gateway.
               </div>
             ) : null}
 
@@ -404,7 +438,7 @@ export default function LiveClassPage() {
                 Batal
               </button>
 
-              {coinBalance < COIN_PRICING.LIVECLASS_MONTHLY_COST ? (
+              {coinBalance < effectivePassCost ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -422,9 +456,19 @@ export default function LiveClassPage() {
                   onClick={() => void handleBuyPass()}
                   className="min-h-11 w-full cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] disabled:opacity-60 sm:w-auto"
                 >
-                  {isPurchasing
-                    ? "Memproses..."
-                    : `Aktifkan (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin)`}
+                  {isPurchasing ? (
+                    "Memproses..."
+                  ) : (
+                    <>
+                      Aktifkan (
+                      <PromoCoinLabel
+                        regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+                        promoCost={effectivePassCost}
+                        strikeClassName="line-through opacity-65"
+                      />
+                      )
+                    </>
+                  )}
                 </button>
               )}
             </div>

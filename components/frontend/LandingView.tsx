@@ -8,6 +8,7 @@ import {
   AvatarBadge,
   NassyLogo,
   NavbarCoinPill,
+  PromoCoinLabel,
   SubtestThumbnail,
   VerifiedBadgeIcon,
 } from "@/components/frontend/SkilvulUi";
@@ -25,13 +26,15 @@ const PROGRAM_TABS = [
       "Filter soal belum dikerjakan, sudah benar, atau perlu evaluasi",
       "Dilengkapi ringkasan materi dan konsep inti di setiap subtes",
     ],
-    priceTag: "Gratis",
+    regularCost: 0,
+    promoCost: 0,
+    unitSuffix: "",
     href: "/bank-soal",
   },
   {
     id: "tryout",
     label: "Tryout Mingguan",
-    badge: `${COIN_PRICING.TRYOUT_WEEKLY_COST} Coin / paket`,
+    badge: "Promo",
     headline: "Simulasi Ujian Berwaktu dengan Skor Skala SNBT",
     summary:
       "Uji kesiapan ujian dengan timer otomatis, penanda ragu-ragu, penilaian skala SNBT 200–1000, serta rincian akurasi per subtes.",
@@ -40,13 +43,17 @@ const PROGRAM_TABS = [
       "Evaluasi ketepatan jawaban dan durasi pengerjaan",
       "Terhubung otomatis ke Leaderboard Tryout",
     ],
-    priceTag: `${COIN_PRICING.TRYOUT_WEEKLY_COST} Coin`,
+    regularCost: COIN_PRICING.TRYOUT_WEEKLY_COST,
+    promoCost: COIN_PRICING.IS_EXHIBITION_PROMO
+      ? COIN_PRICING.TRYOUT_PROMO_COST
+      : COIN_PRICING.TRYOUT_WEEKLY_COST,
+    unitSuffix: " / paket",
     href: "/tryout",
   },
   {
     id: "live-class",
     label: "Live Class Bulanan",
-    badge: `${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin / 30 hari`,
+    badge: "Promo",
     headline: "Diskusi Soal Intensif Bareng Mentor & Akses Rekaman",
     summary:
       "Buka seluruh jadwal sesi live interaktif dan pustaka video rekaman pembahasan soal selama 30 hari penuh.",
@@ -55,7 +62,11 @@ const PROGRAM_TABS = [
       "Akses ruang kelas daring, materi PDF, dan rekaman video",
       "Dapat langsung diaktifkan menggunakan bonus 100 Coin pendaftaran",
     ],
-    priceTag: `${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin`,
+    regularCost: COIN_PRICING.LIVECLASS_MONTHLY_COST,
+    promoCost: COIN_PRICING.IS_EXHIBITION_PROMO
+      ? COIN_PRICING.LIVECLASS_PROMO_COST
+      : COIN_PRICING.LIVECLASS_MONTHLY_COST,
+    unitSuffix: " / 30 hari",
     href: "/live-class",
   },
 ] as const;
@@ -322,8 +333,15 @@ export function LandingView() {
                       Skor skala SNBT &amp; analisis per subtes
                     </div>
                   </div>
-                  <span className="shrink-0 font-extrabold text-[var(--blue)]">
-                    {COIN_PRICING.TRYOUT_WEEKLY_COST} Coin
+                  <span className="shrink-0 font-extrabold text-[#147a4b]">
+                    <PromoCoinLabel
+                      regularCost={COIN_PRICING.TRYOUT_WEEKLY_COST}
+                      promoCost={
+                        COIN_PRICING.IS_EXHIBITION_PROMO
+                          ? COIN_PRICING.TRYOUT_PROMO_COST
+                          : COIN_PRICING.TRYOUT_WEEKLY_COST
+                      }
+                    />
                   </span>
                 </div>
 
@@ -336,8 +354,15 @@ export function LandingView() {
                       Akses penuh seluruh sesi selama 30 hari
                     </div>
                   </div>
-                  <span className="shrink-0 font-extrabold text-[var(--navy)]">
-                    {COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin
+                  <span className="shrink-0 font-extrabold text-[#147a4b]">
+                    <PromoCoinLabel
+                      regularCost={COIN_PRICING.LIVECLASS_MONTHLY_COST}
+                      promoCost={
+                        COIN_PRICING.IS_EXHIBITION_PROMO
+                          ? COIN_PRICING.LIVECLASS_PROMO_COST
+                          : COIN_PRICING.LIVECLASS_MONTHLY_COST
+                      }
+                    />
                   </span>
                 </div>
               </div>
@@ -478,7 +503,16 @@ export function LandingView() {
           <div className="mt-6 grid grid-cols-1 items-center gap-6 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-2xs sm:p-8 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
               <span className="inline-block rounded-full bg-[var(--blue-soft)] px-3 py-1 text-xs font-extrabold text-[var(--blue)]">
-                {activeProgram.badge}
+                {activeProgram.regularCost === 0 ? (
+                  activeProgram.badge
+                ) : (
+                  <PromoCoinLabel
+                    regularCost={activeProgram.regularCost}
+                    promoCost={activeProgram.promoCost}
+                    suffix={activeProgram.unitSuffix}
+                    promoClassName="text-[#147a4b]"
+                  />
+                )}
               </span>
               <h3 className="mt-3 text-xl font-extrabold text-[var(--navy)] sm:text-2xl">
                 {activeProgram.headline}
@@ -504,7 +538,15 @@ export function LandingView() {
                 Akses Program
               </div>
               <div className="mt-1 text-2xl font-extrabold text-[var(--navy)]">
-                {activeProgram.priceTag}
+                {activeProgram.regularCost === 0 ? (
+                  "Gratis"
+                ) : (
+                  <PromoCoinLabel
+                    regularCost={activeProgram.regularCost}
+                    promoCost={activeProgram.promoCost}
+                    promoClassName="text-[#147a4b]"
+                  />
+                )}
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
                 Pendaftar baru langsung mendapatkan bonus{" "}
