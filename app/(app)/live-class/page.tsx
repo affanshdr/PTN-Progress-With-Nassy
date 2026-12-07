@@ -123,7 +123,6 @@ export default function LiveClassPage() {
     <div className="space-y-6">
       <WorkspaceHeroBanner
         title="Live Class Bulanan"
-        description={`Akses seluruh sesi kelas interaktif 7 subtes, materi PDF, dan rekaman video selama 30 hari (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin).`}
         actions={
           <button
             type="button"
@@ -156,13 +155,13 @@ export default function LiveClassPage() {
             <h2 className="mt-2.5 font-[family-name:var(--font-jakarta)] text-lg font-extrabold text-[var(--ink)] sm:text-xl">
               {hasActivePass
                 ? `Live Class Pass aktif — sisa ${daysLeft} hari`
-                : `Buka Semua Live Class & Rekaman (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin / Bulan)`}
+                : `Buka Semua Live Class & Rekaman (${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin / 30 Hari)`}
             </h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              {hasActivePass && currentUser?.liveclass_pass_until
-                ? `Berlaku sampai ${formatDateTimeId(currentUser.liveclass_pass_until)}. Link Zoom/Meet, materi PDF, dan arsip rekaman sudah terbuka.`
-                : "Satu kali aktivasi langsung membuka seluruh jadwal live session dan arsip rekaman video selama 30 hari penuh."}
-            </p>
+            {hasActivePass && currentUser?.liveclass_pass_until ? (
+              <p className="mt-1 text-sm text-[var(--muted)]">
+                Berlaku sampai {formatDateTimeId(currentUser.liveclass_pass_until)}.
+              </p>
+            ) : null}
           </div>
 
           <button
@@ -270,9 +269,6 @@ export default function LiveClassPage() {
                     <div className="mt-0.5 text-xs text-[var(--muted)]">
                       {formatDateTimeId(session.scheduled_at)}
                     </div>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--muted)]">
-                      {session.description}
-                    </p>
                   </div>
                 </div>
 

@@ -35,7 +35,6 @@ export default function CoinPage() {
     <div className="space-y-6">
       <WorkspaceHeroBanner
         title="Dompet Coin & Top-Up"
-        description="Kelola saldo Coin untuk mengikuti Tryout Mingguan dan mengaktifkan Live Class Bulanan."
         actions={
           <button
             type="button"
@@ -47,18 +46,14 @@ export default function CoinPage() {
         }
       />
 
-      {/* Wallet Overview & Pricing Summary */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {/* Wallet Overview */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-[#f2d07b] bg-[#fffcf0] p-5">
           <div className="text-xs font-extrabold tracking-wide text-[#8a5300] uppercase">
             Saldo Coin Saat Ini
           </div>
           <div className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-extrabold text-[var(--navy)]">
             🪙 {coinBalance} Coin
-          </div>
-          <div className="mt-2 text-xs text-[#925c09]">
-            Setiap akun baru mendapat bonus {COIN_PRICING.WELCOME_BONUS} Coin
-            saat pendaftaran.
           </div>
         </div>
 
@@ -75,39 +70,14 @@ export default function CoinPage() {
               : `Aktifkan 30 hari penuh dengan ${COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin di menu Live Class.`}
           </div>
         </div>
-
-        <div className="rounded-2xl border border-[#e5eaf1] bg-white p-5">
-          <div className="text-xs font-extrabold tracking-wide text-[var(--muted)] uppercase">
-            Tarif Fitur Nassy
-          </div>
-          <ul className="mt-2.5 space-y-2 text-xs text-[var(--ink)]">
-            <li className="flex justify-between">
-              <span>Soal + Pembahasan 7 Subtes</span>
-              <b className="text-[#147a4b]">Gratis</b>
-            </li>
-            <li className="flex justify-between">
-              <span>Tryout Mingguan</span>
-              <b>{COIN_PRICING.TRYOUT_WEEKLY_COST} Coin / event</b>
-            </li>
-            <li className="flex justify-between">
-              <span>Live Class Pass (30 hari)</span>
-              <b>{COIN_PRICING.LIVECLASS_MONTHLY_COST} Coin / bulan</b>
-            </li>
-          </ul>
-        </div>
       </div>
 
       {/* Coin Packages */}
       <section className="rounded-2xl border border-[#e5eaf1] bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="m-0 font-[family-name:var(--font-jakarta)] text-lg font-extrabold text-[var(--ink)]">
-              Pilihan Paket Coin
-            </h2>
-            <p className="mt-0.5 text-xs text-[var(--muted)]">
-              Pilih paket isi ulang sesuai kebutuhan belajarmu.
-            </p>
-          </div>
+          <h2 className="m-0 font-[family-name:var(--font-jakarta)] text-lg font-extrabold text-[var(--ink)]">
+            Pilihan Paket Coin
+          </h2>
           <button
             type="button"
             onClick={openTopupModal}
@@ -137,9 +107,6 @@ export default function CoinPage() {
                 <div className="mt-1.5 font-[family-name:var(--font-jakarta)] text-lg font-extrabold text-[var(--blue)]">
                   {formatIdr(pkg.priceIdr)}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
-                  {pkg.description}
-                </p>
               </div>
               <button
                 type="button"

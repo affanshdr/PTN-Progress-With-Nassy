@@ -59,9 +59,6 @@ export default function DashboardPage() {
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--navy)] sm:text-[26px]">
             Halo, {currentUser.name}
           </h1>
-          <p className="mt-0.5 text-sm text-[var(--muted)]">
-            Lanjutkan latihan subtes dan catat progres belajarmu hari ini.
-          </p>
         </div>
 
         <button
@@ -126,9 +123,6 @@ export default function DashboardPage() {
           </div>
           <div className="mt-1.5 text-2xl font-extrabold text-[var(--navy)]">
             {formatDuration(totalMinutes)}
-          </div>
-          <div className="mt-1 text-xs text-[var(--muted)]">
-            Akumulasi durasi
           </div>
         </div>
       </div>

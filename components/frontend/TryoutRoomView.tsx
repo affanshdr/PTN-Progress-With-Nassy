@@ -436,7 +436,7 @@ export function TryoutRoomView({ tryoutId }: { tryoutId: string }) {
               ← Kembali ke Daftar Tryout
             </Link>
             <h1 className="mt-1 text-2xl font-bold text-[var(--ink)] sm:text-[28px]">
-              Hasil & Pembahasan: {tryout.title}
+              Hasil &amp; Pembahasan: Tryout Mingguan #{tryout.week_number}
             </h1>
           </div>
           <Link
@@ -644,8 +644,8 @@ export function TryoutRoomView({ tryoutId }: { tryoutId: string }) {
 
   return (
     <SeparatedSubtestExamRunner
-      headerBadge={`Tryout Aktif · Minggu #${tryout.week_number}`}
-      title={tryout.title}
+      headerBadge="Tryout Mingguan"
+      title={`Tryout Mingguan #${tryout.week_number}`}
       sections={sections}
       sectionIndex={sectionIndex}
       activeIndexInSection={activeIndexInSection}

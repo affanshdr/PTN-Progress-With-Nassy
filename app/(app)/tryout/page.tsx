@@ -118,7 +118,6 @@ export default function TryoutPage() {
     <div className="space-y-5">
       <WorkspaceHeroBanner
         title="Tryout Mingguan SNBT"
-        description="Simulasi ujian berwaktu dengan skor skala SNBT 200–1000, evaluasi per subtes, pembahasan, dan Leaderboard."
         actions={
           <>
             <Link
@@ -141,16 +140,11 @@ export default function TryoutPage() {
       {/* Random Per-Subbab Tryout Simulator Card */}
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-[#bfd4ff] bg-gradient-to-r from-[#f4f8ff] via-white to-[#eef4ff] p-5 sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-[var(--blue)] shadow-2xs">
-            Terpisah Per Subtes Sesuai UTBK Resmi · 900 Bank Soal Tryout
-          </div>
           <h2 className="text-lg font-extrabold text-[var(--navy)]">
-            Tryout Acak Resmi SNBT (Gratis)
+            Tryout Acak SNBT (Gratis)
           </h2>
-          <p className="max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
-            Setiap subtes dipisah berurutan dengan timer dan kuota soal SNBT resmi
-            (<strong>PU 30m · PPU 15m · PBM 25m · PK 20m · LBI 42,5m · LBE 20m · PM 42,5m</strong>)
-            dan ditarik acak dari 900 bank soal Tryout.
+          <p className="text-xs text-[var(--muted)] sm:text-sm">
+            Simulasi acak per subtes dari 900 bank soal.
           </p>
         </div>
         <Link

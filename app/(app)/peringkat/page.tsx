@@ -374,7 +374,7 @@ function PeringkatContent() {
             <option value="ALL">Rata-rata Semua Tryout Mingguan</option>
             {tryouts.map((t) => (
               <option key={t.id} value={t.id}>
-                Minggu #{t.week_number} — {t.title}
+                Tryout Mingguan #{t.week_number}
               </option>
             ))}
           </select>

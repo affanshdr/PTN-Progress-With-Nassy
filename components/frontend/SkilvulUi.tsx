@@ -334,7 +334,7 @@ export function WorkspaceHeroBanner({
 }: {
   badge?: string;
   title: string;
-  description: string;
+  description?: string;
   actions?: ReactNode;
 }) {
   return (
@@ -351,9 +351,11 @@ export function WorkspaceHeroBanner({
           >
             {title}
           </h1>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
-            {description}
-          </p>
+          {description ? (
+            <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
+              {description}
+            </p>
+          ) : null}
         </div>
 
         {actions ? (

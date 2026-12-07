@@ -470,7 +470,6 @@ export function RandomTryoutView() {
   );
   const estimatedQuestionCount = computeSubtestsQuestionCount(orderedSelected);
   const estimatedDurationMin = computeSubtestsDurationMinutes(orderedSelected);
-  const recentSetCount = new Set(recentIds).size;
 
   return (
     <div className="space-y-5">
@@ -480,13 +479,8 @@ export function RandomTryoutView() {
             ← Kembali ke Tryout Mingguan
           </Link>
           <h1 className="mt-1 text-2xl font-bold text-[var(--ink)] sm:text-[28px]">
-            Tryout Acak Resmi SNBT (Dipisah Per Subtes)
+            Tryout Acak SNBT
           </h1>
-          <p className="mt-1 text-sm text-[var(--muted)]">
-            Mengikuti format UTBK-SNBT sesungguhnya: setiap subtes dikerjakan{" "}
-            <strong>terpisah berurutan dengan timer masing-masing</strong> (tidak
-            digabung), dan soal ditarik acak dari {pool.length} bank soal Tryout.
-          </p>
         </div>
       </div>
 
@@ -494,12 +488,11 @@ export function RandomTryoutView() {
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#bfd4ff] bg-[var(--blue-soft)] p-4 sm:flex-row sm:items-center">
           <div>
             <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--blue)]">
-              Sesi Belum Selesai Ditemukan
+              Sesi Belum Selesai
             </div>
             <p className="mt-0.5 text-sm font-semibold text-[var(--navy)]">
               {Object.keys(savedDraft.answers ?? {}).length} dari{" "}
-              {savedDraft.questionIds.length} soal sudah dijawab. Kamu bisa
-              lanjutkan atau mulai paket acak baru.
+              {savedDraft.questionIds.length} soal sudah dijawab.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -558,9 +551,6 @@ export function RandomTryoutView() {
               <div className="mt-2.5 text-sm font-extrabold text-[var(--navy)]">
                 {preset.title}
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
-                {preset.subtitle}
-              </p>
             </button>
           );
         })}
@@ -568,21 +558,9 @@ export function RandomTryoutView() {
 
       {/* Subtest Sequence, Quota & Timer Breakdown */}
       <div className="rounded-2xl border border-[var(--border)] bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-extrabold text-[var(--navy)]">
-              Rincian Subtes &amp; Timer Terpisah (SNBT Resmi)
-            </h2>
-            <p className="text-xs text-[var(--muted)]">
-              Klik subtes untuk memilih fokus tertentu, atau gunakan preset penuh
-              di atas. Setiap subtes terkunci otomatis setelah dikumpulkan / waktu
-              habis.
-            </p>
-          </div>
-          <span className="rounded-lg bg-[#f3f6fb] px-3 py-1.5 text-xs font-bold text-[var(--navy)]">
-            {recentSetCount}/{pool.length} soal unik sudah pernah ditarik
-          </span>
-        </div>
+        <h2 className="text-base font-extrabold text-[var(--navy)]">
+          Pilih Subtes
+        </h2>
 
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {ACTIVE_TRYOUT_SUBTESTS.map((code, seqIdx) => {
