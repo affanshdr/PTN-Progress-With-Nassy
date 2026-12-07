@@ -129,7 +129,7 @@ function CenterDesktopNav() {
               </button>
 
               {isOpen ? (
-                <div className="absolute left-1/2 mt-2 w-[280px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-white p-2 shadow-[0_16px_38px_rgba(16,36,56,0.12)]">
+                <div className="absolute left-1/2 mt-2 w-[300px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--border)] bg-white p-2 whitespace-normal shadow-[0_16px_38px_rgba(16,36,56,0.12)]">
                   {item.children.map((child) => {
                     const childActive = isRouteActive(pathname, child.href);
                     return (
