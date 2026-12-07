@@ -672,7 +672,7 @@ export function SubtestPracticeView() {
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Cari sub-materi atau subtes (mis. Silogisme, Frasa Sepola, Tanda Baca, Gagasan Pokok, Main Idea)..."
                 aria-label="Cari materi subtes"
-                className="w-full rounded-xl bg-white py-3.5 pr-11 pl-4 text-sm font-medium text-[var(--ink)] shadow-lg outline-none placeholder:text-[#98a2b3] focus:ring-4 focus:ring-white/25"
+                className="min-h-12 w-full rounded-xl bg-white py-3.5 pr-11 pl-4 text-base font-medium text-[var(--ink)] shadow-lg outline-none placeholder:text-[#98a2b3] focus:ring-4 focus:ring-white/25 sm:text-sm"
               />
               <svg
                 width="18"
@@ -915,7 +915,7 @@ export function SubtestPracticeView() {
       {/* =====================================================================
           1. SKILVUL TOP CLASSROOM BAR (SINGLE-ROW BREADCRUMB + PROGRESS + MODE)
          ===================================================================== */}
-      <div className="sticky top-[78px] z-20 rounded-xl border border-[#e2e8f0] bg-white/95 px-3.5 py-2 shadow-[0_4px_16px_rgba(23,50,77,0.05)] backdrop-blur-md sm:px-4">
+      <div className="sticky top-[74px] z-20 rounded-xl border border-[#e2e8f0] bg-white/95 px-3 py-2 shadow-[0_4px_16px_rgba(23,50,77,0.05)] backdrop-blur-md sm:top-[78px] sm:px-4">
         <div className="flex flex-wrap items-center justify-between gap-2 md:flex-nowrap md:gap-3">
           {/* Left: Back button + Clickable Breadcrumb (Daftar Isi) + Inline Progress */}
           <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -923,7 +923,7 @@ export function SubtestPracticeView() {
               type="button"
               onClick={backToCatalog}
               title="Kembali ke Katalog Kelas"
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-1.5 text-xs font-bold text-[var(--navy)] transition hover:border-[var(--blue)] hover:text-[var(--blue)]"
+              className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-1.5 text-xs font-bold text-[var(--navy)] transition hover:border-[var(--blue)] hover:text-[var(--blue)]"
             >
               <span>‹</span>
               <span className="hidden sm:inline">Katalog</span>
@@ -935,7 +935,7 @@ export function SubtestPracticeView() {
                 onClick={() => setIsTocModalOpen(true)}
                 title="Klik untuk membuka Daftar Isi Sub-Materi"
                 aria-label="Buka Daftar Isi Sub-Materi"
-                className="group flex min-w-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#c7daf7] bg-[#eef5ff] px-2.5 py-1.5 text-left text-xs transition hover:border-[var(--blue)] hover:bg-[#e0edff]"
+                className="group flex min-h-10 min-w-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#c7daf7] bg-[#eef5ff] px-2.5 py-1.5 text-left text-xs transition hover:border-[var(--blue)] hover:bg-[#e0edff]"
               >
                 <span className="shrink-0 font-extrabold text-[var(--blue)]">
                   {subtestInfo.code}
@@ -996,7 +996,7 @@ export function SubtestPracticeView() {
               <button
                 type="button"
                 onClick={() => switchMode("MATERI")}
-                className={`cursor-pointer rounded-md px-3 py-1 text-xs font-extrabold transition ${
+                className={`min-h-9 cursor-pointer rounded-md px-3 py-1.5 text-xs font-extrabold transition ${
                   classroomMode === "MATERI"
                     ? "bg-[var(--navy)] text-white shadow-2xs"
                     : "text-[#475467] hover:text-[var(--navy)]"
@@ -1007,7 +1007,7 @@ export function SubtestPracticeView() {
               <button
                 type="button"
                 onClick={() => switchMode("LATIHAN")}
-                className={`cursor-pointer rounded-md px-3 py-1 text-xs font-extrabold tabular-nums transition ${
+                className={`min-h-9 cursor-pointer rounded-md px-3 py-1.5 text-xs font-extrabold tabular-nums transition ${
                   classroomMode === "LATIHAN"
                     ? "bg-[var(--blue)] text-white shadow-2xs"
                     : "text-[#475467] hover:text-[var(--navy)]"
@@ -1032,17 +1032,17 @@ export function SubtestPracticeView() {
           onClick={() => setIsTocModalOpen(false)}
         >
           <div
-            className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#dce4ef] bg-white shadow-2xl"
+            className="flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#dce4ef] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#eef2f7] px-6 py-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-[family-name:var(--font-jakarta)] text-lg font-extrabold text-[var(--ink)]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#eef2f7] px-4 py-3.5 sm:px-6 sm:py-4">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="font-[family-name:var(--font-jakarta)] text-base font-extrabold text-[var(--ink)] sm:text-lg">
                   Daftar Isi
                 </span>
                 <span className="text-[#cbd5e1]">|</span>
-                <span className="font-[family-name:var(--font-jakarta)] text-lg font-extrabold text-[var(--blue)]">
+                <span className="truncate font-[family-name:var(--font-jakarta)] text-base font-extrabold text-[var(--blue)] sm:text-lg">
                   {subtestInfo.name} ({subtestInfo.code})
                 </span>
               </div>
@@ -1051,7 +1051,7 @@ export function SubtestPracticeView() {
                 type="button"
                 onClick={() => setIsTocModalOpen(false)}
                 aria-label="Tutup Daftar Isi"
-                className="grid h-9 w-9 cursor-pointer place-items-center rounded-xl border border-[#e2e8f0] bg-white text-[#64748b] transition hover:bg-[#f8fafc] hover:text-[var(--navy)]"
+                className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-[#e2e8f0] bg-white text-[#64748b] transition hover:bg-[#f8fafc] hover:text-[var(--navy)]"
               >
                 <svg
                   width="16"
@@ -1071,7 +1071,7 @@ export function SubtestPracticeView() {
             </div>
 
             {/* Modal Scrollable Chapter & Lesson List */}
-            <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+            <div className="flex-1 space-y-5 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
               {activeChapters.map((group) => (
                 <div key={group.chapterTitle}>
                   <div className="rounded-lg bg-[#f8fafc] px-3.5 py-2 text-sm font-extrabold text-[var(--blue)]">
@@ -1100,7 +1100,7 @@ export function SubtestPracticeView() {
                           key={lesson.id}
                           type="button"
                           onClick={() => selectLesson(idx, "MATERI")}
-                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-left transition ${
+                          className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition sm:px-4 ${
                             isCurrent
                               ? "bg-[#eef5ff] font-extrabold text-[var(--navy)]"
                               : "font-medium text-[#334155] hover:bg-[#f8fafc]"
@@ -1134,7 +1134,7 @@ export function SubtestPracticeView() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-between border-t border-[#eef2f7] bg-[#f8fafc] px-6 py-3 text-xs font-semibold text-[#475467]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eef2f7] bg-[#f8fafc] px-4 py-3 text-xs font-semibold text-[#475467] sm:px-6">
               <span>
                 Progres Kelas: <b>{stats.completedLessons}</b> dari{" "}
                 <b>{stats.totalLessons}</b> Sub-Materi tuntas
@@ -1279,7 +1279,7 @@ export function SubtestPracticeView() {
                       setActiveQuestionIndex(0);
                       setDraftChoice(null);
                     }}
-                    className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                    className={`min-h-10 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                       active
                         ? "bg-[var(--navy)] text-white"
                         : "border border-[#e2e8f0] bg-white text-[#475467] hover:text-[var(--navy)]"
@@ -1299,7 +1299,7 @@ export function SubtestPracticeView() {
                 setActiveQuestionIndex(0);
                 setDraftChoice(null);
               }}
-              className="rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-bold text-[var(--ink)] outline-none"
+              className="min-h-10 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-base font-bold text-[var(--ink)] outline-none sm:text-xs"
             >
               <option value="ALL">Semua Level</option>
               <option value="Mudah">Mudah</option>
@@ -1395,7 +1395,7 @@ export function SubtestPracticeView() {
                         setActiveQuestionIndex((prev) => Math.max(0, prev - 1));
                         setDraftChoice(null);
                       }}
-                      className="cursor-pointer rounded-xl border border-[#dce4ef] bg-[#f8fafc] px-4 py-2 text-xs font-bold text-[var(--navy)] transition hover:border-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="min-h-11 cursor-pointer rounded-xl border border-[#dce4ef] bg-[#f8fafc] px-4 py-2 text-xs font-bold text-[var(--navy)] transition hover:border-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       ‹ Sebelumnya
                     </button>
@@ -1404,7 +1404,7 @@ export function SubtestPracticeView() {
                       type="button"
                       disabled={isSubmitting || !shownChoice}
                       onClick={() => void handleCheckAnswer()}
-                      className="cursor-pointer rounded-xl bg-[var(--blue)] px-5 py-2 text-center text-xs font-extrabold text-white shadow-2xs transition hover:bg-[var(--blue-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+                      className="min-h-11 cursor-pointer rounded-xl bg-[var(--blue)] px-5 py-2 text-center text-xs font-extrabold text-white shadow-2xs transition hover:bg-[var(--blue-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
                     >
                       {isSubmitting
                         ? "Memeriksa..."
@@ -1424,7 +1424,7 @@ export function SubtestPracticeView() {
                         );
                         setDraftChoice(null);
                       }}
-                      className="cursor-pointer rounded-xl border border-[#dce4ef] bg-[#f8fafc] px-4 py-2 text-xs font-bold text-[var(--navy)] transition hover:border-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="min-h-11 cursor-pointer rounded-xl border border-[#dce4ef] bg-[#f8fafc] px-4 py-2 text-xs font-bold text-[var(--navy)] transition hover:border-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Berikutnya ›
                     </button>
@@ -1495,7 +1495,7 @@ export function SubtestPracticeView() {
                           setActiveQuestionIndex(idx);
                           setDraftChoice(null);
                         }}
-                        className={`h-9 cursor-pointer rounded-lg border text-xs font-extrabold transition ${pillStyle} ${
+                        className={`min-h-11 cursor-pointer rounded-lg border text-xs font-extrabold transition ${pillStyle} ${
                           isCurrent
                             ? "ring-2 ring-[var(--blue)] ring-offset-1"
                             : ""
@@ -1516,18 +1516,21 @@ export function SubtestPracticeView() {
           5. SKILVUL STICKY BOTTOM CLASSROOM BAR (PREV | CTA | NEXT)
          ===================================================================== */}
       {activeLesson ? (
-        <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-white/15 bg-gradient-to-r from-[#17324d] via-[#1d3f63] to-[#2459bd] px-4 py-2.5 text-white shadow-[0_-8px_24px_rgba(15,23,42,0.18)] sm:px-8">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
+        <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-white/15 bg-gradient-to-r from-[#17324d] via-[#1d3f63] to-[#2459bd] px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-white shadow-[0_-8px_24px_rgba(15,23,42,0.18)] sm:px-8">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-2">
             {/* Left: Previous Sub-Materi */}
             <div className="min-w-0 flex-1">
               {prevLesson ? (
                 <button
                   type="button"
                   onClick={() => selectLesson(safeLessonIndex - 1, "MATERI")}
-                  className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-left text-xs font-extrabold text-white transition hover:bg-white/10 sm:text-sm"
+                  className="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-extrabold text-white transition hover:bg-white/10 sm:text-sm"
                 >
                   <span className="shrink-0">‹</span>
-                  <span className="truncate">{prevLesson.title}</span>
+                  <span className="sm:hidden">Sblm</span>
+                  <span className="hidden truncate sm:inline">
+                    {prevLesson.title}
+                  </span>
                 </button>
               ) : null}
             </div>
@@ -1538,7 +1541,7 @@ export function SubtestPracticeView() {
                 <button
                   type="button"
                   onClick={() => switchMode("LATIHAN", true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[var(--navy)] shadow-md transition hover:bg-[#eff6ff] sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-[var(--navy)] shadow-md transition hover:bg-[#eff6ff] sm:gap-2 sm:px-6 sm:text-sm"
                 >
                   <svg
                     width="15"
@@ -1550,20 +1553,25 @@ export function SubtestPracticeView() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
-                    className="text-[var(--blue)]"
+                    className="shrink-0 text-[var(--blue)]"
                   >
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
                     <line x1="16" y1="13" x2="8" y2="13" />
                     <line x1="16" y1="17" x2="8" y2="17" />
                   </svg>
-                  <span>Mulai Latihan ({activeTopicStats.total} Soal)</span>
+                  <span className="min-[380px]:hidden">
+                    Latihan ({activeTopicStats.total})
+                  </span>
+                  <span className="hidden min-[380px]:inline">
+                    Mulai Latihan ({activeTopicStats.total} Soal)
+                  </span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => switchMode("MATERI", true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[var(--navy)] shadow-md transition hover:bg-[#eff6ff] sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-[var(--navy)] shadow-md transition hover:bg-[#eff6ff] sm:gap-2 sm:px-6 sm:text-sm"
                 >
                   <svg
                     width="15"
@@ -1575,7 +1583,7 @@ export function SubtestPracticeView() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
-                    className="text-[var(--blue)]"
+                    className="shrink-0 text-[var(--blue)]"
                   >
                     <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Zm0 0V19a2 2 0 0 1 2-2h14" />
                   </svg>
@@ -1590,18 +1598,22 @@ export function SubtestPracticeView() {
                 <button
                   type="button"
                   onClick={() => selectLesson(safeLessonIndex + 1, "MATERI")}
-                  className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-right text-xs font-extrabold text-white transition hover:bg-white/10 sm:text-sm"
+                  className="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-right text-xs font-extrabold text-white transition hover:bg-white/10 sm:text-sm"
                 >
-                  <span className="truncate">{nextLesson.title}</span>
+                  <span className="sm:hidden">Lanjut</span>
+                  <span className="hidden truncate sm:inline">
+                    {nextLesson.title}
+                  </span>
                   <span className="shrink-0">›</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={backToCatalog}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-extrabold text-white/90 transition hover:bg-white/10 sm:text-sm"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-white/90 transition hover:bg-white/10 sm:text-sm"
                 >
-                  <span>Selesai · Katalog</span>
+                  <span className="sm:hidden">Selesai</span>
+                  <span className="hidden sm:inline">Selesai · Katalog</span>
                   <span>›</span>
                 </button>
               )}

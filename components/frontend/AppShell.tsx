@@ -198,7 +198,7 @@ function MobileMenuDrawer({
 
   return (
     <div
-      className="border-t border-[var(--border)] bg-white px-4 py-4 shadow-md md:hidden"
+      className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[var(--border)] bg-white px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-md md:hidden"
       role="dialog"
       aria-label="Menu navigasi mobile"
     >
@@ -210,7 +210,7 @@ function MobileMenuDrawer({
               key={item.href}
               href={item.href}
               onClick={onClose}
-              className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+              className={`flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                 isActive
                   ? "bg-[var(--blue-soft)] text-[var(--blue)]"
                   : "text-[#475467] hover:bg-[#f8fafc]"
@@ -228,7 +228,7 @@ function MobileMenuDrawer({
           onClose();
           onLogout();
         }}
-        className="mt-3 w-full cursor-pointer rounded-xl border border-[#ffd4d4] bg-[#fff5f5] py-2.5 text-xs font-bold text-[#a52b36]"
+        className="mt-3 min-h-11 w-full cursor-pointer rounded-xl border border-[#ffd4d4] bg-[#fff5f5] py-2.5 text-xs font-bold text-[#a52b36]"
       >
         Keluar Akun
       </button>
@@ -293,8 +293,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (isInitializing) {
     return (
-      <div className="min-h-screen bg-[var(--background)]">
-        <div className="grid min-h-screen place-items-center px-6 text-sm font-medium text-[var(--muted)]">
+      <div className="min-h-dvh bg-[var(--background)]">
+        <div className="grid min-h-dvh place-items-center px-6 text-sm font-medium text-[var(--muted)]">
           Memeriksa sesi belajarmu...
         </div>
         <div className="hidden" aria-hidden="true">
@@ -306,8 +306,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-[var(--background)]">
-        <div className="grid min-h-screen place-items-center px-4 sm:px-6">
+      <div className="min-h-dvh bg-[var(--background)]">
+        <div className="grid min-h-dvh place-items-center px-4 sm:px-6">
           <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-white p-6 text-center shadow-[0_12px_35px_rgba(20,35,55,0.08)] sm:p-8">
             <div className="flex justify-center">
               <NassyLogo compact />
@@ -353,10 +353,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const firstName = currentUser.name.trim().split(/\s+/)[0] || currentUser.name;
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--background)] pb-14">
+    <div className="min-h-dvh overflow-x-clip bg-[var(--background)] pb-[max(3.5rem,env(safe-area-inset-bottom))]">
       {/* Skilvul-style Top Navbar: Left Logo | Center Features | Right Coin & User Button */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] w-[min(1160px,92%)] items-center justify-between gap-3 lg:gap-4">
+        <div className="mx-auto flex h-[68px] w-[min(1160px,92%)] items-center justify-between gap-2 sm:h-[72px] sm:gap-3 lg:gap-4">
           <Link href="/dashboard" className="min-w-0 lg:shrink-0">
             <NassyLogo compact />
           </Link>
@@ -365,7 +365,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <CenterDesktopNav />
           </Suspense>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <NavbarCoinPill balance={coinBalance} />
 
             {/* Skilvul User Pill Button (`[AS] AFFAN`) */}
@@ -375,10 +375,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 aria-haspopup="menu"
                 aria-expanded={profileMenuOpen}
                 onClick={() => setProfileMenuOpen((prev) => !prev)}
-                className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#dfe5ee] bg-white px-2.5 py-1.5 text-xs font-bold tracking-wide text-[var(--ink)] transition hover:border-[var(--blue)] sm:gap-2.5 sm:px-3.5 sm:py-2"
+                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#dfe5ee] bg-white px-2 py-1.5 text-xs font-bold tracking-wide text-[var(--ink)] transition hover:border-[var(--blue)] sm:gap-2.5 sm:px-3.5 sm:py-2"
               >
                 <AvatarBadge name={currentUser.name} size="sm" />
-                <span className="max-w-[76px] truncate uppercase sm:max-w-[110px]">
+                <span className="hidden max-w-[68px] truncate uppercase min-[380px]:inline sm:max-w-[110px]">
                   {firstName}
                 </span>
               </button>
@@ -386,7 +386,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {profileMenuOpen ? (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-2 w-[280px] overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-[0_16px_38px_rgba(16,36,56,0.14)]"
+                  className="absolute right-0 mt-2 w-[min(280px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-[0_16px_38px_rgba(16,36,56,0.14)]"
                 >
                   <Link
                     href="/profil"
@@ -476,7 +476,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#dfe5ee] bg-white text-xs font-extrabold text-[var(--navy)] md:hidden"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#dfe5ee] bg-white text-sm font-extrabold text-[var(--navy)] md:hidden"
             >
               {mobileMenuOpen ? "✕" : "☰"}
             </button>

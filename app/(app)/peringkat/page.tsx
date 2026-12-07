@@ -49,25 +49,34 @@ function PodiumAndRankList({ rows }: { rows: LeaderboardDisplayRow[] }) {
 
   const rankTheme: Record<
     1 | 2 | 3,
-    { ring: string; badge: string; label: string; heightCls: string }
+    {
+      ring: string;
+      badge: string;
+      label: string;
+      heightCls: string;
+      orderCls: string;
+    }
   > = {
     1: {
       ring: "border-[#9fc0f7] bg-gradient-to-b from-[#f0f6ff] to-white shadow-[0_14px_30px_rgba(45,108,223,0.14)]",
       badge: "bg-[var(--blue)] text-white",
       label: "Juara #1",
       heightCls: "md:-mt-4 md:pb-7",
+      orderCls: "order-1 md:order-2",
     },
     2: {
       ring: "border-[#dce4ef] bg-white",
       badge: "bg-[var(--navy)] text-white",
       label: "Peringkat #2",
       heightCls: "md:mt-3",
+      orderCls: "order-2 md:order-1",
     },
     3: {
       ring: "border-[#dce4ef] bg-white",
       badge: "bg-[#64748b] text-white",
       label: "Peringkat #3",
       heightCls: "md:mt-5",
+      orderCls: "order-3 md:order-3",
     },
   };
 
@@ -80,7 +89,7 @@ function PodiumAndRankList({ rows }: { rows: LeaderboardDisplayRow[] }) {
           return (
             <div
               key={row.id}
-              className={`flex flex-col items-center rounded-2xl border p-5 text-center transition ${theme.ring} ${theme.heightCls} ${
+              className={`flex flex-col items-center rounded-2xl border p-5 text-center transition ${theme.ring} ${theme.heightCls} ${theme.orderCls} ${
                 row.isMe ? "ring-2 ring-[var(--blue)]/35" : ""
               }`}
             >
@@ -360,7 +369,7 @@ function PeringkatContent() {
               setIsLoadingBoard(true);
               setSelectedTryoutId(event.target.value);
             }}
-            className="w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2 text-xs font-bold text-[var(--ink)] outline-none focus:border-[var(--blue)] sm:w-auto sm:min-w-[260px]"
+            className="min-h-11 w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2 text-base font-bold text-[var(--ink)] outline-none focus:border-[var(--blue)] sm:w-auto sm:min-w-[260px] sm:text-xs"
           >
             <option value="ALL">Rata-rata Semua Tryout Mingguan</option>
             {tryouts.map((t) => (

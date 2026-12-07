@@ -38,7 +38,7 @@ export function NassyLogo({
   light?: boolean;
 }) {
   return (
-    <span className="inline-flex min-w-0 items-center gap-2.5">
+    <span className="inline-flex min-w-0 items-center gap-2 sm:gap-2.5">
       <span
         className={`relative shrink-0 ${
           compact ? "h-9 w-9" : "h-10 w-10"
@@ -58,10 +58,24 @@ export function NassyLogo({
           compact ? "text-sm sm:text-base" : "text-base sm:text-lg"
         } ${light ? "text-white" : "text-[var(--navy)]"}`}
       >
-        PTN Progress{" "}
-        <span className={light ? "text-[#93c5fd]" : "text-[var(--blue)]"}>
-          with Nassy
-        </span>
+        {compact ? (
+          <>
+            <span className="sm:hidden">Nassy</span>
+            <span className="hidden sm:inline">
+              PTN Progress{" "}
+              <span className={light ? "text-[#93c5fd]" : "text-[var(--blue)]"}>
+                with Nassy
+              </span>
+            </span>
+          </>
+        ) : (
+          <>
+            PTN Progress{" "}
+            <span className={light ? "text-[#93c5fd]" : "text-[var(--blue)]"}>
+              with Nassy
+            </span>
+          </>
+        )}
       </span>
     </span>
   );
@@ -97,9 +111,9 @@ export function NavbarCoinPill({ balance }: { balance: number }) {
       href="/coin"
       title="Dompet & Top-Up Coin"
       aria-label={`Saldo ${balance} Coin, buka Dompet Coin`}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#f2dca0] bg-[#fffdf5] px-2.5 py-1.5 text-xs font-extrabold text-[#8a5300] transition hover:border-[#eab308] hover:bg-[#fef7dc] sm:gap-2 sm:px-3 sm:py-2"
+      className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[#f2dca0] bg-[#fffdf5] px-2.5 py-1.5 text-xs font-extrabold text-[#8a5300] transition hover:border-[#eab308] hover:bg-[#fef7dc] sm:gap-2 sm:px-3 sm:py-2"
     >
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#fef3c7] text-[#b45309]">
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#fef3c7] text-[#b45309] sm:h-8 sm:w-8">
         <svg
           width="16"
           height="16"

@@ -49,7 +49,7 @@ export default function KomunitasPage() {
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder="Cari nama teman, target PTN (misal: UI, ITB), jurusan, atau kelas..."
-          className="w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3.5 py-2.5 text-sm text-[var(--ink)] outline-none transition focus:border-[var(--blue)] focus:bg-white sm:max-w-md"
+          className="min-h-11 w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3.5 py-2.5 text-base text-[var(--ink)] outline-none transition focus:border-[var(--blue)] focus:bg-white sm:max-w-md sm:text-sm"
         />
         <div className="text-xs font-semibold text-[var(--muted)]">
           Menampilkan {filteredMembers.length} dari {allUsers.length} anggota

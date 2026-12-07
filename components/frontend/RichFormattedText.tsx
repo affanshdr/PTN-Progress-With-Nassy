@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import katex from "katex";
 
@@ -14,10 +15,10 @@ const MATH_TOKEN_REGEX =
   /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\((.+?)\\\)|(?<!\\)\$(?!\s)((?:[^$\\\n]|\\.)+?)(?<!\s)\$(?!\d)/g;
 
 /**
- * Matches inline bold (**...**) and italic (*...*) outside math segments.
+ * Matches Markdown images (![alt](/images/...)) or inline bold (**...**) and italic (*...*).
  */
 const STYLE_TOKEN_REGEX =
-  /\*\*([^*\n]+?)\*\*|(?<!\\)\*(?!\s)([^*\n]+?)(?<!\s)\*/g;
+  /!\[([^\]\n]*)\]\((\/images\/[a-zA-Z0-9_./-]+)\)|\*\*([^*\n]+?)\*\*|(?<!\\)\*(?!\s)([^*\n]+?)(?<!\s)\*/g;
 
 function isCurrencyFalsePositive(expr: string): boolean {
   return (
@@ -85,9 +86,24 @@ function renderStyledTextNodes(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(text.slice(lastIndex, start));
     }
 
-    const boldText = match[1];
-    const italicText = match[2];
-    if (boldText !== undefined) {
+    const imageAlt = match[1];
+    const imageSrc = match[2];
+    const boldText = match[3];
+    const italicText = match[4];
+    if (imageSrc !== undefined) {
+      nodes.push(
+        <span key={`${keyPrefix}-img-${tokenIdx}`} className="my-2.5 block">
+          <Image
+            src={imageSrc}
+            alt={imageAlt || "Ilustrasi soal"}
+            width={1024}
+            height={765}
+            unoptimized
+            className="h-auto max-h-80 w-auto max-w-full rounded-xl border border-[var(--border)] bg-white p-1.5 object-contain shadow-2xs"
+          />
+        </span>,
+      );
+    } else if (boldText !== undefined) {
       nodes.push(
         <strong key={`${keyPrefix}-b-${tokenIdx}`} className="font-extrabold">
           {boldText}

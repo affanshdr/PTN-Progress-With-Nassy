@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNassy } from "@/components/frontend/NassyProvider";
 import { RichFormattedText } from "@/components/frontend/RichFormattedText";
+import { SeparatedSubtestExamRunner } from "@/components/frontend/SeparatedSubtestExamRunner";
 import { formatSecondsAsClock, SNBT_SUBTEST_MAP } from "@/lib/progress-utils";
 import type {
   OptionLetter,
@@ -11,26 +13,33 @@ import type {
 } from "@/lib/supabase/types";
 import {
   ACTIVE_TRYOUT_SUBTESTS,
+  buildSubtestSections,
   computeSnbtScore,
-  drawRandomQuestionsPerSubbab,
-  estimateDurationMinutes,
+  computeSubtestsDurationMinutes,
+  computeSubtestsQuestionCount,
+  drawOfficialTryoutQuestions,
+  formatMinutesId,
   getQuestionOptionText,
   hasVisibleOption,
   OPTION_LETTERS,
+  resolveRestoredSectionState,
   TRYOUT_RANDOM_PRESETS,
+  UTBK_SUBTEST_SPEC_MAP,
+  type SubtestSection,
 } from "@/lib/tryout-random";
 
-const DRAFT_STORAGE_KEY = "nassy_random_tryout_draft_v1";
+const DRAFT_STORAGE_KEY = "nassy_random_tryout_draft_v2";
 const RECENT_IDS_STORAGE_KEY = "nassy_random_tryout_recent_ids_v1";
 const HISTORY_STORAGE_KEY = "nassy_random_tryout_history_v1";
 
 interface RandomTryoutDraft {
   questionIds: string[];
   subtests: SnbtSubtestCode[];
-  durationMinutes: number;
   answers: Record<string, OptionLetter>;
   flaggedIds: string[];
-  startedAtMs: number;
+  sectionIndex: number;
+  sectionStartedAtMs: number;
+  accumulatedElapsedSeconds: number;
 }
 
 interface RandomTryoutResult {
@@ -73,9 +82,12 @@ function saveJsonStorage<T>(key: string, value: T | null): void {
 }
 
 /**
- * Interactive randomized per-subbab Tryout simulator backed by the 650-question Tryout pool.
+ * Randomized UTBK-SNBT Tryout simulator backed by the 900-question Tryout pool.
+ * Subtests execute strictly in sequence with isolated timers and permanent lock on advance.
  */
 export function RandomTryoutView() {
+  const { showToast } = useNassy();
+
   const [pool, setPool] = useState<PracticeQuestion[]>([]);
   const [isLoadingPool, setIsLoadingPool] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -83,25 +95,28 @@ export function RandomTryoutView() {
   const [selectedSubtests, setSelectedSubtests] = useState<SnbtSubtestCode[]>([
     ...ACTIVE_TRYOUT_SUBTESTS,
   ]);
-  const [durationMinutes, setDurationMinutes] = useState(75);
-  const [shuffleAcrossSubtests, setShuffleAcrossSubtests] = useState(false);
-
   const [savedDraft, setSavedDraft] = useState<RandomTryoutDraft | null>(null);
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [history, setHistory] = useState<RandomTryoutHistoryEntry[]>([]);
 
-  const [activeQuestions, setActiveQuestions] = useState<PracticeQuestion[]>([]);
+  const [activeSections, setActiveSections] = useState<
+    SubtestSection<PracticeQuestion>[]
+  >([]);
+  const [sectionIndex, setSectionIndex] = useState(0);
+  const [activeIndexInSection, setActiveIndexInSection] = useState(0);
+  const [sectionSecondsLeft, setSectionSecondsLeft] = useState<number | null>(
+    null,
+  );
   const [answers, setAnswers] = useState<Record<string, OptionLetter>>({});
   const [flaggedIds, setFlaggedIds] = useState<string[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
-  const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
   const [result, setResult] = useState<RandomTryoutResult | null>(null);
 
-  const startedAtRef = useRef<number>(0);
-  const activeDurationMinRef = useRef<number>(75);
-  const activeSubtestsRef = useRef<SnbtSubtestCode[]>([...ACTIVE_TRYOUT_SUBTESTS]);
-  const autoSubmittedRef = useRef(false);
+  const sectionStartedAtRef = useRef<number>(0);
+  const accumulatedSecondsRef = useRef<number>(0);
+  const activeSubtestsRef = useRef<SnbtSubtestCode[]>([
+    ...ACTIVE_TRYOUT_SUBTESTS,
+  ]);
+  const sectionTimeoutFiredRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -127,7 +142,9 @@ export function RandomTryoutView() {
 
         setPool(loaded);
         setSavedDraft(
-          draft && draft.questionIds.length > 0 ? draft : null,
+          draft && Array.isArray(draft.questionIds) && draft.questionIds.length > 0
+            ? draft
+            : null,
         );
         setRecentIds(Array.isArray(recent) ? recent : []);
         setHistory(Array.isArray(prevHistory) ? prevHistory : []);
@@ -148,108 +165,143 @@ export function RandomTryoutView() {
     };
   }, []);
 
-  const topicCountBySubtest = useMemo(() => {
-    const counts: Partial<Record<SnbtSubtestCode, Set<string>>> = {};
-    for (const q of pool) {
-      const set = counts[q.subtest] ?? new Set<string>();
-      set.add(q.topic);
-      counts[q.subtest] = set;
-    }
-    const resultCounts: Partial<Record<SnbtSubtestCode, number>> = {};
-    for (const sub of ACTIVE_TRYOUT_SUBTESTS) {
-      resultCounts[sub] = counts[sub]?.size ?? 0;
-    }
-    return resultCounts;
-  }, [pool]);
-
-  const estimatedQuestionCount = useMemo(
-    () =>
-      selectedSubtests.reduce(
-        (acc, code) => acc + (topicCountBySubtest[code] ?? 0),
-        0,
-      ),
-    [selectedSubtests, topicCountBySubtest],
-  );
-
   const persistDraft = useCallback(
     (
-      questionList: PracticeQuestion[],
+      sections: readonly SubtestSection<PracticeQuestion>[],
+      nextSectionIdx: number,
       nextAnswers: Record<string, OptionLetter>,
       nextFlags: string[],
     ) => {
+      const ids = sections.flatMap((s) => s.questions.map((q) => q.id));
       saveJsonStorage<RandomTryoutDraft>(DRAFT_STORAGE_KEY, {
-        questionIds: questionList.map((q) => q.id),
+        questionIds: ids,
         subtests: activeSubtestsRef.current,
-        durationMinutes: activeDurationMinRef.current,
         answers: nextAnswers,
         flaggedIds: nextFlags,
-        startedAtMs: startedAtRef.current,
+        sectionIndex: nextSectionIdx,
+        sectionStartedAtMs: sectionStartedAtRef.current,
+        accumulatedElapsedSeconds: accumulatedSecondsRef.current,
       });
     },
     [],
   );
 
-  const finalizeAttempt = useCallback(() => {
-    if (activeQuestions.length === 0) return;
+  const finalizeAttempt = useCallback(
+    (
+      sections: readonly SubtestSection<PracticeQuestion>[],
+      finalAnswers: Record<string, OptionLetter>,
+      totalElapsedSeconds: number,
+    ) => {
+      const flatQuestions = sections.flatMap((sec) => sec.questions);
+      if (flatQuestions.length === 0) return;
 
-    let correctCount = 0;
-    for (const q of activeQuestions) {
-      if (answers[q.id] === q.correct_option) {
-        correctCount += 1;
+      let correctCount = 0;
+      for (const q of flatQuestions) {
+        if (finalAnswers[q.id] === q.correct_option) {
+          correctCount += 1;
+        }
       }
-    }
 
-    const totalQuestions = activeQuestions.length;
-    const score = computeSnbtScore(correctCount, totalQuestions);
-    const totalBudgetSec = activeDurationMinRef.current * 60;
-    const elapsedSec =
-      secondsLeft !== null
-        ? Math.max(0, totalBudgetSec - secondsLeft)
-        : Math.max(0, Math.floor((Date.now() - startedAtRef.current) / 1000));
+      const totalQuestions = flatQuestions.length;
+      const score = computeSnbtScore(correctCount, totalQuestions);
 
-    saveJsonStorage(DRAFT_STORAGE_KEY, null);
-    setSavedDraft(null);
+      saveJsonStorage(DRAFT_STORAGE_KEY, null);
+      setSavedDraft(null);
 
-    const nextRecent = Array.from(
-      new Set([...recentIds, ...activeQuestions.map((q) => q.id)]),
-    ).slice(-520);
-    setRecentIds(nextRecent);
-    saveJsonStorage(RECENT_IDS_STORAGE_KEY, nextRecent);
+      const nextRecent = Array.from(
+        new Set([...recentIds, ...flatQuestions.map((q) => q.id)]),
+      ).slice(-650);
+      setRecentIds(nextRecent);
+      saveJsonStorage(RECENT_IDS_STORAGE_KEY, nextRecent);
 
-    const entry: RandomTryoutHistoryEntry = {
-      finishedAt: new Date().toISOString(),
-      score,
-      correctCount,
-      totalQuestions,
-      subtests: [...activeSubtestsRef.current],
-    };
-    const nextHistory = [entry, ...history].slice(0, 8);
-    setHistory(nextHistory);
-    saveJsonStorage(HISTORY_STORAGE_KEY, nextHistory);
+      const entry: RandomTryoutHistoryEntry = {
+        finishedAt: new Date().toISOString(),
+        score,
+        correctCount,
+        totalQuestions,
+        subtests: [...activeSubtestsRef.current],
+      };
+      const nextHistory = [entry, ...history].slice(0, 8);
+      setHistory(nextHistory);
+      saveJsonStorage(HISTORY_STORAGE_KEY, nextHistory);
 
-    setResult({
-      questions: activeQuestions,
+      setResult({
+        questions: flatQuestions,
+        answers: finalAnswers,
+        durationSeconds: Math.max(1, totalElapsedSeconds),
+        score,
+        correctCount,
+      });
+      setActiveSections([]);
+      setSectionSecondsLeft(null);
+      showToast(`Tryout selesai! Skor SNBT kamu: ${score}`);
+    },
+    [history, recentIds, showToast],
+  );
+
+  const advanceOrFinalize = useCallback(
+    (timedOut = false) => {
+      const currSec = activeSections[sectionIndex];
+      if (!currSec) return;
+
+      const spentInCurr = timedOut
+        ? currSec.durationSeconds
+        : Math.min(
+            currSec.durationSeconds,
+            Math.max(
+              1,
+              Math.floor((Date.now() - sectionStartedAtRef.current) / 1000),
+            ),
+          );
+      const nextAccumulated = accumulatedSecondsRef.current + spentInCurr;
+      accumulatedSecondsRef.current = nextAccumulated;
+
+      if (sectionIndex < activeSections.length - 1) {
+        const nextIdx = sectionIndex + 1;
+        const nextSection = activeSections[nextIdx];
+        sectionStartedAtRef.current = Date.now();
+        sectionTimeoutFiredRef.current = false;
+
+        setSectionIndex(nextIdx);
+        setActiveIndexInSection(0);
+        setSectionSecondsLeft(nextSection.durationSeconds);
+        persistDraft(activeSections, nextIdx, answers, flaggedIds);
+        showToast(
+          timedOut
+            ? `Waktu ${currSec.subtest} habis — masuk ke ${nextSection.subtest}.`
+            : `Subtes ${currSec.subtest} dikunci. Lanjut ke ${nextSection.subtest}!`,
+        );
+        return;
+      }
+
+      finalizeAttempt(activeSections, answers, nextAccumulated);
+    },
+    [
+      activeSections,
       answers,
-      durationSeconds: elapsedSec,
-      score,
-      correctCount,
-    });
-    setActiveQuestions([]);
-    setSecondsLeft(null);
-    setShowSubmitConfirm(false);
-  }, [activeQuestions, answers, history, recentIds, secondsLeft]);
+      finalizeAttempt,
+      flaggedIds,
+      persistDraft,
+      sectionIndex,
+      showToast,
+    ],
+  );
 
-  // Active exam countdown
+  // Per-subtest countdown timer
   useEffect(() => {
-    if (activeQuestions.length === 0 || secondsLeft === null || result) {
+    if (
+      activeSections.length === 0 ||
+      sectionSecondsLeft === null ||
+      result !== null
+    ) {
       return;
     }
 
-    if (secondsLeft <= 0) {
-      if (!autoSubmittedRef.current) {
-        autoSubmittedRef.current = true;
+    if (sectionSecondsLeft <= 0) {
+      if (!sectionTimeoutFiredRef.current) {
+        sectionTimeoutFiredRef.current = true;
         const timerId = window.setTimeout(() => {
-          finalizeAttempt();
+          advanceOrFinalize(true);
         }, 0);
         return () => window.clearTimeout(timerId);
       }
@@ -257,47 +309,40 @@ export function RandomTryoutView() {
     }
 
     const interval = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev === null ? null : Math.max(0, prev - 1)));
+      setSectionSecondsLeft((prev) =>
+        prev === null ? null : Math.max(0, prev - 1),
+      );
     }, 1000);
     return () => window.clearInterval(interval);
-  }, [activeQuestions.length, secondsLeft, result, finalizeAttempt]);
+  }, [activeSections.length, advanceOrFinalize, result, sectionSecondsLeft]);
 
   function startNewRandomTryout(
     subtestsToUse: readonly SnbtSubtestCode[] = selectedSubtests,
-    minutesToUse = durationMinutes,
   ) {
     if (pool.length === 0 || subtestsToUse.length === 0) return;
 
-    const drawn = drawRandomQuestionsPerSubbab(
+    const drawn = drawOfficialTryoutQuestions(
       pool,
       subtestsToUse,
       new Set(recentIds),
-      shuffleAcrossSubtests,
     );
-    if (drawn.length === 0) return;
+    const sections = buildSubtestSections(drawn);
+    if (sections.length === 0) return;
 
     const nowMs = Date.now();
-    startedAtRef.current = nowMs;
-    activeDurationMinRef.current = minutesToUse;
-    activeSubtestsRef.current = [...subtestsToUse];
-    autoSubmittedRef.current = false;
+    sectionStartedAtRef.current = nowMs;
+    accumulatedSecondsRef.current = 0;
+    activeSubtestsRef.current = sections.map((s) => s.subtest);
+    sectionTimeoutFiredRef.current = false;
 
     setResult(null);
     setAnswers({});
     setFlaggedIds([]);
-    setCurrentIndex(0);
-    setActiveQuestions(drawn);
-    setSecondsLeft(minutesToUse * 60);
-    setShowSubmitConfirm(false);
-    setSavedDraft({
-      questionIds: drawn.map((q) => q.id),
-      subtests: [...subtestsToUse],
-      durationMinutes: minutesToUse,
-      answers: {},
-      flaggedIds: [],
-      startedAtMs: nowMs,
-    });
-    persistDraft(drawn, {}, []);
+    setActiveSections(sections);
+    setSectionIndex(0);
+    setActiveIndexInSection(0);
+    setSectionSecondsLeft(sections[0].durationSeconds);
+    persistDraft(sections, 0, {}, []);
   }
 
   function resumeSavedDraft() {
@@ -307,32 +352,41 @@ export function RandomTryoutView() {
       .map((id) => byId.get(id))
       .filter((item): item is PracticeQuestion => Boolean(item));
 
-    if (restored.length === 0) {
+    const sections = buildSubtestSections(restored);
+    if (sections.length === 0) {
       saveJsonStorage(DRAFT_STORAGE_KEY, null);
       setSavedDraft(null);
       return;
     }
 
-    const elapsedSec = Math.max(
-      0,
-      Math.floor((Date.now() - savedDraft.startedAtMs) / 1000),
-    );
-    const remainingSec = Math.max(
-      60,
-      savedDraft.durationMinutes * 60 - elapsedSec,
+    activeSubtestsRef.current = sections.map((s) => s.subtest);
+    const resolved = resolveRestoredSectionState(
+      sections,
+      savedDraft.sectionIndex ?? 0,
+      savedDraft.sectionStartedAtMs ?? Date.now(),
+      savedDraft.accumulatedElapsedSeconds ?? 0,
     );
 
-    startedAtRef.current = savedDraft.startedAtMs;
-    activeDurationMinRef.current = savedDraft.durationMinutes;
-    activeSubtestsRef.current = savedDraft.subtests;
-    autoSubmittedRef.current = false;
+    if (resolved.allExpired) {
+      finalizeAttempt(
+        sections,
+        savedDraft.answers ?? {},
+        resolved.accumulatedElapsedSeconds,
+      );
+      return;
+    }
+
+    sectionStartedAtRef.current = resolved.sectionStartedAtMs;
+    accumulatedSecondsRef.current = resolved.accumulatedElapsedSeconds;
+    sectionTimeoutFiredRef.current = false;
 
     setResult(null);
-    setAnswers(savedDraft.answers);
-    setFlaggedIds(savedDraft.flaggedIds);
-    setCurrentIndex(0);
-    setActiveQuestions(restored);
-    setSecondsLeft(remainingSec);
+    setAnswers(savedDraft.answers ?? {});
+    setFlaggedIds(savedDraft.flaggedIds ?? []);
+    setActiveSections(sections);
+    setSectionIndex(resolved.sectionIndex);
+    setActiveIndexInSection(0);
+    setSectionSecondsLeft(resolved.sectionSecondsLeft);
   }
 
   function toggleSubtestSelection(code: SnbtSubtestCode) {
@@ -344,27 +398,13 @@ export function RandomTryoutView() {
       : ACTIVE_TRYOUT_SUBTESTS.filter(
           (s) => s === code || selectedSubtests.includes(s),
         );
-
     setSelectedSubtests(next);
-    const nextCount = next.reduce(
-      (sum, c) => sum + (topicCountBySubtest[c] ?? 0),
-      0,
-    );
-    setDurationMinutes(estimateDurationMinutes(nextCount));
-  }
-
-  function applyPreset(
-    subtests: readonly SnbtSubtestCode[],
-    presetMinutes: number,
-  ) {
-    setSelectedSubtests([...subtests]);
-    setDurationMinutes(presetMinutes);
   }
 
   if (isLoadingPool) {
     return (
       <div className="rounded-2xl border border-[var(--border)] bg-white p-10 text-center text-sm text-[var(--muted)]">
-        Menyiapkan 770 soal Bank Tryout...
+        Menyiapkan 900 soal Bank Tryout...
       </div>
     );
   }
@@ -389,41 +429,47 @@ export function RandomTryoutView() {
     return (
       <RandomTryoutResultReview
         result={result}
-        onStartAnother={() => startNewRandomTryout(activeSubtestsRef.current, activeDurationMinRef.current)}
+        onStartAnother={() => startNewRandomTryout(activeSubtestsRef.current)}
         onBackToSetup={() => setResult(null)}
       />
     );
   }
 
-  if (activeQuestions.length > 0) {
+  if (activeSections.length > 0) {
     return (
-      <RandomTryoutExamRunner
-        questions={activeQuestions}
+      <SeparatedSubtestExamRunner
+        headerBadge="Tryout Acak Resmi SNBT"
+        title={`Simulasi Terpisah Per Subtes (${activeSections.length} Bagian)`}
+        sections={activeSections}
+        sectionIndex={sectionIndex}
+        activeIndexInSection={activeIndexInSection}
+        sectionSecondsLeft={sectionSecondsLeft ?? 0}
         answers={answers}
         flaggedIds={flaggedIds}
-        currentIndex={currentIndex}
-        secondsLeft={secondsLeft ?? 0}
-        showSubmitConfirm={showSubmitConfirm}
-        onSelectIndex={setCurrentIndex}
+        finalSubmitLabel="Ya, Kumpulkan & Nilai"
+        onSelectIndexInSection={setActiveIndexInSection}
         onSelectOption={(questionId, option) => {
           const next = { ...answers, [questionId]: option };
           setAnswers(next);
-          persistDraft(activeQuestions, next, flaggedIds);
+          persistDraft(activeSections, sectionIndex, next, flaggedIds);
         }}
         onToggleFlag={(questionId) => {
           const nextFlags = flaggedIds.includes(questionId)
             ? flaggedIds.filter((id) => id !== questionId)
             : [...flaggedIds, questionId];
           setFlaggedIds(nextFlags);
-          persistDraft(activeQuestions, answers, nextFlags);
+          persistDraft(activeSections, sectionIndex, answers, nextFlags);
         }}
-        onOpenSubmitConfirm={() => setShowSubmitConfirm(true)}
-        onCloseSubmitConfirm={() => setShowSubmitConfirm(false)}
-        onConfirmSubmit={finalizeAttempt}
+        onAdvanceOrSubmit={() => advanceOrFinalize(false)}
       />
     );
   }
 
+  const orderedSelected = ACTIVE_TRYOUT_SUBTESTS.filter((c) =>
+    selectedSubtests.includes(c),
+  );
+  const estimatedQuestionCount = computeSubtestsQuestionCount(orderedSelected);
+  const estimatedDurationMin = computeSubtestsDurationMinutes(orderedSelected);
   const recentSetCount = new Set(recentIds).size;
 
   return (
@@ -434,12 +480,12 @@ export function RandomTryoutView() {
             ← Kembali ke Tryout Mingguan
           </Link>
           <h1 className="mt-1 text-2xl font-bold text-[var(--ink)] sm:text-[28px]">
-            Tryout Acak Per Sub-Materi
+            Tryout Acak Resmi SNBT (Dipisah Per Subtes)
           </h1>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            Setiap sesi memilih <strong>1 soal secara acak dari tiap sub-materi</strong>{" "}
-            pada Bank Soal Tryout ({pool.length} soal terpisah dari Latihan Kelas) sehingga
-            komposisi dan urutannya selalu berbeda di setiap percobaan.
+            Mengikuti format UTBK-SNBT sesungguhnya: setiap subtes dikerjakan{" "}
+            <strong>terpisah berurutan dengan timer masing-masing</strong> (tidak
+            digabung), dan soal ditarik acak dari {pool.length} bank soal Tryout.
           </p>
         </div>
       </div>
@@ -451,9 +497,9 @@ export function RandomTryoutView() {
               Sesi Belum Selesai Ditemukan
             </div>
             <p className="mt-0.5 text-sm font-semibold text-[var(--navy)]">
-              {Object.keys(savedDraft.answers).length} dari{" "}
+              {Object.keys(savedDraft.answers ?? {}).length} dari{" "}
               {savedDraft.questionIds.length} soal sudah dijawab. Kamu bisa
-              lanjutkan atau mulai pola baru.
+              lanjutkan atau mulai paket acak baru.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -484,18 +530,15 @@ export function RandomTryoutView() {
           const isSelected =
             selectedSubtests.length === preset.subtests.length &&
             preset.subtests.every((s) => selectedSubtests.includes(s));
-          const presetQuestionTotal = preset.subtests.reduce(
-            (sum, code) => sum + (topicCountBySubtest[code] ?? 0),
-            0,
+          const presetQuestionTotal = computeSubtestsQuestionCount(
+            preset.subtests,
           );
 
           return (
             <button
               key={preset.id}
               type="button"
-              onClick={() =>
-                applyPreset(preset.subtests, preset.durationMinutes)
-              }
+              onClick={() => setSelectedSubtests([...preset.subtests])}
               className={`cursor-pointer rounded-2xl border p-4 text-left transition ${
                 isSelected
                   ? "border-[var(--blue)] bg-[var(--blue-soft)]/50 ring-1 ring-[var(--blue)]"
@@ -504,7 +547,7 @@ export function RandomTryoutView() {
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--blue)]">
-                  {presetQuestionTotal} Soal · {preset.durationMinutes} Menit
+                  {presetQuestionTotal} Soal · {formatMinutesId(preset.durationMinutes)}
                 </span>
                 {isSelected && (
                   <span className="text-xs font-extrabold text-[var(--blue)]">
@@ -523,15 +566,17 @@ export function RandomTryoutView() {
         })}
       </div>
 
-      {/* Custom Subtest & Pattern Config */}
+      {/* Subtest Sequence, Quota & Timer Breakdown */}
       <div className="rounded-2xl border border-[var(--border)] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold text-[var(--navy)]">
-              Konfigurasi Subtes &amp; Pola Acak
+              Rincian Subtes &amp; Timer Terpisah (SNBT Resmi)
             </h2>
             <p className="text-xs text-[var(--muted)]">
-              Kustomisasi subtes yang diujikan atau gunakan preset di atas.
+              Klik subtes untuk memilih fokus tertentu, atau gunakan preset penuh
+              di atas. Setiap subtes terkunci otomatis setelah dikumpulkan / waktu
+              habis.
             </p>
           </div>
           <span className="rounded-lg bg-[#f3f6fb] px-3 py-1.5 text-xs font-bold text-[var(--navy)]">
@@ -539,10 +584,10 @@ export function RandomTryoutView() {
           </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {ACTIVE_TRYOUT_SUBTESTS.map((code) => {
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {ACTIVE_TRYOUT_SUBTESTS.map((code, seqIdx) => {
             const active = selectedSubtests.includes(code);
-            const topicCount = topicCountBySubtest[code] ?? 0;
+            const spec = UTBK_SUBTEST_SPEC_MAP[code];
             const info = SNBT_SUBTEST_MAP[code];
             return (
               <button
@@ -557,13 +602,13 @@ export function RandomTryoutView() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-extrabold text-[var(--blue)]">
-                    {code}
+                    {seqIdx + 1}. {code} ({spec.group})
                   </span>
-                  <span className="text-[11px] font-bold text-[var(--muted)]">
-                    {topicCount} subbab
+                  <span className="text-[11px] font-bold text-[var(--navy)]">
+                    {spec.questionCount} soal · {spec.durationLabel}
                   </span>
                 </div>
-                <div className="mt-1 truncate text-xs font-bold text-[var(--navy)]">
+                <div className="mt-1 truncate text-xs font-bold text-[var(--ink)]">
                   {info?.name}
                 </div>
               </button>
@@ -571,32 +616,27 @@ export function RandomTryoutView() {
           })}
         </div>
 
-        <div className="mt-4 flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-center">
-          <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-[var(--ink)]">
-            <input
-              type="checkbox"
-              checked={shuffleAcrossSubtests}
-              onChange={(e) => setShuffleAcrossSubtests(e.target.checked)}
-              className="h-4 w-4 rounded border-[var(--border)] accent-[var(--blue)]"
-            />
-            Acak urutan soal lintas subtes (campur semua subbab)
-          </label>
+        <div className="mt-4 flex flex-col justify-between gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-center">
+          <div className="text-xs text-[var(--muted)]">
+            Urutan pengerjaan:{" "}
+            <strong className="text-[var(--navy)]">
+              {orderedSelected.join(" → ")}
+            </strong>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="text-right text-xs text-[var(--muted)]">
               <strong className="text-sm text-[var(--navy)]">
                 {estimatedQuestionCount} Soal
               </strong>{" "}
-              · {durationMinutes} menit
+              · Total {formatMinutesId(estimatedDurationMin)}
             </div>
             <button
               type="button"
-              onClick={() =>
-                startNewRandomTryout(selectedSubtests, durationMinutes)
-              }
+              onClick={() => startNewRandomTryout(orderedSelected)}
               className="cursor-pointer rounded-xl bg-[var(--navy)] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[var(--blue)]"
             >
-              Mulai Tryout Acak →
+              Mulai Tryout Terpisah →
             </button>
           </div>
         </div>
@@ -635,279 +675,10 @@ export function RandomTryoutView() {
                   </span>
                 </div>
                 <div className="mt-1 truncate text-[11px] font-semibold text-[var(--navy)]">
-                  {item.subtests.join(" · ")}
+                  {item.subtests.join(" → ")}
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function RandomTryoutExamRunner({
-  questions,
-  answers,
-  flaggedIds,
-  currentIndex,
-  secondsLeft,
-  showSubmitConfirm,
-  onSelectIndex,
-  onSelectOption,
-  onToggleFlag,
-  onOpenSubmitConfirm,
-  onCloseSubmitConfirm,
-  onConfirmSubmit,
-}: {
-  questions: PracticeQuestion[];
-  answers: Record<string, OptionLetter>;
-  flaggedIds: string[];
-  currentIndex: number;
-  secondsLeft: number;
-  showSubmitConfirm: boolean;
-  onSelectIndex: (idx: number) => void;
-  onSelectOption: (questionId: string, option: OptionLetter) => void;
-  onToggleFlag: (questionId: string) => void;
-  onOpenSubmitConfirm: () => void;
-  onCloseSubmitConfirm: () => void;
-  onConfirmSubmit: () => void;
-}) {
-  const currentQuestion = questions[currentIndex] ?? questions[0];
-  const answeredCount = Object.keys(answers).length;
-  const progressPct =
-    questions.length > 0
-      ? Math.round((answeredCount / questions.length) * 100)
-      : 0;
-  const isFlagged = flaggedIds.includes(currentQuestion.id);
-
-  return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-2xs sm:p-5">
-        <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <div className="min-w-0">
-            <div className="text-xs font-extrabold text-[var(--blue)]">
-              Tryout Acak Per Sub-Materi
-            </div>
-            <h1 className="m-0 text-lg font-extrabold text-[var(--navy)]">
-              Pola Acak Unik ({questions.length} Subbab Terpilih)
-            </h1>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:justify-end">
-            <div
-              className={`rounded-xl px-3.5 py-2 font-mono text-sm font-extrabold ${
-                secondsLeft <= 180
-                  ? "bg-[#fef3f2] text-[#b42318]"
-                  : "bg-[var(--blue-soft)] text-[var(--navy)]"
-              }`}
-            >
-              ⏱ {formatSecondsAsClock(secondsLeft)}
-            </div>
-            <button
-              type="button"
-              onClick={onOpenSubmitConfirm}
-              className="flex-1 cursor-pointer rounded-lg bg-[#147a4b] px-4 py-2 text-center text-sm font-extrabold text-white transition hover:-translate-y-0.5 sm:flex-none"
-            >
-              Selesai &amp; Nilai
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-3.5 border-t border-[var(--border)] pt-3">
-          <div className="flex items-center justify-between text-xs font-bold text-[var(--muted)]">
-            <span>Progres Pengerjaan Tryout</span>
-            <span className="text-[var(--navy)]">
-              {answeredCount} / {questions.length} terjawab ({progressPct}%)
-            </span>
-          </div>
-          <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#eef2f6]">
-            <div
-              className="h-full rounded-full bg-[var(--blue)] transition-all"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_260px]">
-        <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-2xs">
-          <div className="p-4 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-[var(--blue-soft)] px-3 py-1 text-xs font-extrabold text-[var(--blue)]">
-                  {currentQuestion.subtest}
-                </span>
-                <span className="text-xs font-semibold text-[var(--muted)]">
-                  {SNBT_SUBTEST_MAP[currentQuestion.subtest]?.name} · Soal{" "}
-                  {currentIndex + 1} dari {questions.length}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onToggleFlag(currentQuestion.id)}
-                className={`cursor-pointer rounded-lg border px-3 py-1 text-xs font-bold ${
-                  isFlagged
-                    ? "border-[#f39c12] bg-[#fff8e6] text-[#9b6200]"
-                    : "border-[var(--border)] bg-white text-[var(--muted)]"
-                }`}
-              >
-                {isFlagged ? "⚑ Ditandai Ragu" : "⚐ Tandai Ragu-ragu"}
-              </button>
-            </div>
-
-            <RichFormattedText
-              text={currentQuestion.question_text}
-              className="mt-4 space-y-2.5 text-[15px] leading-relaxed font-medium text-[var(--ink)]"
-            />
-
-            <div className="mt-4 space-y-2.5">
-              {OPTION_LETTERS.filter(
-                (letter) =>
-                  letter !== "E" ||
-                  hasVisibleOption(
-                    getQuestionOptionText(currentQuestion, letter),
-                  ),
-              ).map((letter) => {
-                const chosen = answers[currentQuestion.id] === letter;
-                return (
-                  <button
-                    key={letter}
-                    type="button"
-                    onClick={() => onSelectOption(currentQuestion.id, letter)}
-                    className={`flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-left text-sm transition ${
-                      chosen
-                        ? "border-[var(--blue)] bg-[var(--blue-soft)] ring-1 ring-[var(--blue)]"
-                        : "border-[var(--border)] bg-white hover:border-[#b8ceee]"
-                    }`}
-                  >
-                    <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-extrabold ${
-                        chosen
-                          ? "bg-[var(--blue)] text-white"
-                          : "bg-[#f3f6fb] text-[var(--navy)]"
-                      }`}
-                    >
-                      {letter}
-                    </span>
-                    <RichFormattedText
-                      text={getQuestionOptionText(currentQuestion, letter)}
-                      className="min-w-0 flex-1 text-sm leading-relaxed text-[var(--ink)]"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[#fafbfe] px-4 py-3 sm:px-6">
-            <button
-              type="button"
-              disabled={currentIndex === 0}
-              onClick={() => onSelectIndex(Math.max(0, currentIndex - 1))}
-              className="cursor-pointer rounded-lg border border-[var(--border)] bg-white px-4 py-2 text-xs font-bold text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              ← Sebelumnya
-            </button>
-            <div className="text-xs font-bold text-[var(--muted)]">
-              Soal {currentIndex + 1} / {questions.length}
-            </div>
-            {currentIndex < questions.length - 1 ? (
-              <button
-                type="button"
-                onClick={() =>
-                  onSelectIndex(Math.min(questions.length - 1, currentIndex + 1))
-                }
-                className="cursor-pointer rounded-lg bg-[var(--blue)] px-4 py-2 text-xs font-bold text-white"
-              >
-                Selanjutnya →
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={onOpenSubmitConfirm}
-                className="cursor-pointer rounded-lg bg-[#147a4b] px-4 py-2 text-xs font-extrabold text-white"
-              >
-                Selesai &amp; Kumpulkan →
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Question Grid Navigator */}
-        <aside className="h-fit rounded-2xl border border-[var(--border)] bg-white p-4 shadow-2xs">
-          <div className="text-xs font-extrabold text-[var(--navy)]">
-            Navigasi Nomor ({answeredCount}/{questions.length})
-          </div>
-          <div className="mt-3 grid grid-cols-5 gap-2">
-            {questions.map((q, idx) => {
-              const isCurrent = idx === currentIndex;
-              const isAns = Boolean(answers[q.id]);
-              const isFlag = flaggedIds.includes(q.id);
-
-              let btnClass =
-                "border-[var(--border)] bg-[#f8fafd] text-[var(--muted)]";
-              if (isAns) {
-                btnClass = "border-[var(--blue)] bg-[var(--blue)] text-white";
-              }
-              if (isFlag) {
-                btnClass = "border-[#f39c12] bg-[#fff4d9] text-[#9b6200]";
-              }
-              if (isCurrent) {
-                btnClass += " ring-2 ring-[var(--navy)] ring-offset-1";
-              }
-
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => onSelectIndex(idx)}
-                  className={`cursor-pointer rounded-lg border py-2 text-xs font-extrabold transition ${btnClass}`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-      </div>
-
-      {showSubmitConfirm && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-extrabold text-[var(--navy)]">
-              Selesaikan Tryout Acak?
-            </h2>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              Kamu telah menjawab <strong>{answeredCount}</strong> dari{" "}
-              <strong>{questions.length}</strong> soal
-              {flaggedIds.length > 0
-                ? ` (${flaggedIds.length} ditandai ragu-ragu)`
-                : ""}
-              . Setelah dikumpulkan, pembahasan dan sub-materi tiap soal akan
-              langsung dibuka.
-            </p>
-            <div className="mt-5 flex justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={onCloseSubmitConfirm}
-                className="cursor-pointer rounded-lg border border-[var(--border)] bg-white px-4 py-2 text-xs font-bold text-[var(--ink)]"
-              >
-                Lanjut Mengerjakan
-              </button>
-              <button
-                type="button"
-                onClick={onConfirmSubmit}
-                className="cursor-pointer rounded-lg bg-[#147a4b] px-4 py-2 text-xs font-extrabold text-white"
-              >
-                Ya, Nilai Sekarang
-              </button>
-            </div>
           </div>
         </div>
       )}
@@ -976,7 +747,7 @@ function RandomTryoutResultReview({
             ← Atur Paket / Kembali ke Konfigurasi
           </button>
           <h1 className="mt-1 text-2xl font-bold text-[var(--ink)] sm:text-[28px]">
-            Hasil &amp; Pembahasan Tryout Acak
+            Hasil &amp; Pembahasan Tryout SNBT
           </h1>
         </div>
 
@@ -985,7 +756,7 @@ function RandomTryoutResultReview({
           onClick={onStartAnother}
           className="cursor-pointer rounded-xl bg-[var(--navy)] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[var(--blue)]"
         >
-          Acak Pola Baru Sekarang →
+          Acak Paket Baru Sekarang →
         </button>
       </div>
 
@@ -1004,7 +775,7 @@ function RandomTryoutResultReview({
             {result.correctCount}/{totalQuestions}
           </div>
           <div className="text-[11px] text-[var(--muted)]">
-            {missedTopics.length} subbab perlu diulang
+            {missedTopics.length} soal perlu evaluasi
           </div>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-white p-4">
@@ -1015,11 +786,11 @@ function RandomTryoutResultReview({
           <div className="text-[11px] text-[var(--muted)]">Ketepatan</div>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-white p-4">
-          <div className="text-xs text-[var(--muted)]">Waktu Pakai</div>
+          <div className="text-xs text-[var(--muted)]">Total Waktu Pakai</div>
           <div className="mt-1 text-2xl font-extrabold text-[var(--ink)] sm:text-3xl">
             {formatSecondsAsClock(result.durationSeconds)}
           </div>
-          <div className="text-[11px] text-[var(--muted)]">Durasi selesai</div>
+          <div className="text-[11px] text-[var(--muted)]">Akumulasi subtes</div>
         </div>
       </div>
 
@@ -1028,7 +799,7 @@ function RandomTryoutResultReview({
         <h2 className="text-base font-bold text-[var(--ink)]">
           Analisis Per Subtes
         </h2>
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ACTIVE_TRYOUT_SUBTESTS.map((code) => {
             const stat = subtestStats.get(code);
             if (!stat) return null;
@@ -1069,8 +840,7 @@ function RandomTryoutResultReview({
         <div className="rounded-2xl border border-[#f5d5a7] bg-[#fffaf0] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-extrabold text-[#8a5200]">
-              Sub-Materi Yang Perlu Dipelajari Ulang ({missedTopics.length}{" "}
-              Subbab)
+              Sub-Materi Yang Perlu Dipelajari Ulang ({missedTopics.length} Soal)
             </h2>
             <Link
               href="/bank-soal"
@@ -1080,9 +850,13 @@ function RandomTryoutResultReview({
             </Link>
           </div>
           <div className="mt-2.5 flex flex-wrap gap-2">
-            {missedTopics.map((q) => (
+            {Array.from(
+              new Map(
+                missedTopics.map((q) => [`${q.subtest}|${q.topic}`, q]),
+              ).values(),
+            ).map((q) => (
               <span
-                key={q.id}
+                key={`${q.subtest}-${q.topic}`}
                 className="rounded-lg border border-[#efd9b0] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--navy)]"
               >
                 <strong className="text-[var(--blue)]">{q.subtest}</strong> ·{" "}
@@ -1165,6 +939,7 @@ function RandomTryoutResultReview({
               </div>
 
               <RichFormattedText
+                as="div"
                 text={item.question_text}
                 className="mt-3 space-y-2 text-sm leading-relaxed font-medium text-[var(--ink)]"
               />

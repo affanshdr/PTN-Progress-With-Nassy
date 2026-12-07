@@ -136,7 +136,7 @@ export function TopupGatewayModal({
         }
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-[540px] overflow-auto rounded-2xl border border-[#e5eaf1] bg-white p-5 shadow-2xl sm:p-6">
+      <div className="max-h-[90dvh] w-full max-w-[540px] overflow-y-auto rounded-2xl border border-[#e5eaf1] bg-white p-5 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
@@ -157,7 +157,7 @@ export function TopupGatewayModal({
               setActiveOrder(null);
               onClose();
             }}
-            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#e5eaf1] bg-white text-base font-bold text-[var(--muted)] transition hover:bg-[#f5f8fc] hover:text-[var(--navy)]"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#e5eaf1] bg-white text-xl font-bold text-[var(--muted)] transition hover:bg-[#f5f8fc] hover:text-[var(--navy)]"
           >
             ×
           </button>
@@ -244,7 +244,7 @@ export function TopupGatewayModal({
               type="button"
               disabled={isProcessing}
               onClick={() => void handleCreateOrder()}
-              className="w-full cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-11 w-full cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isProcessing ? "Membuat Tagihan..." : "Lanjut ke Pembayaran →"}
             </button>

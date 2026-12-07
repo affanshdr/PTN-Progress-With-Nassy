@@ -210,7 +210,7 @@ export default function LiveClassPage() {
           aria-label="Filter subtes live class"
           value={subtestFilter}
           onChange={(event) => setSubtestFilter(event.target.value)}
-          className="w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2 text-xs font-bold text-[var(--ink)] outline-none focus:border-[var(--blue)] sm:w-auto"
+          className="min-h-11 w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2 text-base font-bold text-[var(--ink)] outline-none focus:border-[var(--blue)] sm:w-auto sm:text-xs"
         >
           <option value="ALL">Semua Subtes</option>
           {SNBT_SUBTESTS.map((sub) => (
@@ -403,7 +403,7 @@ export default function LiveClassPage() {
                 type="button"
                 disabled={isPurchasing}
                 onClick={() => setShowConfirmModal(false)}
-                className="w-full cursor-pointer rounded-lg border border-[#dce4ef] bg-white px-4 py-2.5 text-sm font-bold text-[var(--muted)] sm:w-auto"
+                className="min-h-11 w-full cursor-pointer rounded-lg border border-[#dce4ef] bg-white px-4 py-2.5 text-sm font-bold text-[var(--muted)] sm:w-auto"
               >
                 Batal
               </button>
@@ -415,7 +415,7 @@ export default function LiveClassPage() {
                     setShowConfirmModal(false);
                     openTopupModal();
                   }}
-                  className="w-full cursor-pointer rounded-lg bg-[var(--blue)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--blue-hover)] sm:w-auto"
+                  className="min-h-11 w-full cursor-pointer rounded-lg bg-[var(--blue)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--blue-hover)] sm:w-auto"
                 >
                   Isi Coin Sekarang →
                 </button>
@@ -424,7 +424,7 @@ export default function LiveClassPage() {
                   type="button"
                   disabled={isPurchasing}
                   onClick={() => void handleBuyPass()}
-                  className="w-full cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] disabled:opacity-60 sm:w-auto"
+                  className="min-h-11 w-full cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] disabled:opacity-60 sm:w-auto"
                 >
                   {isPurchasing
                     ? "Memproses..."

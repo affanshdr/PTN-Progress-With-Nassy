@@ -1,17 +1,14 @@
 -- ============================================================================
--- PTN Progress with Nassy - Seed Bank Soal Latihan Kelas (770 Soal / 10 per Sub-Materi)
--- Mencakup PK (12 Sub-Materi / 120 Soal), PBM (12 Sub-Materi / 120 Soal),
--- LBI (12 Sub-Materi / 120 Soal), LBE (17 Sub-Materi / 170 Soal),
--- PPU (12 Sub-Materi / 120 Soal), dan PU (12 Sub-Materi / 120 Soal)
--- (masing-masing seimbang 3 Mudah, 4 Sedang, 3 Sulit).
--- Sisa 770 soal lainnya disimpan di public.tryout_question_pool (20261119_tryout_random_pool.sql).
--- Subtes PM masih dikosongkan sementara sesuai kesiapan materi.
+-- PTN Progress with Nassy - Seed Bank Soal Latihan Kelas (900 Soal / 10 per Sub-Materi)
+-- Mencakup seluruh 7 subtes resmi SNBT (90 sub-materi):
+-- PK (12/120), PM (13/130), PU (12/120), PPU (12/120), PBM (12/120),
+-- LBI (12/120), dan LBE (17/170) — masing-masing seimbang 3 Mudah, 4 Sedang, 3 Sulit.
+-- Sisa 900 soal lainnya disimpan di public.tryout_question_pool (20261119_tryout_random_pool.sql).
 -- ============================================================================
 
--- Hapus soal PM, dummy lama, serta soal yang dipindahkan ke Bank Soal Tryout
+-- Bersihkan soal lama atau soal yang dipindahkan ke Bank Soal Tryout
 delete from public.practice_questions
-where subtest = 'PM'
-   or id not in (
+where id not in (
   '1aadff2f-6154-57d4-940e-1be0535759d1',
   '5464c5e9-db43-5be0-9c48-abc88e298f7e',
   'dcd60ac3-2ec5-5936-acac-810851bf222f',
@@ -132,6 +129,136 @@ where subtest = 'PM'
   '5fe049cd-f5f3-56e4-be00-dd77e940c3ee',
   'e4773c27-7e6c-56a6-bc0a-f4bbcc293aa5',
   '5476a0d6-52b9-5a77-a5cc-f916ce3e291d',
+  '2c7c4e54-835f-553d-9ae0-7f67c769afc5',
+  '5ff4fd7d-c0ed-5d9b-ad9b-0d32199c05cb',
+  '8f1ead73-87b5-594c-add7-31223667b9aa',
+  'cfe31fd3-f066-5fd4-9767-3c62b43324fb',
+  '089402a7-6a1b-51fb-ab83-325e4bb82d55',
+  '5497c57a-398e-54c8-b663-16d97008ebeb',
+  '3ddf768d-c45e-5f18-a3af-972a0abdaae3',
+  '21885df3-e165-52ba-89f0-2c1858e157ee',
+  '1a80320d-54e6-56d3-b927-e564c664f9e2',
+  '39801360-55ff-5fe0-84b8-48a318514ba6',
+  '13ca8dfe-5bec-5722-88d9-94f311f01f44',
+  'cf5d1e0e-b453-54ff-98f9-804c8b051e0c',
+  'ad0f4f3f-8885-5597-a876-ac73d70e1951',
+  'de687bb4-b37b-53fc-98c5-7561437db5e4',
+  '9878fe02-3c25-5794-9cc1-ee7072ddd6a1',
+  'a4f07831-4fd2-57f7-b6f4-50fda31d021c',
+  '7c3a6fa7-8df1-55d3-8e70-5d4e9dec2894',
+  '774a27a6-7c1e-52eb-9b60-111eb170c72b',
+  'f1d8c15f-cfb7-5783-93bd-02a228d9bb73',
+  '15a3b951-d0d7-57f5-842e-16058d4cc274',
+  '10386813-ead7-51b8-9432-81a49e406199',
+  '8ce2f7f0-f015-521a-9952-fd8e47bfe6e0',
+  '81289b76-8ea8-5607-8cde-859ef04f1cfe',
+  '2b75261f-7a6f-5776-9e00-7928ceaf16a0',
+  '626ca48b-21df-5d3b-a986-4f72b9b83b20',
+  '652e7e39-0fe6-592b-8b46-cacb61994619',
+  'baceb2ea-534b-5116-9034-57685c0ef6e1',
+  'e4243ac6-4ce9-58d5-8f8d-51fae27f6e5c',
+  'b541747e-63e5-5398-875e-7e55c35982ef',
+  '48259090-1592-567b-b58b-ffd944f9bac7',
+  '68ec4031-9d39-5b0e-ac3a-dbe0aa13043c',
+  '48b7d408-b11b-5ff1-a487-772a4aa8ba11',
+  '3cf386e0-3f25-53ea-9130-4109da7c5c98',
+  'd17306d1-d4a7-5f53-bdcb-4799198d4465',
+  '4ddb1873-5069-587b-a3c0-858fdd3c7ecf',
+  'fbf0ed47-91db-5833-a493-1feed2c64dcf',
+  '8dd1733a-b6a2-511c-a549-9467933e26a6',
+  '950124bb-41f3-5c17-b1a8-5e629e476d8e',
+  '915969de-e027-59f6-9147-32be5e1efaac',
+  'fc52de81-b96d-5966-a33c-3f02b5a1d502',
+  '17168cef-3d9b-58bc-8e99-fa2f2db0c0d0',
+  'f94b29fd-b71d-57b6-98c6-22ecdecc53e6',
+  '37ad4628-4356-5329-ac7f-f2c49efcd788',
+  'f3887ed0-b161-59fb-9a75-28ee6dbf78bc',
+  'e5369eb8-bb5d-58af-b541-074f83d8dc83',
+  '2558a696-1a43-5b0e-a002-73c13bbbf2c5',
+  '1413dda9-184b-5b05-9936-7eba7157b154',
+  '7b87b174-9c7c-518c-8510-544430a06c7a',
+  '117bbaf6-9713-5024-8a75-ca98d6e8706e',
+  'bfadcb9a-4743-5422-b616-e1ae2af7a259',
+  'e7334436-4264-5254-939d-03344f1c99d5',
+  '5b00a75b-b48e-53da-b4fd-ead3971a4596',
+  '3b6dda08-4925-58c4-b433-1363b7546a96',
+  '85a0679b-7e64-5bcf-aea6-d45516e14c55',
+  '9d38861f-def9-55c4-a8f5-5f9ce97dfe61',
+  'd4f0bccd-f199-5e28-9545-5d2393266b9a',
+  '3353a9f7-0a88-5774-a583-069ca6f74b13',
+  '9a281520-057b-5748-958d-6310536d1997',
+  '4f630116-a89d-516f-b6c8-91164462ae52',
+  '0b08bf19-0471-5e6f-b84c-0bf930609538',
+  'c2bf3528-06eb-5d96-9229-b58e65fddb85',
+  '9fb8894a-4f50-53ca-a9c1-494ed69570e0',
+  '8c1ecc09-6b25-566c-beb5-6c8b9dc265cd',
+  'a068086f-5f43-5803-b083-925b87e509a3',
+  'ee95fc3b-ff37-5703-bbbb-7eff2ab9848b',
+  'ada0866b-2e8b-5b78-a0e4-76f9c7de08b8',
+  'd924d4cc-de7b-5e88-8190-1922e1926269',
+  '0293dcd7-fffb-5ed9-b016-e24e64de034b',
+  '4c9563e2-e267-5c84-99be-67b5365aacdf',
+  '6575f600-61d7-5409-abd7-e4d16307ad98',
+  '08a6fd7c-4f2d-5042-ab3d-65107d478974',
+  '74709253-9643-58bb-bec6-2e0b08d29e09',
+  'a5efa709-2ad7-5733-bf9d-6aaf785563c2',
+  '130f8758-5915-590d-a6ce-f54329d44cc4',
+  'd4c7810a-77fb-5706-8ee7-5c4502dde339',
+  '5a13ce29-9fd9-5d4d-a97c-1a22bcd81b10',
+  '25634347-71d2-5255-8645-e2041d2c98c6',
+  'd13aad82-543b-5915-b193-3b9390dc2a93',
+  '1b64ec3d-a558-596d-9909-17305e1c7e57',
+  '363f64c7-c8df-5804-a99c-244e37eafc75',
+  '5a3626bc-86d2-551e-a44e-a8544da651d9',
+  '4ecd6c45-edb5-5e83-bfc7-adcafbf7b9f8',
+  'dc3f099f-644e-58ab-b56f-0417129b72be',
+  'c639af5d-e769-5053-829f-bdf8b46d025e',
+  'de01466f-a749-549f-a382-36863a9edf98',
+  '8cb18d09-03b6-5436-8264-197ff9031a0c',
+  'e8b2cf66-3a5d-5769-b7fa-865b9b4f453e',
+  '8d65940d-9faf-5bde-a0ee-39dd52f1cfba',
+  '31ffcf45-e82a-5b95-aab4-f5643b89f20a',
+  'a36e3ccd-2cab-5427-9b1e-3deb27ea54a1',
+  'ce0c320b-fea5-5b2c-b98d-6aa2f49346fe',
+  '48af1937-aa08-5ae4-8c6c-7476252cb15a',
+  'f76e389b-4b38-5d1d-8fe7-6b58a9505b86',
+  'fb8bdd23-4e65-52e3-a255-709322aedda1',
+  '84d799ae-aa05-5217-a691-48048e91cc54',
+  '4c00bcce-d18a-59b3-84eb-c089648a673a',
+  '7db2e349-ed4a-5609-b839-0f6d406b500e',
+  '66534ad9-ac55-5d25-a596-449cdf7ddd8c',
+  '2747f9b6-08fd-5f20-9fa6-db04688e4d42',
+  'a8f2a3d8-9fc0-5305-8fa9-8efdbbb34a22',
+  'e68bee41-c137-52c7-9d48-65ee25dc02b4',
+  '2494b519-7e2a-599e-94fa-77c793f85197',
+  '908cb3ea-d9ab-576c-b840-1275f6674ae0',
+  'c34923d5-fddb-58ce-ae46-bb03e9c86dc1',
+  'e112fa13-d453-54b3-b3e7-588fbf753edb',
+  '47bb4699-2f4e-500d-93b7-c56d90df7090',
+  '10f754b7-4f10-580e-ab3f-b227e53c1edb',
+  '5d31e81e-bbe4-5069-b6d3-8eb213430c4f',
+  '69a06085-5d80-55aa-ae58-2b4103b9b01b',
+  '098801ac-e1d3-5270-b2f5-61ef778d9450',
+  '58043106-1a28-522d-a816-51ea69567f1a',
+  '254a0a13-5b80-5369-a182-8dc870602b97',
+  '3835858e-c865-5c01-889a-821ba9b801ab',
+  '8810ee60-5943-5016-8f00-5d4033aa9234',
+  '1af28a4b-a5c7-5de2-9163-6390610eef56',
+  '5d6f8137-51cb-595a-b796-2adf4b5f7e18',
+  '5076f42f-3d8d-5d9a-a7fa-07a0f30ffbac',
+  'bcb8f3e2-8bfb-5fb9-86e4-4b85b1d74b84',
+  '8c2b161a-78fc-5d6f-9b06-0333244d2c39',
+  '264e5e3f-08fb-5353-a62a-c894970f46e9',
+  '58a413f8-91f4-5997-a3d5-77cf2e0e936b',
+  '4787d9c3-bdb4-55e3-9ba6-8461170891f4',
+  'eb967f5a-160b-5034-8c52-ba1ba4fddda8',
+  '230d19ee-1477-5730-8d7a-f686f5ade4c1',
+  '72fa1b4c-93d4-5693-bc59-4dc7afc3af78',
+  '26e6afac-7b9f-5714-aeea-81eac4f22d2a',
+  '70de9ab3-97d6-56ae-83fd-cc12c94664e6',
+  '69a05b24-8252-5d4c-adc0-a29c99007a33',
+  'b69cab31-4f47-5c4e-bd0b-2807d86877ff',
+  'c1ba24fc-4056-5d13-a02b-b5b9485fafd4',
   'cbb2d67f-c612-5451-afdb-ba085ce11a8e',
   '5c95af7a-3845-53d1-bd87-bdba74e2f11d',
   '6c77296f-b553-593f-ab0d-92158c76436b',
@@ -784,7 +911,7 @@ where subtest = 'PM'
   '97c62f15-314c-597e-999a-5ccfbfb5a7a7'
 );
 
--- Geser sort_order sementara agar pembaruan urutan 101.. tidak bentrok constraint unique (subtest, sort_order)
+-- Geser sort_order sementara agar pembaruan urutan tidak bentrok constraint unique (subtest, sort_order)
 update public.practice_questions
 set sort_order = sort_order + 100000
 where sort_order < 100000;
@@ -4256,6 +4383,1710 @@ Substitusikan:
 = (−3/4) × (−4/1)
 = 3
 Jawaban: (D) 3', true),
+('2c7c4e54-835f-553d-9ae0-7f67c769afc5', 'PM', 101, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Perhatikan gambar lintasan lari berikut! Lapangan terdiri atas persegi panjang ABCD berukuran 40 m × 28 m dan setengah lingkaran dengan diameter BC. Di sekeliling lapangan terdapat lintasan lari yang lebarnya 2 m di setiap sisi.
+
+![Ilustrasi Lintasan Lari](/images/pm/pm-01-teks-1.jpg)
+
+Berapakah luas lapangan (persegi panjang ABCD dan setengah lingkaran) dalam m²? (gunakan π = 22/7)', '1.120', '1.218', '1.274', '1.428', '1.736', 'D', 'Jawaban: (D) 1.428
+Konsep soal dan materi:
+Luas persegi panjang = p × l, luas lingkaran = πr², keliling lingkaran = 2πr.
+Bangun pada gambar merupakan gabungan persegi panjang dan setengah lingkaran.
+Penerapan di soal:
+Diameter BC = 28 m, sehingga jari-jari setengah lingkaran r = 14 m.
+Luas persegi panjang = 40 × 28 = 1.120 m²
+Luas setengah lingkaran = ½ × 22/7 × 14² = ½ × 22/7 × 196 = 308 m²
+Luas lapangan = 1.120 + 308 = 1.428 m²', true),
+('5ff4fd7d-c0ed-5d9b-ad9b-0d32199c05cb', 'PM', 102, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Perhatikan gambar lintasan lari berikut! Lapangan terdiri atas persegi panjang ABCD berukuran 40 m × 28 m dan setengah lingkaran dengan diameter BC. Di sekeliling lapangan terdapat lintasan lari yang lebarnya 2 m di setiap sisi.
+
+![Ilustrasi Lintasan Lari](/images/pm/pm-01-teks-1.jpg)
+
+Berapakah panjang tepi dalam lintasan (keliling lapangan: AB, AD, DC, dan busur setengah lingkaran) dalam meter? (gunakan π = 22/7)', '124', '152', '164', '180', '196', 'B', 'Jawaban: (B) 152
+Konsep soal dan materi:
+Luas persegi panjang = p × l, luas lingkaran = πr², keliling lingkaran = 2πr.
+Bangun pada gambar merupakan gabungan persegi panjang dan setengah lingkaran.
+Penerapan di soal:
+AB = DC = 40 m dan AD = 28 m.
+Busur setengah lingkaran = ½ × 2πr = π × 14 = 22/7 × 14 = 44 m
+Panjang tepi dalam = 40 + 28 + 40 + 44 = 152 m
+Sisi BC tidak dihitung karena merupakan batas antara persegi panjang dan setengah lingkaran (bukan tepi lintasan).', true),
+('8f1ead73-87b5-594c-add7-31223667b9aa', 'PM', 103, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Perhatikan gambar lintasan lari berikut! Lapangan terdiri atas persegi panjang ABCD berukuran 40 m × 28 m dan setengah lingkaran dengan diameter BC. Di sekeliling lapangan terdapat lintasan lari yang lebarnya 2 m di setiap sisi.
+
+![Ilustrasi Lintasan Lari](/images/pm/pm-01-teks-1.jpg)
+
+Panjang tepi luar lintasan dinyatakan dalam bentuk π adalah … meter.', '108 + 16π', '116 + 14π', '116 + 16π', '124 + 16π', '116 + 32π', 'C', 'Jawaban: (C) 116 + 16π
+Konsep soal dan materi:
+Luas persegi panjang = p × l, luas lingkaran = πr², keliling lingkaran = 2πr.
+Bangun pada gambar merupakan gabungan persegi panjang dan setengah lingkaran.
+Penerapan di soal:
+Karena lintasan selebar 2 m, bagian persegi panjang luar berukuran (2 + 40) m × (28 + 2 + 2) m = 42 m × 32 m.
+Jari-jari setengah lingkaran luar = 14 + 2 = 16 m.
+Sisi atas dan bawah masing-masing 42 m, sisi kiri 32 m.
+Busur luar = ½ × 2π × 16 = 16π m
+Panjang tepi luar = 42 + 32 + 42 + 16π = 116 + 16π m', true),
+('cfe31fd3-f066-5fd4-9767-3c62b43324fb', 'PM', 104, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Grafik batang berikut menunjukkan banyak gelas kopi dan matcha yang terjual di sebuah kedai minuman pada hari Senin sampai Sabtu. Harga satu gelas kopi Rp18.000,00 dan harga satu gelas matcha Rp22.000,00.
+
+![Grafik Penjualan Kopi dan Matcha](/images/pm/pm-01-teks-2.jpg)
+
+Berapakah pendapatan kedai dari penjualan kopi dan matcha pada hari Sabtu?', 'Rp2.700.000,00', 'Rp2.940.000,00', 'Rp3.060.000,00', 'Rp3.300.000,00', 'Rp3.600.000,00', 'B', 'Jawaban: (B) Rp2.940.000,00
+Konsep soal dan materi:
+Pendapatan = banyak gelas × harga per gelas, untuk masing-masing minuman.
+Penerapan di soal:
+Pada hari Sabtu terjual 90 gelas kopi dan 60 gelas matcha.
+Kopi: 90 × 18.000 = 1.620.000
+Matcha: 60 × 22.000 = 1.320.000
+Total = Rp2.940.000,00', true),
+('089402a7-6a1b-51fb-ab83-325e4bb82d55', 'PM', 105, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Grafik batang berikut menunjukkan banyak gelas kopi dan matcha yang terjual di sebuah kedai minuman pada hari Senin sampai Sabtu. Harga satu gelas kopi Rp18.000,00 dan harga satu gelas matcha Rp22.000,00.
+
+![Grafik Penjualan Kopi dan Matcha](/images/pm/pm-01-teks-2.jpg)
+
+Pada hari apakah persentase penjualan matcha terhadap total gelas yang terjual hari itu paling besar?', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'B', 'Jawaban: (B) Rabu
+Konsep soal dan materi:
+Persentase matcha = (gelas matcha / total gelas pada hari itu) × 100%.
+Penerapan di soal:
+Senin: 20/65 = 30,8%
+Selasa: 25/75 = 33,3%
+Rabu: 30/70 = 42,9%
+Kamis: 25/80 = 31,3%
+Jumat: 40/110 = 36,4%
+Sabtu: 60/150 = 40%
+Persentase terbesar terjadi pada hari Rabu.', true),
+('5497c57a-398e-54c8-b663-16d97008ebeb', 'PM', 106, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Grafik batang berikut menunjukkan banyak gelas kopi dan matcha yang terjual di sebuah kedai minuman pada hari Senin sampai Sabtu. Harga satu gelas kopi Rp18.000,00 dan harga satu gelas matcha Rp22.000,00.
+
+![Grafik Penjualan Kopi dan Matcha](/images/pm/pm-01-teks-2.jpg)
+
+Penjualan kopi naik dari hari Rabu ke hari Sabtu. Persentase kenaikan tersebut adalah…', '50%', '80%', '100%', '125%', '225%', 'D', 'Jawaban: (D) 125%
+Konsep soal dan materi:
+Persentase kenaikan = (selisih / nilai awal) × 100%.
+Penerapan di soal:
+Rabu = 40 gelas dan Sabtu = 90 gelas.
+Kenaikan = 90 − 40 = 50 gelas
+Persentase kenaikan = 50/40 × 100% = 125%', true),
+('3ddf768d-c45e-5f18-a3af-972a0abdaae3', 'PM', 107, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Grafik batang berikut menunjukkan banyak gelas kopi dan matcha yang terjual di sebuah kedai minuman pada hari Senin sampai Sabtu. Harga satu gelas kopi Rp18.000,00 dan harga satu gelas matcha Rp22.000,00.
+
+![Grafik Penjualan Kopi dan Matcha](/images/pm/pm-01-teks-2.jpg)
+
+Perhatikan pernyataan berikut!
+(1) Rata-rata banyak gelas matcha yang terjual per hari kurang dari 35 gelas.
+(2) Total gelas yang terjual pada hari Jumat lebih dari dua kali total gelas yang terjual pada hari Senin.
+(3) Pada setiap hari, banyak gelas kopi yang terjual lebih banyak daripada banyak gelas matcha.
+Nilai kebenaran pernyataan (1), (2), (3) secara berurutan adalah…', 'S, S, S', 'B, S, B', 'S, B, B', 'S, B, S', 'B, B, B', 'B', 'Jawaban: (B) B, S, B
+Konsep soal dan materi:
+Periksa setiap pernyataan dengan data pada grafik.
+Penerapan di soal:
+Pernyataan (1): total matcha = 20 + 25 + 30 + 25 + 40 + 60 = 200, rata-rata = 200/6 ≈ 33,33 (< 35), maka pernyataan (1) benar.
+Pernyataan (2): total Jumat = 70 + 40 = 110 dan total Senin = 45 + 20 = 65. Dua kali total Senin = 130 > 110, maka pernyataan (2) salah.
+Pernyataan (3): kopi > matcha pada Senin (45 > 20), Selasa (50 > 25), Rabu (40 > 30), Kamis (55 > 25), Jumat (70 > 40), dan Sabtu (90 > 60), maka pernyataan (3) benar.', true),
+('21885df3-e165-52ba-89f0-2c1858e157ee', 'PM', 108, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah silo penyimpanan biji-bijian terdiri atas tabung (silinder) di bagian atas dan kerucut di bagian bawah, seperti pada gambar. Tabung dan kerucut memiliki jari-jari alas yang sama, yaitu 3 m. Tinggi tabung 8 m dan tinggi kerucut 4 m. Pada saat tertentu, silo berisi cairan yang tingginya 3 m diukur dari ujung bawah kerucut.
+
+![Ilustrasi Silo Tabung dan Kerucut](/images/pm/pm-01-teks-3.jpg)
+
+Seluruh cairan tersebut dipindahkan ke sebuah tabung berjari-jari 3 m. Tinggi cairan dalam tabung adalah … m.', '3/16', '9/16', '3/4', '9/8', '27/16', 'B', 'Jawaban: (B) 9/16
+Konsep soal dan materi:
+Volume cairan tidak berubah saat dipindahkan: V = πr²t.
+Penerapan di soal:
+V cairan = 81π/16 m³ dan r = 3 m
+π × 3² × t = 81π/16
+9t = 81/16
+t = 9/16 m (= 0,5625 m)', true),
+('1a80320d-54e6-56d3-b927-e564c664f9e2', 'PM', 109, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah peta kota berbentuk kisi (grid) seperti pada gambar, dengan jarak antarpersimpangan terdekat 1 km. Seorang kurir berangkat dari titik A(0, 0) menuju titik B(5, 4). Kurir hanya boleh bergerak ke kanan atau ke atas mengikuti garis kisi. Titik C(3, 2) adalah lokasi sebuah kantor pos.
+
+![Peta Kota Berbentuk Kisi](/images/pm/pm-01-teks-4.jpg)
+
+Berapakah panjang lintasan kurir dari A ke B (mengikuti garis kisi) dalam km?', '8', '9', '10', '20', '41', 'B', 'Jawaban: (B) 9
+Konsep soal dan materi:
+Setiap lintasan dari A ke B pasti terdiri atas 5 langkah ke kanan dan 4 langkah ke atas.
+Penerapan di soal:
+Panjang lintasan = 5 + 4 = 9 km', true),
+('39801360-55ff-5fe0-84b8-48a318514ba6', 'PM', 110, '01. Geometri Bangun Datar, Ruang & Grafik (Berbasis Gambar)', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah peta kota berbentuk kisi (grid) seperti pada gambar, dengan jarak antarpersimpangan terdekat 1 km. Seorang kurir berangkat dari titik A(0, 0) menuju titik B(5, 4). Kurir hanya boleh bergerak ke kanan atau ke atas mengikuti garis kisi. Titik C(3, 2) adalah lokasi sebuah kantor pos.
+
+![Peta Kota Berbentuk Kisi](/images/pm/pm-01-teks-4.jpg)
+
+Berapakah jarak garis lurus dari A ke B?', '√20 km', '√29 km', '√41 km', '9 km', '41 km', 'C', 'Jawaban: (C) √41 km
+Konsep soal dan materi:
+Jarak dua titik: d = √((x₂ − x₁)² + (y₂ − y₁)²)
+Penerapan di soal:
+d = √((5 − 0)² + (4 − 0)²) = √(25 + 16) = √41 km', true),
+('13ca8dfe-5bec-5722-88d9-94f311f01f44', 'PM', 111, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah gedung pertunjukan memiliki tempat duduk yang disusun bertingkat. Baris paling depan berisi 20 kursi, dan setiap baris di belakangnya memuat 4 kursi lebih banyak daripada baris di depannya. Gedung tersebut memiliki 15 baris.
+
+Berapakah banyak kursi pada baris ke-15?', '60 kursi', '72 kursi', '76 kursi', '80 kursi', '84 kursi', 'C', 'Jawaban: (C) 76 kursi
+Konsep soal dan materi:
+Banyak kursi pada setiap baris membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+a = 20 kursi dan b = 4 kursi
+U₁₅ = 20 + (15 − 1)(4)
+U₁₅ = 20 + 56 = 76', true),
+('cf5d1e0e-b453-54ff-98f9-804c8b051e0c', 'PM', 112, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah gedung pertunjukan memiliki tempat duduk yang disusun bertingkat. Baris paling depan berisi 20 kursi, dan setiap baris di belakangnya memuat 4 kursi lebih banyak daripada baris di depannya. Gedung tersebut memiliki 15 baris.
+
+Berapakah total banyak kursi dari baris ke-1 sampai baris ke-15?', '644 kursi', '720 kursi', '800 kursi', '1.140 kursi', '1.440 kursi', 'B', 'Jawaban: (B) 720 kursi
+Konsep soal dan materi:
+Banyak kursi pada setiap baris membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+a = 20 kursi dan b = 4 kursi
+U₁₅ = 76
+S₁₅ = 15/2 · (20 + 76)
+S₁₅ = 720', true),
+('ad0f4f3f-8885-5597-a876-ac73d70e1951', 'PM', 113, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah gedung pertunjukan memiliki tempat duduk yang disusun bertingkat. Baris paling depan berisi 20 kursi, dan setiap baris di belakangnya memuat 4 kursi lebih banyak daripada baris di depannya. Gedung tersebut memiliki 15 baris.
+
+Pada baris ke berapakah banyak kursi mencapai tepat 52 kursi?', '7', '8', '9', '10', '11', 'C', 'Jawaban: (C) 9
+Konsep soal dan materi:
+Banyak kursi pada setiap baris membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+Uₙ = 52
+20 + (n − 1)(4) = 52
+(n − 1)(4) = 32
+n − 1 = 8
+n = 9', true),
+('de687bb4-b37b-53fc-98c5-7561437db5e4', 'PM', 114, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kantong berisi 12 bola yang identik kecuali warnanya, terdiri atas 5 bola merah, 4 bola biru, dan 3 bola hijau.
+
+Jika dua bola diambil satu per satu tanpa pengembalian, berapakah peluang keduanya warna biru?', '1/12', '1/11', '13/132', '1/9', '1/3', 'B', 'Jawaban: (B) 1/11
+Konsep soal dan materi:
+Pada pengambilan tanpa pengembalian, banyaknya bola dan total berkurang satu setelah pengambilan pertama.
+Penerapan di soal:
+P = 4/12 × 3/11
+P = 12/132 = 1/11', true),
+('9878fe02-3c25-5794-9cc1-ee7072ddd6a1', 'PM', 115, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kantong berisi 12 bola yang identik kecuali warnanya, terdiri atas 5 bola merah, 4 bola biru, dan 3 bola hijau.
+
+Jika dua bola diambil satu per satu tanpa pengembalian, berapakah peluang terambilnya dua bola dengan warna berbeda?', '19/66', '47/72', '31/44', '47/66', '95/132', 'D', 'Jawaban: (D) 47/66
+Konsep soal dan materi:
+Peluang kejadian berbeda = 1 − peluang kejadian sama (komplemen).
+Penerapan di soal:
+P(sama) = (5·4 + 4·3 + 3·2)/(12·11) = 38/132
+P(berbeda) = 1 − 38/132 = 94/132 = 47/66', true),
+('a4f07831-4fd2-57f7-b6f4-50fda31d021c', 'PM', 116, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kantong berisi 12 bola yang identik kecuali warnanya, terdiri atas 5 bola merah, 4 bola biru, dan 3 bola hijau.
+
+Jika dua bola diambil satu per satu dengan pengembalian, berapakah peluang terambil tepat satu bola warna merah?', '25/144', '35/144', '35/132', '35/72', '71/144', 'D', 'Jawaban: (D) 35/72
+Konsep soal dan materi:
+Pada pengambilan dengan pengembalian, setiap pengambilan saling bebas. Tepat satu berarti (A lalu bukan A) atau (bukan A lalu A).
+Penerapan di soal:
+P(merah) = 5/12 dan P(bukan merah) = 7/12
+P = 2 × 5/12 × 7/12 = 70/144 = 35/72', true),
+('7c3a6fa7-8df1-55d3-8e70-5d4e9dec2894', 'PM', 117, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kantong berisi 12 bola yang identik kecuali warnanya, terdiri atas 5 bola merah, 4 bola biru, dan 3 bola hijau.
+
+Jika tiga bola diambil sekaligus, berapakah peluang terambilnya tiga bola dengan warna yang berbeda semuanya?', '3/55', '3/22', '3/11', '61/220', '9/11', 'C', 'Jawaban: (C) 3/11
+Konsep soal dan materi:
+Pengambilan sekaligus menggunakan kombinasi: n(S) = C(n, 3).
+Penerapan di soal:
+n(S) = C(12, 3) = 220
+n(E) = 5 × 4 × 3 = 60
+P = 60/220 = 3/11', true),
+('774a27a6-7c1e-52eb-9b60-111eb170c72b', 'PM', 118, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Seorang pengusaha roti menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x roti dinyatakan oleh fungsi L(x) = −2x² + 60x − 250. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Agar usaha tidak mengalami kerugian, paling banyak berapa roti yang boleh terjual?', '5', '24', '25', '26', '35', 'C', 'Jawaban: (C) 25
+Konsep soal dan materi:
+Grafik fungsi kuadrat dengan koefisien x² negatif membuka ke bawah, sehingga L(x) ≥ 0 di antara kedua akarnya.
+Penerapan di soal:
+Akar-akar: x = 5 dan x = 25
+Laba tidak negatif untuk 5 ≤ x ≤ 25, sehingga banyak maksimum adalah 25.', true),
+('f1d8c15f-cfb7-5783-93bd-02a228d9bb73', 'PM', 119, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah taman sekolah berbentuk persegi panjang dengan panjang 24 m dan lebar 10 m. Di tengah taman dibangun kolam ikan berbentuk lingkaran dengan jari-jari 3 m. Seluruh tepi taman akan dipagari dengan biaya Rp40.000,00 per meter.
+
+Berapakah luas seluruh area berbentuk persegi panjang tersebut (dalam m²)?', '34', '68', '120', '240', '264', 'D', 'Jawaban: (D) 240
+Konsep soal dan materi:
+Luas persegi panjang = panjang × lebar.
+Penerapan di soal:
+Luas = 24 × 10 = 240 m²', true),
+('15a3b951-d0d7-57f5-842e-16058d4cc274', 'PM', 120, '02. Deret Barisan, Peluang Bola & Fungsi Laba', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah taman sekolah berbentuk persegi panjang dengan panjang 24 m dan lebar 10 m. Di tengah taman dibangun kolam ikan berbentuk lingkaran dengan jari-jari 3 m. Seluruh tepi taman akan dipagari dengan biaya Rp40.000,00 per meter.
+
+Luas area di luar lingkaran (area persegi panjang dikurangi lingkaran) adalah … m².', '240 − 3π', '240 + 9π', '240 − 9π', '240 − 36π', '240 − 6π', 'C', 'Jawaban: (C) 240 − 9π
+Konsep soal dan materi:
+Luas lingkaran = πr²
+Penerapan di soal:
+Luas lingkaran = π(3)² = 9π m²
+Luas di luar lingkaran = 240 − 9π m²', true),
+('10386813-ead7-51b8-9432-81a49e406199', 'PM', 121, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang peneliti mengamati koloni bakteri yang pada awal pengamatan berjumlah 200 bakteri. Setiap jam, jumlah bakteri menjadi 2 kali lipat jumlah bakteri pada jam sebelumnya.
+
+Berapakah banyak bakteri pada akhir jam ke-7?', '2.800 bakteri', '5.600 bakteri', '12.800 bakteri', '25.600 bakteri', '51.200 bakteri', 'D', 'Jawaban: (D) 25.600 bakteri
+Konsep soal dan materi:
+Banyak bakteri pada setiap jam membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+a = 200 dan r = 2
+U₇ = 200 · (2)⁷
+U₇ = 25.600', true),
+('8ce2f7f0-f015-521a-9952-fd8e47bfe6e0', 'PM', 122, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang peneliti mengamati koloni bakteri yang pada awal pengamatan berjumlah 200 bakteri. Setiap jam, jumlah bakteri menjadi 2 kali lipat jumlah bakteri pada jam sebelumnya.
+
+Pada akhir jam ke berapakah banyak bakteri mencapai tepat 6.400 bakteri?', '3', '4', '5', '6', '7', 'C', 'Jawaban: (C) 5
+Konsep soal dan materi:
+Banyak bakteri pada setiap jam membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+200 · (2)ⁿ = 6.400
+(2)ⁿ = 6.400/200 = 32
+Karena (2)⁵ = 32, maka n = 5.', true),
+('81289b76-8ea8-5607-8cde-859ef04f1cfe', 'PM', 123, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang peneliti mengamati koloni bakteri yang pada awal pengamatan berjumlah 200 bakteri. Setiap jam, jumlah bakteri menjadi 2 kali lipat jumlah bakteri pada jam sebelumnya.
+
+Berapakah selisih banyak bakteri pada akhir jam ke-3 dan akhir jam ke-4?', '800 bakteri', '1.600 bakteri', '2.600 bakteri', '3.200 bakteri', '4.800 bakteri', 'B', 'Jawaban: (B) 1.600 bakteri
+Konsep soal dan materi:
+Banyak bakteri pada setiap jam membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+a = 200 dan r = 2
+U₃ = 1.600
+U₄ = 3.200
+Selisih = 1.600', true),
+('2b75261f-7a6f-5776-9e00-7928ceaf16a0', 'PM', 124, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 6 siswa putra dan 4 siswi putri sebagai calon peserta kegiatan.
+
+Dari seluruh calon peserta, akan dibentuk tim beranggotakan 4 orang yang terdiri atas tepat 2 siswi putri. Banyak tim yang dapat dibentuk adalah…', '21', '90', '105', '210', '360', 'B', 'Jawaban: (B) 90
+Konsep soal dan materi:
+Susunan anggota tim tidak memperhatikan urutan → kombinasi C(n, r) = n!/(r!(n − r)!).
+Penerapan di soal:
+Pilih 2 putri dari 4: C(4, 2) = 6
+Pilih 2 putra dari 6: C(6, 2) = 15
+Banyak tim = 6 × 15 = 90', true),
+('626ca48b-21df-5d3b-a986-4f72b9b83b20', 'PM', 125, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 6 siswa putra dan 4 siswi putri sebagai calon peserta kegiatan.
+
+Sebanyak 6 siswa akan duduk mengelilingi sebuah meja bundar. Banyak susunan duduk yang berbeda adalah…', '24', '30', '60', '120', '720', 'D', 'Jawaban: (D) 120
+Konsep soal dan materi:
+Permutasi siklis dari n objek berbeda: (n − 1)!
+Penerapan di soal:
+n = 6
+Banyak susunan = (6 − 1)! = 5! = 120', true),
+('652e7e39-0fe6-592b-8b46-cacb61994619', 'PM', 126, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 6 siswa putra dan 4 siswi putri sebagai calon peserta kegiatan.
+
+Banyak susunan huruf berbeda yang dapat dibentuk dari seluruh huruf pada kata "STATISTIKA" adalah…', '37.800', '75.600', '151.200', '1.814.400', '3.628.800', 'B', 'Jawaban: (B) 75.600
+Konsep soal dan materi:
+Permutasi dengan unsur yang sama: n!/(k₁! · k₂! · …)
+Penerapan di soal:
+Kata "STATISTIKA" memiliki 10 huruf, dengan huruf S sebanyak 2, huruf T sebanyak 3, huruf A sebanyak 2, huruf I sebanyak 2.
+Banyak susunan = 10!/(2! · 3! · 2! · 2!)
+= 3.628.800/48 = 75.600', true),
+('baceb2ea-534b-5116-9034-57685c0ef6e1', 'PM', 127, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 6 siswa putra dan 4 siswi putri sebagai calon peserta kegiatan.
+
+Dari seluruh calon peserta, akan dibentuk tim beranggotakan 4 orang yang paling sedikit memuat 1 siswi putri. Banyak tim yang dapat dibentuk adalah…', '15', '194', '195', '210', '336', 'C', 'Jawaban: (C) 195
+Konsep soal dan materi:
+"Paling sedikit 1" dapat dihitung dengan komplemen: (semua kemungkinan) − (tidak ada yang memenuhi syarat).
+Penerapan di soal:
+Semua tim: C(10, 4) = 210
+Tim tanpa putri (semua putra): C(6, 4) = 15
+Banyak tim = 210 − 15 = 195', true),
+('e4243ac6-4ce9-58d5-8f8d-51fae27f6e5c', 'PM', 128, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Seorang penjahit membuat dua jenis pakaian, yaitu kemeja (x buah) dan celana (y buah). Setiap kemeja membutuhkan 2 meter kain dan 1 jam pengerjaan, sedangkan setiap celana membutuhkan 1 meter kain dan 2 jam pengerjaan. Persediaan kain 100 meter dan waktu pengerjaan tersedia 80 jam. Keuntungan penjualan sebuah kemeja Rp30.000,00 dan sebuah celana Rp40.000,00.
+
+Jika keuntungan sebuah kemeja berubah menjadi Rp60.000,00 (keuntungan celana tetap), berapakah keuntungan maksimum yang baru?', 'Rp1.660.000,00', 'Rp2.000.000,00', 'Rp3.000.000,00', 'Rp3.200.000,00', 'Rp3.500.000,00', 'D', 'Jawaban: (D) Rp3.200.000,00
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Fungsi tujuan baru: f(x, y) = 60x + 40y
+(0, 0) → 60(0) + 40(0) = 0
+(50, 0) → 60(50) + 40(0) = 3000
+(0, 40) → 60(0) + 40(40) = 1600
+(40, 20) → 60(40) + 40(20) = 3200
+Nilai terbesar = 3200, jadi keuntungan maksimum baru = Rp3.200.000,00.', true),
+('b541747e-63e5-5398-875e-7e55c35982ef', 'PM', 129, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah koloni bakteri mula-mula berjumlah 100 bakteri. Jumlah bakteri menjadi dua kali lipat setiap 3 jam.
+
+Berapakah jumlah bakteri setelah 12 jam?', '112 bakteri', '400 bakteri', '800 bakteri', '1.600 bakteri', '3.200 bakteri', 'D', 'Jawaban: (D) 1.600 bakteri
+Konsep soal dan materi:
+Pertumbuhan yang berlipat dua setiap T satuan waktu: N(t) = N₀ · 2^(t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+t/T = 12/3 = 4
+N(12) = 100 · 2^(4) = 100 · 16
+N(12) = 1.600 bakteri', true),
+('48259090-1592-567b-b58b-ffd944f9bac7', 'PM', 130, '03. Pertumbuhan Eksponensial, Pencacahan & Program Linear', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah koloni bakteri mula-mula berjumlah 100 bakteri. Jumlah bakteri menjadi dua kali lipat setiap 3 jam.
+
+Setelah berapa jam jumlah bakteri menjadi tepat 6.400 bakteri?', '6', '15', '18', '21', '28', 'C', 'Jawaban: (C) 18
+Konsep soal dan materi:
+Pertumbuhan yang berlipat dua setiap T satuan waktu: N(t) = N₀ · 2^(t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+100 · 2^(t/3) = 6.400
+2^(t/3) = 64 = 2^(6)
+t/3 = 6
+t = 18 jam', true),
+('68ec4031-9d39-5b0e-ac3a-dbe0aa13043c', 'PM', 131, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Tabel berikut menunjukkan hasil ulangan matematika dari 20 siswa kelas XII.
+
+Tabel (Nilai | Frekuensi):
+
+• 60 | 3
+
+• 70 | 5
+
+• 80 | 7
+
+• 90 | 4
+
+• 100 | 1
+
+Berapakah rata-rata nilai ulangan tersebut?', '67,5', '77,5', '80', '87,5', '90', 'B', 'Jawaban: (B) 77,5
+Konsep soal dan materi:
+Rata-rata data berfrekuensi: x̄ = Σ(f·x) / Σf
+Penerapan di soal:
+Σ(f·x) = 60×3 + 70×5 + 80×7 + 90×4 + 100×1 = 1550
+Σf = 20
+x̄ = 1550/20 = 77,5', true),
+('48b7d408-b11b-5ff1-a487-772a4aa8ba11', 'PM', 132, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Tabel berikut menunjukkan hasil ulangan matematika dari 20 siswa kelas XII.
+
+Tabel (Nilai | Frekuensi):
+
+• 60 | 3
+
+• 70 | 5
+
+• 80 | 7
+
+• 90 | 4
+
+• 100 | 1
+
+Berapakah median nilai ulangan tersebut?', '60', '70', '80', '90', '100', 'C', 'Jawaban: (C) 80
+Konsep soal dan materi:
+Median adalah nilai tengah data yang telah terurut. Untuk n genap, median = rata-rata data ke-n/2 dan ke-(n/2 + 1).
+Penerapan di soal:
+Banyak data n = 20, sehingga median adalah rata-rata data ke-10 dan ke-11.
+Frekuensi kumulatif → 60: 3; 70: 8; 80: 15; 90: 19; 100: 20
+Data ke-10 = 80 dan data ke-11 = 80
+Median = (80 + 80)/2 = 80', true),
+('3cf386e0-3f25-53ea-9130-4109da7c5c98', 'PM', 133, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Tabel berikut menunjukkan hasil ulangan matematika dari 20 siswa kelas XII.
+
+Tabel (Nilai | Frekuensi):
+
+• 60 | 3
+
+• 70 | 5
+
+• 80 | 7
+
+• 90 | 4
+
+• 100 | 1
+
+Berapakah modus nilai ulangan tersebut?', '7', '70', '80', '90', '100', 'C', 'Jawaban: (C) 80
+Konsep soal dan materi:
+Modus adalah nilai yang paling sering muncul (frekuensi terbesar).
+Penerapan di soal:
+Frekuensi terbesar adalah 7, yaitu pada nilai 80.
+Jadi modusnya 80.', true),
+('d17306d1-d4a7-5f53-bdcb-4799198d4465', 'PM', 134, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Toko Elektronik Maju menjual sebuah televisi dengan harga normal Rp2.400.000,00. Pada akhir pekan, toko memberikan diskon 25% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 10% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp10.000.000,00 di sebuah bank dengan bunga 10% per tahun.
+
+Berapakah harga sebuah televisi setelah mendapat kedua diskon (sebelum PPN)?', 'Rp1.350.000,00', 'Rp1.560.000,00', 'Rp1.620.000,00', 'Rp1.800.000,00', 'Rp1.944.000,00', 'C', 'Jawaban: (C) Rp1.620.000,00
+Konsep soal dan materi:
+Diskon bertingkat dihitung berurutan: diskon kedua diberikan dari harga setelah diskon pertama (bukan dijumlahkan).
+Penerapan di soal:
+Setelah diskon 25%: Rp1.800.000,00
+Setelah diskon 10%: 1.800.000 × 90% = Rp1.620.000,00', true),
+('4ddb1873-5069-587b-a3c0-858fdd3c7ecf', 'PM', 135, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Toko Elektronik Maju menjual sebuah televisi dengan harga normal Rp2.400.000,00. Pada akhir pekan, toko memberikan diskon 25% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 10% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp10.000.000,00 di sebuah bank dengan bunga 10% per tahun.
+
+Berapakah total yang harus dibayar pembeli setelah kedua diskon dan PPN 11%?', 'Rp1.782.000,00', 'Rp1.798.200,00', 'Rp1.799.200,00', 'Rp1.884.000,00', 'Rp1.998.000,00', 'B', 'Jawaban: (B) Rp1.798.200,00
+Konsep soal dan materi:
+Total bayar dengan PPN = harga × (100 + 11)% = harga × 111%.
+Penerapan di soal:
+Harga setelah diskon = Rp1.620.000,00
+Total = 1.620.000 × 111% = Rp1.798.200,00', true),
+('fbf0ed47-91db-5833-a493-1feed2c64dcf', 'PM', 136, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Toko Elektronik Maju menjual sebuah televisi dengan harga normal Rp2.400.000,00. Pada akhir pekan, toko memberikan diskon 25% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 10% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp10.000.000,00 di sebuah bank dengan bunga 10% per tahun.
+
+Jika bunga tabungan dihitung sebagai bunga tunggal, berapakah saldo tabungan setelah 3 tahun?', 'Rp3.000.000,00', 'Rp11.000.000,00', 'Rp13.000.000,00', 'Rp13.310.000,00', 'Rp14.000.000,00', 'C', 'Jawaban: (C) Rp13.000.000,00
+Konsep soal dan materi:
+Bunga tunggal: Saldo = M + M · b · t, dengan bunga dihitung selalu dari modal awal.
+Penerapan di soal:
+Bunga = 10.000.000 × 10% × 3 = Rp3.000.000,00
+Saldo = 10.000.000 + 3.000.000 = Rp13.000.000,00', true),
+('8dd1733a-b6a2-511c-a549-9467933e26a6', 'PM', 137, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Toko Elektronik Maju menjual sebuah televisi dengan harga normal Rp2.400.000,00. Pada akhir pekan, toko memberikan diskon 25% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 10% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp10.000.000,00 di sebuah bank dengan bunga 10% per tahun.
+
+Selisih saldo tabungan jika dihitung dengan bunga majemuk dan bunga tunggal selama 2 tahun adalah…', 'Rp100.000,00', 'Rp200.000,00', 'Rp2.000.000,00', 'Rp2.100.000,00', 'Rp12.100.000,00', 'A', 'Jawaban: (A) Rp100.000,00
+Konsep soal dan materi:
+Bunga majemuk: Saldo = M · (1 + b)ⁿ, dengan bunga tahun berikutnya dihitung dari saldo sebelumnya.
+Penerapan di soal:
+Bunga majemuk 2 tahun: 10.000.000 × (1 + 10%)² = Rp12.100.000,00
+Bunga tunggal 2 tahun: 10.000.000 × (1 + 10% × 2) = Rp12.000.000,00
+Selisih = 12.100.000 − 12.000.000 = Rp100.000,00', true),
+('950124bb-41f3-5c17-b1a8-5e629e476d8e', 'PM', 138, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah bus berangkat dari Kota A menuju Kota B pukul 07.00 dengan kecepatan tetap 60 km/jam. Pada saat yang sama, sebuah sepeda motor berangkat dari Kota B menuju Kota A dengan kecepatan tetap 40 km/jam melalui jalur yang sama. Jarak Kota A dan Kota B adalah 300 km.
+
+Sebuah mobil berangkat dari Kota A menuju Kota B 1 jam setelah bus berangkat, melalui jalur yang sama dengan kecepatan tetap 90 km/jam. Dalam perjalanan pulang dari Kota B ke Kota A, bus melaju dengan kecepatan tetap 40 km/jam.
+
+Berapakah kecepatan rata-rata bus untuk seluruh perjalanan pergi-pulang (Kota A → Kota B → Kota A) dalam km/jam?', '44', '48', '50', '53', '60', 'B', 'Jawaban: (B) 48
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Kecepatan rata-rata = jarak total / waktu total.
+Penerapan di soal:
+Waktu pergi = 300/60 = 5 jam
+Waktu pulang = 300/40 = 7,5 jam
+Jarak total = 600 km dan waktu total = 12,5 jam
+Kecepatan rata-rata = 600/12,5 = 48 km/jam', true),
+('915969de-e027-59f6-9147-32be5e1efaac', 'PM', 139, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Dina membeli 3 buku tulis dan 2 pulpen dengan membayar Rp50.000,00. Pada toko yang sama, Eka membeli 2 buku tulis dan 5 pulpen dengan membayar Rp59.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Berapakah harga 1 buku tulis?', 'Rp7.000,00', 'Rp11.000,00', 'Rp12.000,00', 'Rp13.000,00', 'Rp15.000,00', 'C', 'Jawaban: (C) Rp12.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 buku tulis dan y = harga 1 pulpen. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+3x + 2y = 50.000 … (1)
+2x + 5y = 59.000 … (2)
+Eliminasi y: (1)×5 dan (2)×2
+15x + 10y = 250.000
+4x + 10y = 118.000
+Kurangkan: 11x = 132.000
+x = 12.000
+Jadi harga 1 buku tulis = Rp12.000,00.', true),
+('fc52de81-b96d-5966-a33c-3f02b5a1d502', 'PM', 140, '04. Statistika Data Tabel, Diskon, Kecepatan & SPLDV', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Dina membeli 3 buku tulis dan 2 pulpen dengan membayar Rp50.000,00. Pada toko yang sama, Eka membeli 2 buku tulis dan 5 pulpen dengan membayar Rp59.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Berapakah harga 1 pulpen?', 'Rp6.000,00', 'Rp7.000,00', 'Rp8.000,00', 'Rp10.000,00', 'Rp12.000,00', 'B', 'Jawaban: (B) Rp7.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 buku tulis dan y = harga 1 pulpen. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+3x + 2y = 50.000 … (1)
+2x + 5y = 59.000 … (2)
+Eliminasi y: (1)×5 dan (2)×2
+15x + 10y = 250.000
+4x + 10y = 118.000
+Kurangkan: 11x = 132.000
+x = 12.000
+Substitusi x = 12.000 ke (1): 3(12.000) + 2y = 50.000 → 2y = 14.000 → y = 7.000
+Jadi harga 1 pulpen = Rp7.000,00.', true),
+('17168cef-3d9b-58bc-8e99-fa2f2db0c0d0', 'PM', 141, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah kotak berisi 12 kelereng yang identik kecuali warnanya, terdiri atas 6 kelereng putih, 3 kelereng hitam, dan 3 kelereng kuning.
+
+Jika satu kelereng diambil secara acak, berapakah peluang terambilnya kelereng warna putih?', '1/4', '5/12', '1/2', '6/11', '7/12', 'C', 'Jawaban: (C) 1/2
+Konsep soal dan materi:
+Peluang kejadian E: P(E) = n(E)/n(S).
+Penerapan di soal:
+n(S) = 12 dan n(E) = 6
+P = 6/12 = 1/2', true),
+('f94b29fd-b71d-57b6-98c6-22ecdecc53e6', 'PM', 142, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah kotak berisi 12 kelereng yang identik kecuali warnanya, terdiri atas 6 kelereng putih, 3 kelereng hitam, dan 3 kelereng kuning.
+
+Jika dua kelereng diambil satu per satu tanpa pengembalian, berapakah peluang keduanya warna hitam?', '1/24', '1/22', '7/132', '1/16', '1/4', 'B', 'Jawaban: (B) 1/22
+Konsep soal dan materi:
+Pada pengambilan tanpa pengembalian, banyaknya kelereng dan total berkurang satu setelah pengambilan pertama.
+Penerapan di soal:
+P = 3/12 × 2/11
+P = 6/132 = 1/22', true),
+('37ad4628-4356-5329-ac7f-f2c49efcd788', 'PM', 143, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah kotak berisi 12 kelereng yang identik kecuali warnanya, terdiri atas 6 kelereng putih, 3 kelereng hitam, dan 3 kelereng kuning.
+
+Jika dua kelereng diambil satu per satu tanpa pengembalian, berapakah peluang terambilnya dua kelereng dengan warna berbeda?', '7/22', '5/8', '89/132', '15/22', '91/132', 'D', 'Jawaban: (D) 15/22
+Konsep soal dan materi:
+Peluang kejadian berbeda = 1 − peluang kejadian sama (komplemen).
+Penerapan di soal:
+P(sama) = (6·5 + 3·2 + 3·2)/(12·11) = 42/132
+P(berbeda) = 1 − 42/132 = 90/132 = 15/22', true),
+('f3887ed0-b161-59fb-9a75-28ee6dbf78bc', 'PM', 144, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah pabrik sepatu rumahan menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x pasang sepatu dinyatakan oleh fungsi L(x) = −x² + 60x − 500. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Agar laba bulanan maksimum, banyak pasang sepatu yang harus terjual adalah…', '29', '30', '31', '33', '60', 'B', 'Jawaban: (B) 30
+Konsep soal dan materi:
+Fungsi kuadrat f(x) = Ax² + Bx + C dengan A < 0 mencapai maksimum di x = −B/(2A).
+Penerapan di soal:
+x = −60/(2 × (−1)) = 30', true),
+('e5369eb8-bb5d-58af-b541-074f83d8dc83', 'PM', 145, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah pabrik sepatu rumahan menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x pasang sepatu dinyatakan oleh fungsi L(x) = −x² + 60x − 500. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Berapakah laba maksimum yang dapat diperoleh dalam satu bulan?', 'Rp390.000,00', 'Rp396.000,00', 'Rp400.000,00', 'Rp900.000,00', 'Rp1.800.000,00', 'C', 'Jawaban: (C) Rp400.000,00
+Konsep soal dan materi:
+Laba maksimum diperoleh dengan mensubstitusikan x pada titik puncak ke fungsi.
+Penerapan di soal:
+Titik puncak di x = 30
+L(30) = −1(30)² + 60(30) − 500
+L(30) = -900 + 1800 − 500 = 400
+Jadi laba maksimum = Rp400.000,00.', true),
+('2558a696-1a43-5b0e-a002-73c13bbbf2c5', 'PM', 146, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah pabrik sepatu rumahan menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x pasang sepatu dinyatakan oleh fungsi L(x) = −x² + 60x − 500. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Agar usaha tidak mengalami kerugian (laba ≥ 0), paling sedikit berapa pasang sepatu yang harus terjual?', '9', '10', '11', '30', '50', 'B', 'Jawaban: (B) 10
+Konsep soal dan materi:
+Titik impas diperoleh saat L(x) = 0. Usaha tidak rugi pada saat L(x) ≥ 0.
+Penerapan di soal:
+−x² + 60x − 500 = 0 → x² − 60x + 500 = 0
+(x − 10)(x − 50) = 0 → x = 10 atau x = 50
+Karena grafik membuka ke bawah, laba ≥ 0 untuk 10 ≤ x ≤ 50.
+Jadi paling sedikit 10 pasang sepatu.', true),
+('1413dda9-184b-5b05-9936-7eba7157b154', 'PM', 147, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah pabrik sepatu rumahan menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x pasang sepatu dinyatakan oleh fungsi L(x) = −x² + 60x − 500. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Agar usaha tidak mengalami kerugian, paling banyak berapa pasang sepatu yang boleh terjual?', '10', '49', '50', '51', '65', 'C', 'Jawaban: (C) 50
+Konsep soal dan materi:
+Grafik fungsi kuadrat dengan koefisien x² negatif membuka ke bawah, sehingga L(x) ≥ 0 di antara kedua akarnya.
+Penerapan di soal:
+Akar-akar: x = 10 dan x = 50
+Laba tidak negatif untuk 10 ≤ x ≤ 50, sehingga banyak maksimum adalah 50.', true),
+('7b87b174-9c7c-518c-8510-544430a06c7a', 'PM', 148, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah lapangan olahraga berbentuk persegi panjang dengan panjang 40 m dan lebar 30 m. Di tengah lapangan terdapat lingkaran tengah dengan jari-jari 10 m. Seluruh tepi lapangan akan dipagari dengan biaya Rp50.000,00 per meter.
+
+Berapakah total biaya pemasangan pagar di seluruh tepi persegi panjang tersebut?', 'Rp3.500.000,00', 'Rp6.800.000,00', 'Rp7.000.000,00', 'Rp8.000.000,00', 'Rp60.000.000,00', 'C', 'Jawaban: (C) Rp7.000.000,00
+Konsep soal dan materi:
+Keliling persegi panjang = 2 × (panjang + lebar).
+Penerapan di soal:
+Keliling = 2 × (40 + 30) = 140 m
+Biaya = 140 × 50.000 = Rp7.000.000,00', true),
+('117bbaf6-9713-5024-8a75-ca98d6e8706e', 'PM', 149, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Rani menabung setiap bulan. Pada bulan pertama ia menabung Rp50.000,00 dan pada setiap bulan berikutnya besar tabungannya bertambah Rp10.000,00 dari bulan sebelumnya. Rani menabung selama 24 bulan.
+
+Berapakah besar tabungan pada bulan ke-24?', 'Rp240.000,00', 'Rp270.000,00', 'Rp280.000,00', 'Rp290.000,00', 'Rp300.000,00', 'C', 'Jawaban: (C) Rp280.000,00
+Konsep soal dan materi:
+Besar tabungan pada setiap bulan membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+a = Rp50.000,00 dan b = Rp10.000,00
+U₂₄ = 50.000 + (24 − 1)(10.000)
+U₂₄ = 50.000 + 230.000 = 280.000', true),
+('bfadcb9a-4743-5422-b616-e1ae2af7a259', 'PM', 150, '05. Peluang Pengambilan, Optimasi Laba & Tabungan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Rani menabung setiap bulan. Pada bulan pertama ia menabung Rp50.000,00 dan pada setiap bulan berikutnya besar tabungannya bertambah Rp10.000,00 dari bulan sebelumnya. Rani menabung selama 24 bulan.
+
+Berapakah total besar tabungan dari bulan ke-1 sampai bulan ke-24?', 'Rp3.680.000,00', 'Rp3.960.000,00', 'Rp4.250.000,00', 'Rp6.720.000,00', 'Rp7.920.000,00', 'B', 'Jawaban: (B) Rp3.960.000,00
+Konsep soal dan materi:
+Besar tabungan pada setiap bulan membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+a = Rp50.000,00 dan b = Rp10.000,00
+U₂₄ = 280.000
+S₂₄ = 24/2 · (50.000 + 280.000)
+S₂₄ = 3.960.000', true),
+('e7334436-4264-5254-939d-03344f1c99d5', 'PM', 151, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 5 siswa putra dan 5 siswi putri sebagai calon peserta kegiatan.
+
+Sebuah kode peserta terdiri atas 3 huruf yang berbeda, dipilih dari huruf A, B, C, D, E, kemudian diikuti 2 angka (0–9) yang boleh berulang. Banyak kode yang dapat dibuat adalah…', '160', '1.000', '5.400', '6.000', '12.500', 'D', 'Jawaban: (D) 6.000
+Konsep soal dan materi:
+Aturan perkalian: jika tahap pertama memiliki n₁ cara dan tahap kedua n₂ cara, maka banyak cara seluruhnya n₁ × n₂.
+Huruf berbeda (urutan diperhatikan) → permutasi P(m, k).
+Penerapan di soal:
+Banyak susunan huruf = P(5, 3) = 60
+Banyak susunan angka = 10² = 100
+Banyak kode = 60 × 100 = 6.000', true),
+('5b00a75b-b48e-53da-b4fd-ead3971a4596', 'PM', 152, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 5 siswa putra dan 5 siswi putri sebagai calon peserta kegiatan.
+
+Dari seluruh calon peserta, akan dibentuk tim beranggotakan 4 orang yang terdiri atas tepat 2 siswi putri. Banyak tim yang dapat dibentuk adalah…', '20', '100', '105', '210', '400', 'B', 'Jawaban: (B) 100
+Konsep soal dan materi:
+Susunan anggota tim tidak memperhatikan urutan → kombinasi C(n, r) = n!/(r!(n − r)!).
+Penerapan di soal:
+Pilih 2 putri dari 5: C(5, 2) = 10
+Pilih 2 putra dari 5: C(5, 2) = 10
+Banyak tim = 10 × 10 = 100', true),
+('3b6dda08-4925-58c4-b433-1363b7546a96', 'PM', 153, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 5 siswa putra dan 5 siswi putri sebagai calon peserta kegiatan.
+
+Sebanyak 7 siswa akan duduk mengelilingi sebuah meja bundar. Banyak susunan duduk yang berbeda adalah…', '42', '120', '360', '720', '5.040', 'D', 'Jawaban: (D) 720
+Konsep soal dan materi:
+Permutasi siklis dari n objek berbeda: (n − 1)!
+Penerapan di soal:
+n = 7
+Banyak susunan = (7 − 1)! = 6! = 720', true),
+('85a0679b-7e64-5bcf-aea6-d45516e14c55', 'PM', 154, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah toko roti membuat roti manis (x buah) dan roti tawar (y buah). Setiap roti manis membutuhkan 3 ons tepung dan 2 menit pemanggangan, sedangkan setiap roti tawar membutuhkan 2 ons tepung dan 3 menit pemanggangan. Persediaan tepung 120 ons dan waktu pemanggangan tersedia 150 menit. Keuntungan sebuah roti manis Rp40.000,00 dan sebuah roti tawar Rp30.000,00.
+
+Titik potong kedua garis kendala (x menyatakan banyak roti manis dan y menyatakan banyak roti tawar) adalah…', '(7, 47)', '(17, 42)', '(42, 12)', '(12, 52)', '(12, 42)', 'E', 'Jawaban: (E) (12, 42)
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Selesaikan sistem persamaan:
+3x + 2y = 120 … (1)
+2x + 3y = 150 … (2)
+Eliminasi y: (1)×3 − (2)×2 → 5x = 60
+x = 12
+Substitusi ke (1): 3(12) + 2y = 120 → y = 42
+Titik potong = (12, 42).', true),
+('9d38861f-def9-55c4-a8f5-5f9ce97dfe61', 'PM', 155, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah toko roti membuat roti manis (x buah) dan roti tawar (y buah). Setiap roti manis membutuhkan 3 ons tepung dan 2 menit pemanggangan, sedangkan setiap roti tawar membutuhkan 2 ons tepung dan 3 menit pemanggangan. Persediaan tepung 120 ons dan waktu pemanggangan tersedia 150 menit. Keuntungan sebuah roti manis Rp40.000,00 dan sebuah roti tawar Rp30.000,00.
+
+Berapakah keuntungan maksimum yang dapat diperoleh?', 'Rp1.500.000,00', 'Rp1.590.000,00', 'Rp1.600.000,00', 'Rp1.740.000,00', 'Rp2.440.000,00', 'D', 'Jawaban: (D) Rp1.740.000,00
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Fungsi tujuan: f(x, y) = 40x + 30y (dalam ribu rupiah)
+Titik pojok daerah penyelesaian:
+(0, 0) → 40(0) + 30(0) = 0
+(40, 0) → 40(40) + 30(0) = 1600
+(0, 50) → 40(0) + 30(50) = 1500
+(12, 42) → 40(12) + 30(42) = 1740
+Nilai terbesar = 1740, jadi keuntungan maksimum = Rp1.740.000,00.', true),
+('d4f0bccd-f199-5e28-9545-5d2393266b9a', 'PM', 156, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah toko roti membuat roti manis (x buah) dan roti tawar (y buah). Setiap roti manis membutuhkan 3 ons tepung dan 2 menit pemanggangan, sedangkan setiap roti tawar membutuhkan 2 ons tepung dan 3 menit pemanggangan. Persediaan tepung 120 ons dan waktu pemanggangan tersedia 150 menit. Keuntungan sebuah roti manis Rp40.000,00 dan sebuah roti tawar Rp30.000,00.
+
+Agar keuntungan maksimum, komposisi produksi yang harus dibuat (banyak roti manis, banyak roti tawar) adalah…', '(12, 42)', '(40, 0)', '(0, 0)', '(0, 50)', '(17, 37)', 'A', 'Jawaban: (A) (12, 42)
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Nilai fungsi tujuan pada titik-titik pojok:
+(0, 0) → 40(0) + 30(0) = 0
+(40, 0) → 40(40) + 30(0) = 1600
+(0, 50) → 40(0) + 30(50) = 1500
+(12, 42) → 40(12) + 30(42) = 1740
+Nilai maksimum 1740 dicapai di (12, 42).', true),
+('3353a9f7-0a88-5774-a583-069ca6f74b13', 'PM', 157, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah toko roti membuat roti manis (x buah) dan roti tawar (y buah). Setiap roti manis membutuhkan 3 ons tepung dan 2 menit pemanggangan, sedangkan setiap roti tawar membutuhkan 2 ons tepung dan 3 menit pemanggangan. Persediaan tepung 120 ons dan waktu pemanggangan tersedia 150 menit. Keuntungan sebuah roti manis Rp40.000,00 dan sebuah roti tawar Rp30.000,00.
+
+Jika keuntungan sebuah roti manis berubah menjadi Rp60.000,00 (keuntungan roti tawar tetap), berapakah keuntungan maksimum yang baru?', 'Rp1.560.000,00', 'Rp1.740.000,00', 'Rp1.980.000,00', 'Rp2.400.000,00', 'Rp2.700.000,00', 'D', 'Jawaban: (D) Rp2.400.000,00
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Fungsi tujuan baru: f(x, y) = 60x + 30y
+(0, 0) → 60(0) + 30(0) = 0
+(40, 0) → 60(40) + 30(0) = 2400
+(0, 50) → 60(0) + 30(50) = 1500
+(12, 42) → 60(12) + 30(42) = 1980
+Nilai terbesar = 2400, jadi keuntungan maksimum baru = Rp2.400.000,00.', true),
+('9a281520-057b-5748-958d-6310536d1997', 'PM', 158, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah zat radioaktif mula-mula bermassa 640 gram. Massa zat tersebut berkurang menjadi setengahnya setiap 5 hari (waktu paruh 5 hari).
+
+Fungsi yang menyatakan jumlah zat setelah t hari adalah…', 'N(t) = 640 · 2^(t/5)', 'N(t) = 640 · (1/5)^(t/2)', 'N(t) = 640 · 2^(−t) / 5', 'N(t) = 640 · (1/2)^(t/5)', 'N(t) = 640 · (1/2)^(5t)', 'D', 'Jawaban: (D) N(t) = 640 · (1/2)^(t/5)
+Konsep soal dan materi:
+Peluruhan dengan waktu paruh T: N(t) = N₀ · (1/2)^(t/T) = N₀ · 2^(−t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+Jumlah menjadi setengahnya setiap 5 hari, sehingga faktor pengalinya (1/2)^(t/5).
+Jadi N(t) = 640 · (1/2)^(t/5).', true),
+('4f630116-a89d-516f-b6c8-91164462ae52', 'PM', 159, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah akun media sosial baru memiliki 4 pengikut pada awalnya. Setiap hari, jumlah pengikutnya menjadi 3 kali lipat jumlah pengikut pada hari sebelumnya.
+
+Berapakah banyak pengikut pada akhir hari ke-6?', '72 pengikut', '216 pengikut', '972 pengikut', '2.916 pengikut', '8.748 pengikut', 'D', 'Jawaban: (D) 2.916 pengikut
+Konsep soal dan materi:
+Banyak pengikut pada setiap hari membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+a = 4 dan r = 3
+U₆ = 4 · (3)⁶
+U₆ = 2.916', true),
+('0b08bf19-0471-5e6f-b84c-0bf930609538', 'PM', 160, '06. Kaidah Pencacahan, Program Linear & Peluruhan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah akun media sosial baru memiliki 4 pengikut pada awalnya. Setiap hari, jumlah pengikutnya menjadi 3 kali lipat jumlah pengikut pada hari sebelumnya.
+
+Pada akhir hari ke berapakah banyak pengikut mencapai tepat 324 pengikut?', '2', '3', '4', '5', '6', 'C', 'Jawaban: (C) 4
+Konsep soal dan materi:
+Banyak pengikut pada setiap hari membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+4 · (3)ⁿ = 324
+(3)ⁿ = 324/4 = 81
+Karena (3)⁴ = 81, maka n = 4.', true),
+('c2bf3528-06eb-5d96-9229-b58e65fddb85', 'PM', 161, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Toko Olahraga Sehat menjual sepasang sepatu olahraga dengan harga normal Rp1.500.000,00. Pada akhir pekan, toko memberikan diskon 20% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 15% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp5.000.000,00 di sebuah bank dengan bunga 8% per tahun.
+
+Berapakah harga sepasang sepatu olahraga setelah mendapat diskon 20% (sebelum PPN)?', 'Rp975.000,00', 'Rp1.020.000,00', 'Rp1.200.000,00', 'Rp1.480.000,00', 'Rp1.800.000,00', 'C', 'Jawaban: (C) Rp1.200.000,00
+Konsep soal dan materi:
+Harga setelah diskon d% = harga normal × (100 − d)%.
+Penerapan di soal:
+Harga = 1.500.000 × 80% = Rp1.200.000,00', true),
+('9fb8894a-4f50-53ca-a9c1-494ed69570e0', 'PM', 162, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Toko Olahraga Sehat menjual sepasang sepatu olahraga dengan harga normal Rp1.500.000,00. Pada akhir pekan, toko memberikan diskon 20% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 15% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp5.000.000,00 di sebuah bank dengan bunga 8% per tahun.
+
+Berapakah harga sepasang sepatu olahraga setelah mendapat kedua diskon (sebelum PPN)?', 'Rp960.000,00', 'Rp975.000,00', 'Rp1.020.000,00', 'Rp1.083.750,00', 'Rp1.200.000,00', 'C', 'Jawaban: (C) Rp1.020.000,00
+Konsep soal dan materi:
+Diskon bertingkat dihitung berurutan: diskon kedua diberikan dari harga setelah diskon pertama (bukan dijumlahkan).
+Penerapan di soal:
+Setelah diskon 20%: Rp1.200.000,00
+Setelah diskon 15%: 1.200.000 × 85% = Rp1.020.000,00', true),
+('8c1ecc09-6b25-566c-beb5-6c8b9dc265cd', 'PM', 163, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Toko Olahraga Sehat menjual sepasang sepatu olahraga dengan harga normal Rp1.500.000,00. Pada akhir pekan, toko memberikan diskon 20% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 15% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp5.000.000,00 di sebuah bank dengan bunga 8% per tahun.
+
+Berapakah total yang harus dibayar pembeli setelah kedua diskon dan PPN 11%?', 'Rp1.122.000,00', 'Rp1.132.200,00', 'Rp1.133.200,00', 'Rp1.185.000,00', 'Rp1.332.000,00', 'B', 'Jawaban: (B) Rp1.132.200,00
+Konsep soal dan materi:
+Total bayar dengan PPN = harga × (100 + 11)% = harga × 111%.
+Penerapan di soal:
+Harga setelah diskon = Rp1.020.000,00
+Total = 1.020.000 × 111% = Rp1.132.200,00', true),
+('a068086f-5f43-5803-b083-925b87e509a3', 'PM', 164, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah truk berangkat dari Kota P menuju Kota Q pukul 09.30 dengan kecepatan tetap 40 km/jam. Pada saat yang sama, sebuah sepeda motor berangkat dari Kota Q menuju Kota P dengan kecepatan tetap 60 km/jam melalui jalur yang sama. Jarak Kota P dan Kota Q adalah 250 km.
+
+Sebuah mobil berangkat dari Kota P menuju Kota Q 1 jam setelah truk berangkat, melalui jalur yang sama dengan kecepatan tetap 60 km/jam. Dalam perjalanan pulang dari Kota Q ke Kota P, truk melaju dengan kecepatan tetap 24 km/jam.
+
+Saat berpapasan, truk telah menempuh jarak … km dari Kota P.', '100', '120', '125', '150', '160', 'A', 'Jawaban: (A) 100
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Penerapan di soal:
+Waktu berpapasan = 2,5 jam
+Jarak dari Kota P = 40 × 2,5 = 100 km', true),
+('ee95fc3b-ff37-5703-bbbb-7eff2ab9848b', 'PM', 165, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah truk berangkat dari Kota P menuju Kota Q pukul 09.30 dengan kecepatan tetap 40 km/jam. Pada saat yang sama, sebuah sepeda motor berangkat dari Kota Q menuju Kota P dengan kecepatan tetap 60 km/jam melalui jalur yang sama. Jarak Kota P dan Kota Q adalah 250 km.
+
+Sebuah mobil berangkat dari Kota P menuju Kota Q 1 jam setelah truk berangkat, melalui jalur yang sama dengan kecepatan tetap 60 km/jam. Dalam perjalanan pulang dari Kota Q ke Kota P, truk melaju dengan kecepatan tetap 24 km/jam.
+
+Pada pukul berapakah truk dan sepeda motor berpapasan?', '11.00', '11.30', '12.00', '12.30', '13.00', 'C', 'Jawaban: (C) 12.00
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Penerapan di soal:
+Waktu berangkat = 09.30
+Lama perjalanan sampai berpapasan = 2,5 jam = 150 menit
+Pukul berpapasan = 09.30 + 2 jam 30 menit = 12.00', true),
+('ada0866b-2e8b-5b78-a0e4-76f9c7de08b8', 'PM', 166, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah truk berangkat dari Kota P menuju Kota Q pukul 09.30 dengan kecepatan tetap 40 km/jam. Pada saat yang sama, sebuah sepeda motor berangkat dari Kota Q menuju Kota P dengan kecepatan tetap 60 km/jam melalui jalur yang sama. Jarak Kota P dan Kota Q adalah 250 km.
+
+Sebuah mobil berangkat dari Kota P menuju Kota Q 1 jam setelah truk berangkat, melalui jalur yang sama dengan kecepatan tetap 60 km/jam. Dalam perjalanan pulang dari Kota Q ke Kota P, truk melaju dengan kecepatan tetap 24 km/jam.
+
+Mobil akan menyusul truk setelah mobil berjalan selama … jam.', '1', '2', '3', '4', '5', 'B', 'Jawaban: (B) 2
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Menyusul: kecepatan relatif adalah selisih kedua kecepatan, dan jarak awal adalah jarak yang sudah ditempuh kendaraan pertama saat kendaraan kedua berangkat.
+Penerapan di soal:
+Jarak truk saat mobil berangkat = 40 × 1 = 40 km
+Kecepatan relatif = 60 − 40 = 20 km/jam
+Waktu menyusul = 40/20 = 2 jam', true),
+('d924d4cc-de7b-5e88-8190-1922e1926269', 'PM', 167, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah truk berangkat dari Kota P menuju Kota Q pukul 09.30 dengan kecepatan tetap 40 km/jam. Pada saat yang sama, sebuah sepeda motor berangkat dari Kota Q menuju Kota P dengan kecepatan tetap 60 km/jam melalui jalur yang sama. Jarak Kota P dan Kota Q adalah 250 km.
+
+Sebuah mobil berangkat dari Kota P menuju Kota Q 1 jam setelah truk berangkat, melalui jalur yang sama dengan kecepatan tetap 60 km/jam. Dalam perjalanan pulang dari Kota Q ke Kota P, truk melaju dengan kecepatan tetap 24 km/jam.
+
+Berapakah kecepatan rata-rata truk untuk seluruh perjalanan pergi-pulang (Kota P → Kota Q → Kota P) dalam km/jam?', '26', '30', '32', '35', '40', 'B', 'Jawaban: (B) 30
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Kecepatan rata-rata = jarak total / waktu total.
+Penerapan di soal:
+Waktu pergi = 250/40 = 6,25 jam
+Waktu pulang = 250/24 = 10,416667 jam
+Jarak total = 500 km dan waktu total = 16,666667 jam
+Kecepatan rata-rata = 500/16,666667 = 30 km/jam', true),
+('0293dcd7-fffb-5ed9-b016-e24e64de034b', 'PM', 168, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Budi membeli 2 kopi dan 3 roti dengan membayar Rp72.000,00. Pada toko yang sama, Citra membeli 4 kopi dan 1 roti dengan membayar Rp84.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Dengan uang Rp200.000,00, setelah membeli 6 kopi, paling banyak berapa buah roti yang dapat dibeli dengan sisa uang tersebut?', '6', '7', '8', '9', '16', 'B', 'Jawaban: (B) 7
+Konsep soal dan materi:
+Misalkan x = harga 1 kopi dan y = harga 1 roti. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+Biaya 6 kopi = 6 × 18.000 = Rp108.000,00
+Sisa uang = 200.000 − 108.000 = Rp92.000,00
+Banyak roti ≤ 92.000/12.000 = 7,666667
+Karena harus bilangan bulat, paling banyak 7.', true),
+('4c9563e2-e267-5c84-99be-67b5365aacdf', 'PM', 169, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Tabel berikut menunjukkan banyak buku yang dibaca oleh 20 siswa selama satu bulan.
+
+Tabel (Banyak buku | Banyak siswa):
+
+• 1 | 2
+
+• 2 | 6
+
+• 3 | 8
+
+• 4 | 3
+
+• 5 | 1
+
+Berapakah rata-rata banyak buku yang dibaca?', '1,75', '2,75', '3', '3,75', '4', 'B', 'Jawaban: (B) 2,75
+Konsep soal dan materi:
+Rata-rata data berfrekuensi: x̄ = Σ(f·x) / Σf
+Penerapan di soal:
+Σ(f·x) = 1×2 + 2×6 + 3×8 + 4×3 + 5×1 = 55
+Σf = 20
+x̄ = 55/20 = 2,75', true),
+('6575f600-61d7-5409-abd7-e4d16307ad98', 'PM', 170, '07. Diskon Ritel, Jarak Berpapasan & Tabel Frekuensi', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Tabel berikut menunjukkan banyak buku yang dibaca oleh 20 siswa selama satu bulan.
+
+Tabel (Banyak buku | Banyak siswa):
+
+• 1 | 2
+
+• 2 | 6
+
+• 3 | 8
+
+• 4 | 3
+
+• 5 | 1
+
+Berapakah median banyak buku yang dibaca?', '1', '2', '3', '4', '5', 'C', 'Jawaban: (C) 3
+Konsep soal dan materi:
+Median adalah nilai tengah data yang telah terurut. Untuk n genap, median = rata-rata data ke-n/2 dan ke-(n/2 + 1).
+Penerapan di soal:
+Banyak data n = 20, sehingga median adalah rata-rata data ke-10 dan ke-11.
+Frekuensi kumulatif → 1: 2; 2: 8; 3: 16; 4: 19; 5: 20
+Data ke-10 = 3 dan data ke-11 = 3
+Median = (3 + 3)/2 = 3', true),
+('08a6fd7c-4f2d-5042-ab3d-65107d478974', 'PM', 171, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pengrajin tas anyaman menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x tas dinyatakan oleh fungsi L(x) = −3x² + 60x − 192. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Berapakah laba bulanan jika terjual 6 tas?', 'Rp33.000,00', 'Rp60.000,00', 'Rp81.000,00', 'Rp252.000,00', 'Rp360.000,00', 'B', 'Jawaban: (B) Rp60.000,00
+Konsep soal dan materi:
+Nilai fungsi diperoleh dengan mensubstitusikan nilai x ke dalam fungsi.
+Penerapan di soal:
+L(6) = −3(6)² + 60(6) − 192
+L(6) = -108 + 360 − 192 = 60
+Jadi laba = Rp60.000,00.', true),
+('74709253-9643-58bb-bec6-2e0b08d29e09', 'PM', 172, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pengrajin tas anyaman menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x tas dinyatakan oleh fungsi L(x) = −3x² + 60x − 192. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Agar laba bulanan maksimum, banyak tas yang harus terjual adalah…', '9', '10', '13', '20', '60', 'B', 'Jawaban: (B) 10
+Konsep soal dan materi:
+Fungsi kuadrat f(x) = Ax² + Bx + C dengan A < 0 mencapai maksimum di x = −B/(2A).
+Penerapan di soal:
+x = −60/(2 × (−3)) = 10', true),
+('a5efa709-2ad7-5733-bf9d-6aaf785563c2', 'PM', 173, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pengrajin tas anyaman menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x tas dinyatakan oleh fungsi L(x) = −3x² + 60x − 192. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Berapakah laba maksimum yang dapat diperoleh dalam satu bulan?', 'Rp78.000,00', 'Rp96.000,00', 'Rp108.000,00', 'Rp300.000,00', 'Rp600.000,00', 'C', 'Jawaban: (C) Rp108.000,00
+Konsep soal dan materi:
+Laba maksimum diperoleh dengan mensubstitusikan x pada titik puncak ke fungsi.
+Penerapan di soal:
+Titik puncak di x = 10
+L(10) = −3(10)² + 60(10) − 192
+L(10) = -300 + 600 − 192 = 108
+Jadi laba maksimum = Rp108.000,00.', true),
+('130f8758-5915-590d-a6ce-f54329d44cc4', 'PM', 174, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kebun kota berbentuk persegi panjang dengan panjang 35 m dan lebar 12 m. Di tengah kebun terdapat kolam teratai berbentuk lingkaran dengan jari-jari 5 m. Seluruh tepi kebun akan dipagari dengan biaya Rp60.000,00 per meter.
+
+Luas area di luar lingkaran (area persegi panjang dikurangi lingkaran) adalah … m².', '420 − 10π', '420 − 25π', '420 + 25π', '420 − 5π', '420 − 100π', 'B', 'Jawaban: (B) 420 − 25π
+Konsep soal dan materi:
+Luas lingkaran = πr²
+Penerapan di soal:
+Luas lingkaran = π(5)² = 25π m²
+Luas di luar lingkaran = 420 − 25π m²', true),
+('d4c7810a-77fb-5706-8ee7-5c4502dde339', 'PM', 175, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kebun kota berbentuk persegi panjang dengan panjang 35 m dan lebar 12 m. Di tengah kebun terdapat kolam teratai berbentuk lingkaran dengan jari-jari 5 m. Seluruh tepi kebun akan dipagari dengan biaya Rp60.000,00 per meter.
+
+Keliling lingkaran tersebut adalah … m.', '25π', '50π', '10π', '20π', '5π', 'C', 'Jawaban: (C) 10π
+Konsep soal dan materi:
+Keliling lingkaran = 2πr
+Penerapan di soal:
+Keliling = 2π(5) = 10π m', true),
+('5a13ce29-9fd9-5d4d-a97c-1a22bcd81b10', 'PM', 176, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kebun kota berbentuk persegi panjang dengan panjang 35 m dan lebar 12 m. Di tengah kebun terdapat kolam teratai berbentuk lingkaran dengan jari-jari 5 m. Seluruh tepi kebun akan dipagari dengan biaya Rp60.000,00 per meter.
+
+Seseorang berjalan lurus menyusuri diagonal persegi panjang dari satu sudut ke sudut yang berhadapan. Jarak yang ditempuh adalah … m.', '33', '35', '37', '41', '47', 'C', 'Jawaban: (C) 37
+Konsep soal dan materi:
+Teorema Pythagoras: sisi miring² = a² + b²
+Penerapan di soal:
+Diagonal = √(35² + 12²) = √(1225 + 144) = √1369
+Diagonal = 37 m', true),
+('25634347-71d2-5255-8645-e2041d2c98c6', 'PM', 177, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah kebun kota berbentuk persegi panjang dengan panjang 35 m dan lebar 12 m. Di tengah kebun terdapat kolam teratai berbentuk lingkaran dengan jari-jari 5 m. Seluruh tepi kebun akan dipagari dengan biaya Rp60.000,00 per meter.
+
+Berapakah total biaya pemasangan pagar di seluruh tepi persegi panjang tersebut?', 'Rp2.820.000,00', 'Rp5.400.000,00', 'Rp5.640.000,00', 'Rp6.240.000,00', 'Rp25.200.000,00', 'C', 'Jawaban: (C) Rp5.640.000,00
+Konsep soal dan materi:
+Keliling persegi panjang = 2 × (panjang + lebar).
+Penerapan di soal:
+Keliling = 2 × (35 + 12) = 94 m
+Biaya = 94 × 60.000 = Rp5.640.000,00', true),
+('d13aad82-543b-5915-b193-3b9390dc2a93', 'PM', 178, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah pabrik tas memproduksi 120 tas pada hari pertama. Pada setiap hari berikutnya, produksi bertambah 15 tas dari hari sebelumnya. Pabrik tersebut berproduksi selama 20 hari berturut-turut.
+
+Jika pertambahan banyak tas yang diproduksi pada setiap hari diubah menjadi 10 tas (nilai pada hari pertama tetap), berapakah total banyak tas yang diproduksi dari hari ke-1 sampai hari ke-20?', '3.990 tas', '4.300 tas', '4.420 tas', '5.250 tas', '6.200 tas', 'B', 'Jawaban: (B) 4.300 tas
+Konsep soal dan materi:
+Banyak tas yang diproduksi pada setiap hari membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+a = 120 dan b = 10
+S₂₀ = 20/2 · (2(120) + 19(10))
+S₂₀ = 10 · 430 = 4.300', true),
+('1b64ec3d-a558-596d-9909-17305e1c7e57', 'PM', 179, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah toples berisi 15 permen yang identik kecuali rasanya, terdiri atas 4 permen cokelat, 5 permen stroberi, dan 6 permen jeruk.
+
+Jika satu permen diambil secara acak, berapakah peluang terambilnya permen rasa cokelat?', '1/5', '1/4', '4/15', '2/7', '1/3', 'C', 'Jawaban: (C) 4/15
+Konsep soal dan materi:
+Peluang kejadian E: P(E) = n(E)/n(S).
+Penerapan di soal:
+n(S) = 15 dan n(E) = 4
+P = 4/15 = 4/15', true),
+('363f64c7-c8df-5804-a99c-244e37eafc75', 'PM', 180, '08. Fungsi Kuadrat Laba, Taman & Produksi Harian', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah toples berisi 15 permen yang identik kecuali rasanya, terdiri atas 4 permen cokelat, 5 permen stroberi, dan 6 permen jeruk.
+
+Jika dua permen diambil satu per satu tanpa pengembalian, berapakah peluang keduanya rasa stroberi?', '4/45', '2/21', '1/10', '1/9', '1/3', 'B', 'Jawaban: (B) 2/21
+Konsep soal dan materi:
+Pada pengambilan tanpa pengembalian, banyaknya permen dan total berkurang satu setelah pengambilan pertama.
+Penerapan di soal:
+P = 5/15 × 4/14
+P = 20/210 = 2/21', true),
+('5a3626bc-86d2-551e-a44e-a8544da651d9', 'PM', 181, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pengrajin kulit membuat tas (x buah) dan dompet (y buah). Setiap tas membutuhkan 1 lembar kulit dan 2 jam pengerjaan, sedangkan setiap dompet membutuhkan 1 lembar kulit dan 1 jam pengerjaan. Persediaan kulit 60 lembar dan waktu pengerjaan tersedia 80 jam. Keuntungan sebuah tas Rp70.000,00 dan sebuah dompet Rp50.000,00.
+
+Jika hanya tas yang diproduksi (tanpa dompet), banyak tas paling banyak yang dapat dibuat adalah…', '35', '40', '50', '60', '80', 'B', 'Jawaban: (B) 40
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Kendala:
+Kulit: 1x + 1y ≤ 60
+Waktu pengerjaan: 2x + 1y ≤ 80
+x ≥ 0, y ≥ 0
+Untuk y = 0: x ≤ 60/1 = 60 dan x ≤ 80/2 = 40.
+Kedua kendala harus terpenuhi, sehingga x paling banyak 40.', true),
+('4ecd6c45-edb5-5e83-bfc7-adcafbf7b9f8', 'PM', 182, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pengrajin kulit membuat tas (x buah) dan dompet (y buah). Setiap tas membutuhkan 1 lembar kulit dan 2 jam pengerjaan, sedangkan setiap dompet membutuhkan 1 lembar kulit dan 1 jam pengerjaan. Persediaan kulit 60 lembar dan waktu pengerjaan tersedia 80 jam. Keuntungan sebuah tas Rp70.000,00 dan sebuah dompet Rp50.000,00.
+
+Titik potong kedua garis kendala (x menyatakan banyak tas dan y menyatakan banyak dompet) adalah…', '(15, 45)', '(40, 20)', '(20, 40)', '(25, 40)', '(20, 50)', 'C', 'Jawaban: (C) (20, 40)
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Selesaikan sistem persamaan:
+1x + 1y = 60 … (1)
+2x + 1y = 80 … (2)
+Eliminasi y: (1)×1 − (2)×1 → −1x = −20
+x = 20
+Substitusi ke (1): 1(20) + 1y = 60 → y = 40
+Titik potong = (20, 40).', true),
+('dc3f099f-644e-58ab-b56f-0417129b72be', 'PM', 183, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pengrajin kulit membuat tas (x buah) dan dompet (y buah). Setiap tas membutuhkan 1 lembar kulit dan 2 jam pengerjaan, sedangkan setiap dompet membutuhkan 1 lembar kulit dan 1 jam pengerjaan. Persediaan kulit 60 lembar dan waktu pengerjaan tersedia 80 jam. Keuntungan sebuah tas Rp70.000,00 dan sebuah dompet Rp50.000,00.
+
+Berapakah keuntungan maksimum yang dapat diperoleh?', 'Rp2.800.000,00', 'Rp3.000.000,00', 'Rp3.150.000,00', 'Rp3.400.000,00', 'Rp4.600.000,00', 'D', 'Jawaban: (D) Rp3.400.000,00
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Fungsi tujuan: f(x, y) = 70x + 50y (dalam ribu rupiah)
+Titik pojok daerah penyelesaian:
+(0, 0) → 70(0) + 50(0) = 0
+(40, 0) → 70(40) + 50(0) = 2800
+(0, 60) → 70(0) + 50(60) = 3000
+(20, 40) → 70(20) + 50(40) = 3400
+Nilai terbesar = 3400, jadi keuntungan maksimum = Rp3.400.000,00.', true),
+('c639af5d-e769-5053-829f-bdf8b46d025e', 'PM', 184, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Populasi rusa di sebuah pulau mula-mula 500 ekor. Populasi tersebut menjadi dua kali lipat setiap 4 tahun.
+
+Setelah berapa tahun jumlah rusa menjadi tepat 32.000 ekor?', '6', '20', '24', '26', '28', 'C', 'Jawaban: (C) 24
+Konsep soal dan materi:
+Pertumbuhan yang berlipat dua setiap T satuan waktu: N(t) = N₀ · 2^(t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+500 · 2^(t/4) = 32.000
+2^(t/4) = 64 = 2^(6)
+t/4 = 6
+t = 24 tahun', true),
+('de01466f-a749-549f-a382-36863a9edf98', 'PM', 185, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Populasi rusa di sebuah pulau mula-mula 500 ekor. Populasi tersebut menjadi dua kali lipat setiap 4 tahun.
+
+Berapakah selisih jumlah rusa setelah 8 tahun dan setelah 20 tahun?', '2.000 ekor', '14.000 ekor', '16.000 ekor', '18.000 ekor', '28.000 ekor', 'B', 'Jawaban: (B) 14.000 ekor
+Konsep soal dan materi:
+Pertumbuhan yang berlipat dua setiap T satuan waktu: N(t) = N₀ · 2^(t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+N(8) = 500 · 2^(2) = 2.000 ekor
+N(20) = 500 · 2^(5) = 16.000 ekor
+Selisih = 14.000 ekor', true),
+('8cb18d09-03b6-5436-8264-197ff9031a0c', 'PM', 186, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Populasi rusa di sebuah pulau mula-mula 500 ekor. Populasi tersebut menjadi dua kali lipat setiap 4 tahun.
+
+Jumlah rusa setelah 12 tahun adalah … % dari jumlah awalnya.', '300%', '400%', '800%', '900%', '1.600%', 'C', 'Jawaban: (C) 800%
+Konsep soal dan materi:
+Pertumbuhan yang berlipat dua setiap T satuan waktu: N(t) = N₀ · 2^(t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+t/T = 12/4 = 3
+N(12)/N₀ = 2^(3) = 8
+Persentase = 8 × 100% = 800%', true),
+('e8b2cf66-3a5d-5769-b7fa-865b9b4f453e', 'PM', 187, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Populasi rusa di sebuah pulau mula-mula 500 ekor. Populasi tersebut menjadi dua kali lipat setiap 4 tahun.
+
+Fungsi yang menyatakan jumlah rusa setelah t tahun adalah…', 'N(t) = 500 · (1/2)^(t/4)', 'N(t) = 500 · 2^(t/4)', 'N(t) = 500 · 2^(4t)', 'N(t) = 500 · 4^(t/2)', 'N(t) = 500 · 2^(t) / 4', 'B', 'Jawaban: (B) N(t) = 500 · 2^(t/4)
+Konsep soal dan materi:
+Pertumbuhan yang berlipat dua setiap T satuan waktu: N(t) = N₀ · 2^(t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+Jumlah menjadi 2 kali lipat setiap 4 tahun, sehingga faktor pengalinya 2^(t/4).
+Jadi N(t) = 500 · 2^(t/4).', true),
+('8d65940d-9faf-5bde-a0ee-39dd52f1cfba', 'PM', 188, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah mesin pabrik dibeli dengan harga Rp78.125.000,00. Setiap tahun, nilai mesin tersebut menyusut sehingga tinggal 80% dari nilai pada tahun sebelumnya.
+
+Perbandingan nilai mesin pada akhir tahun ke-5 dengan nilai mesin pada akhir tahun ke-2 adalah…', '125 : 64', '16 : 25', '12 : 15', '256 : 625', '64 : 125', 'E', 'Jawaban: (E) 64 : 125
+Konsep soal dan materi:
+Nilai mesin pada setiap tahun membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Perbandingan dua suku: Uq : Up = r^(q − p) : 1
+Penerapan di soal:
+Uq : Up = (4/5)³
+= 64/125
+Jadi perbandingannya 64 : 125.', true),
+('31ffcf45-e82a-5b95-aab4-f5643b89f20a', 'PM', 189, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 7 siswa putra dan 3 siswi putri sebagai calon peserta kegiatan.
+
+Sebuah kode peserta terdiri atas 2 huruf yang berbeda, dipilih dari huruf A, B, C, D, E, F, G, kemudian diikuti 2 angka (0–9) yang boleh berulang. Banyak kode yang dapat dibuat adalah…', '142', '2.100', '3.780', '4.200', '4.900', 'D', 'Jawaban: (D) 4.200
+Konsep soal dan materi:
+Aturan perkalian: jika tahap pertama memiliki n₁ cara dan tahap kedua n₂ cara, maka banyak cara seluruhnya n₁ × n₂.
+Huruf berbeda (urutan diperhatikan) → permutasi P(m, k).
+Penerapan di soal:
+Banyak susunan huruf = P(7, 2) = 42
+Banyak susunan angka = 10² = 100
+Banyak kode = 42 × 100 = 4.200', true),
+('a36e3ccd-2cab-5427-9b1e-3deb27ea54a1', 'PM', 190, '09. Program Linear, Populasi, Penyusutan & Pencacahan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 7 siswa putra dan 3 siswi putri sebagai calon peserta kegiatan.
+
+Dari seluruh calon peserta, akan dibentuk tim beranggotakan 3 orang yang terdiri atas tepat 2 siswi putri. Banyak tim yang dapat dibentuk adalah…', '10', '21', '42', '56', '120', 'B', 'Jawaban: (B) 21
+Konsep soal dan materi:
+Susunan anggota tim tidak memperhatikan urutan → kombinasi C(n, r) = n!/(r!(n − r)!).
+Penerapan di soal:
+Pilih 2 putri dari 3: C(3, 2) = 3
+Pilih 1 putra dari 7: C(7, 1) = 7
+Banyak tim = 3 × 7 = 21', true),
+('ce0c320b-fea5-5b2c-b98d-6aa2f49346fe', 'PM', 191, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah bus antarkota berangkat dari Kota X menuju Kota Y pukul 06.30 dengan kecepatan tetap 80 km/jam. Pada saat yang sama, sebuah mobil pribadi berangkat dari Kota Y menuju Kota X dengan kecepatan tetap 60 km/jam melalui jalur yang sama. Jarak Kota X dan Kota Y adalah 350 km.
+
+Sebuah mobil travel berangkat dari Kota X menuju Kota Y 1 jam setelah bus antarkota berangkat, melalui jalur yang sama dengan kecepatan tetap 120 km/jam. Dalam perjalanan pulang dari Kota Y ke Kota X, bus antarkota melaju dengan kecepatan tetap 48 km/jam.
+
+Bus antarkota dan mobil pribadi akan berpapasan setelah berjalan selama … jam.', '2,5', '2,6', '3', '3,5', '17,5', 'A', 'Jawaban: (A) 2,5
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Dua benda bergerak saling mendekat: kecepatan relatifnya adalah jumlah kedua kecepatan.
+Penerapan di soal:
+Kecepatan relatif = 80 + 60 = 140 km/jam
+Waktu = 350/140 = 2,5 jam', true),
+('48af1937-aa08-5ae4-8c6c-7476252cb15a', 'PM', 192, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah bus antarkota berangkat dari Kota X menuju Kota Y pukul 06.30 dengan kecepatan tetap 80 km/jam. Pada saat yang sama, sebuah mobil pribadi berangkat dari Kota Y menuju Kota X dengan kecepatan tetap 60 km/jam melalui jalur yang sama. Jarak Kota X dan Kota Y adalah 350 km.
+
+Sebuah mobil travel berangkat dari Kota X menuju Kota Y 1 jam setelah bus antarkota berangkat, melalui jalur yang sama dengan kecepatan tetap 120 km/jam. Dalam perjalanan pulang dari Kota Y ke Kota X, bus antarkota melaju dengan kecepatan tetap 48 km/jam.
+
+Saat berpapasan, bus antarkota telah menempuh jarak … km dari Kota X.', '150', '160', '175', '200', '220', 'D', 'Jawaban: (D) 200
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Penerapan di soal:
+Waktu berpapasan = 2,5 jam
+Jarak dari Kota X = 80 × 2,5 = 200 km', true),
+('f76e389b-4b38-5d1d-8fe7-6b58a9505b86', 'PM', 193, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah bus antarkota berangkat dari Kota X menuju Kota Y pukul 06.30 dengan kecepatan tetap 80 km/jam. Pada saat yang sama, sebuah mobil pribadi berangkat dari Kota Y menuju Kota X dengan kecepatan tetap 60 km/jam melalui jalur yang sama. Jarak Kota X dan Kota Y adalah 350 km.
+
+Sebuah mobil travel berangkat dari Kota X menuju Kota Y 1 jam setelah bus antarkota berangkat, melalui jalur yang sama dengan kecepatan tetap 120 km/jam. Dalam perjalanan pulang dari Kota Y ke Kota X, bus antarkota melaju dengan kecepatan tetap 48 km/jam.
+
+Pada pukul berapakah bus antarkota dan mobil pribadi berpapasan?', '08.00', '08.30', '09.00', '09.30', '10.00', 'C', 'Jawaban: (C) 09.00
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Penerapan di soal:
+Waktu berangkat = 06.30
+Lama perjalanan sampai berpapasan = 2,5 jam = 150 menit
+Pukul berpapasan = 06.30 + 2 jam 30 menit = 09.00', true),
+('fb8bdd23-4e65-52e3-a255-709322aedda1', 'PM', 194, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Ibu Sari membeli 3 kg apel dan 2 kg jeruk dengan membayar Rp130.000,00. Pada toko yang sama, Ibu Dewi membeli 1 kg apel dan 4 kg jeruk dengan membayar Rp110.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Berapakah harga 1 kg jeruk?', 'Rp19.000,00', 'Rp20.000,00', 'Rp21.000,00', 'Rp23.000,00', 'Rp30.000,00', 'B', 'Jawaban: (B) Rp20.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 kg apel dan y = harga 1 kg jeruk. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+3x + 2y = 130.000 … (1)
+1x + 4y = 110.000 … (2)
+Eliminasi y: (1)×4 dan (2)×2
+12x + 8y = 520.000
+2x + 8y = 220.000
+Kurangkan: 10x = 300.000
+x = 30.000
+Substitusi x = 30.000 ke (1): 3(30.000) + 2y = 130.000 → 2y = 40.000 → y = 20.000
+Jadi harga 1 kg jeruk = Rp20.000,00.', true),
+('84d799ae-aa05-5217-a691-48048e91cc54', 'PM', 195, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Ibu Sari membeli 3 kg apel dan 2 kg jeruk dengan membayar Rp130.000,00. Pada toko yang sama, Ibu Dewi membeli 1 kg apel dan 4 kg jeruk dengan membayar Rp110.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Berapakah total yang harus dibayar untuk membeli 2 kg apel dan 5 kg jeruk?', 'Rp140.000,00', 'Rp160.000,00', 'Rp161.000,00', 'Rp190.000,00', 'Rp210.000,00', 'B', 'Jawaban: (B) Rp160.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 kg apel dan y = harga 1 kg jeruk. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+Dari pembahasan sebelumnya: x = 30.000 dan y = 20.000.
+Total = 2(30.000) + 5(20.000)
+Total = 60.000 + 100.000 = Rp160.000,00', true),
+('4c00bcce-d18a-59b3-84eb-c089648a673a', 'PM', 196, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Ibu Sari membeli 3 kg apel dan 2 kg jeruk dengan membayar Rp130.000,00. Pada toko yang sama, Ibu Dewi membeli 1 kg apel dan 4 kg jeruk dengan membayar Rp110.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Selisih harga 1 kg apel dan 1 kg jeruk adalah…', 'Rp10.000,00', 'Rp11.000,00', 'Rp20.000,00', 'Rp30.000,00', 'Rp50.000,00', 'A', 'Jawaban: (A) Rp10.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 kg apel dan y = harga 1 kg jeruk. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+x = 30.000 dan y = 20.000
+Selisih = 30.000 − 20.000 = Rp10.000,00', true),
+('7db2e349-ed4a-5609-b839-0f6d406b500e', 'PM', 197, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Ibu Sari membeli 3 kg apel dan 2 kg jeruk dengan membayar Rp130.000,00. Pada toko yang sama, Ibu Dewi membeli 1 kg apel dan 4 kg jeruk dengan membayar Rp110.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Dengan uang Rp300.000,00, setelah membeli 4 kg apel, paling banyak berapa kg jeruk yang dapat dibeli dengan sisa uang tersebut?', '8', '9', '10', '11', '15', 'B', 'Jawaban: (B) 9
+Konsep soal dan materi:
+Misalkan x = harga 1 kg apel dan y = harga 1 kg jeruk. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+Biaya 4 kg apel = 4 × 30.000 = Rp120.000,00
+Sisa uang = 300.000 − 120.000 = Rp180.000,00
+Banyak jeruk ≤ 180.000/20.000 = 9
+Karena harus bilangan bulat, paling banyak 9.', true),
+('66534ad9-ac55-5d25-a596-449cdf7ddd8c', 'PM', 198, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Tabel berikut menunjukkan skor 20 peserta lomba cerdas cermat tingkat kota.
+
+Tabel (Skor | Banyak peserta):
+
+• 55 | 2
+
+• 65 | 4
+
+• 75 | 6
+
+• 85 | 5
+
+• 95 | 3
+
+Perhatikan pernyataan berikut!
+(1) Rata-rata skor peserta tersebut adalah 76,5.
+(2) Modus skor peserta tersebut adalah 85.
+(3) Median skor peserta tersebut adalah 75.
+Nilai kebenaran pernyataan (1), (2), (3) secara berurutan adalah…', 'B, S, B', 'S, S, B', 'S, S, S', 'B, S, S', 'S, B, S', 'A', 'Jawaban: (A) B, S, B
+Konsep soal dan materi:
+Periksa setiap pernyataan dengan menghitung rata-rata, modus, dan median dari tabel.
+Penerapan di soal:
+Pernyataan (1): rata-rata sebenarnya 76,5, maka pernyataan (1) benar.
+Pernyataan (2): modus sebenarnya 75, maka pernyataan (2) salah.
+Pernyataan (3): median sebenarnya 75, maka pernyataan (3) benar.', true),
+('2747f9b6-08fd-5f20-9fa6-db04688e4d42', 'PM', 199, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Butik Nusantara menjual sebuah tas ransel dengan harga normal Rp800.000,00. Pada akhir pekan, toko memberikan diskon 40% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 5% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp20.000.000,00 di sebuah bank dengan bunga 5% per tahun.
+
+Berapakah harga sebuah tas ransel setelah mendapat diskon 40% (sebelum PPN)?', 'Rp440.000,00', 'Rp456.000,00', 'Rp480.000,00', 'Rp760.000,00', 'Rp1.120.000,00', 'C', 'Jawaban: (C) Rp480.000,00
+Konsep soal dan materi:
+Harga setelah diskon d% = harga normal × (100 − d)%.
+Penerapan di soal:
+Harga = 800.000 × 60% = Rp480.000,00', true),
+('a8f2a3d8-9fc0-5305-8fa9-8efdbbb34a22', 'PM', 200, '10. Kecepatan Susul-Menyusul, SPLDV & Diskon', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Butik Nusantara menjual sebuah tas ransel dengan harga normal Rp800.000,00. Pada akhir pekan, toko memberikan diskon 40% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 5% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp20.000.000,00 di sebuah bank dengan bunga 5% per tahun.
+
+Berapakah harga sebuah tas ransel setelah mendapat kedua diskon (sebelum PPN)?', 'Rp288.000,00', 'Rp440.000,00', 'Rp456.000,00', 'Rp480.000,00', 'Rp722.000,00', 'C', 'Jawaban: (C) Rp456.000,00
+Konsep soal dan materi:
+Diskon bertingkat dihitung berurutan: diskon kedua diberikan dari harga setelah diskon pertama (bukan dijumlahkan).
+Penerapan di soal:
+Setelah diskon 40%: Rp480.000,00
+Setelah diskon 5%: 480.000 × 95% = Rp456.000,00', true),
+('e68bee41-c137-52c7-9d48-65ee25dc02b4', 'PM', 201, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah halaman gedung serbaguna berbentuk persegi panjang dengan panjang 60 m dan lebar 25 m. Di tengah halaman terdapat taman bundar dengan jari-jari 10 m. Seluruh tepi halaman akan dipagari dengan biaya Rp45.000,00 per meter.
+
+Berapakah luas seluruh area berbentuk persegi panjang tersebut (dalam m²)?', '85', '170', '750', '1.500', '1.560', 'D', 'Jawaban: (D) 1.500
+Konsep soal dan materi:
+Luas persegi panjang = panjang × lebar.
+Penerapan di soal:
+Luas = 60 × 25 = 1500 m²', true),
+('2494b519-7e2a-599e-94fa-77c793f85197', 'PM', 202, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah halaman gedung serbaguna berbentuk persegi panjang dengan panjang 60 m dan lebar 25 m. Di tengah halaman terdapat taman bundar dengan jari-jari 10 m. Seluruh tepi halaman akan dipagari dengan biaya Rp45.000,00 per meter.
+
+Luas area di luar lingkaran (area persegi panjang dikurangi lingkaran) adalah … m².', '1.500 − 10π', '1.500 − 100π', '1.500 − 400π', '1.500 − 20π', '1.500 + 100π', 'B', 'Jawaban: (B) 1.500 − 100π
+Konsep soal dan materi:
+Luas lingkaran = πr²
+Penerapan di soal:
+Luas lingkaran = π(10)² = 100π m²
+Luas di luar lingkaran = 1.500 − 100π m²', true),
+('908cb3ea-d9ab-576c-b840-1275f6674ae0', 'PM', 203, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Sebuah halaman gedung serbaguna berbentuk persegi panjang dengan panjang 60 m dan lebar 25 m. Di tengah halaman terdapat taman bundar dengan jari-jari 10 m. Seluruh tepi halaman akan dipagari dengan biaya Rp45.000,00 per meter.
+
+Keliling lingkaran tersebut adalah … m.', '40π', '100π', '10π', '200π', '20π', 'E', 'Jawaban: (E) 20π
+Konsep soal dan materi:
+Keliling lingkaran = 2πr
+Penerapan di soal:
+Keliling = 2π(10) = 20π m', true),
+('c34923d5-fddb-58ce-ae46-bb03e9c86dc1', 'PM', 204, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tumpukan batu bata disusun bertingkat. Tingkat paling bawah terdiri atas 40 batu bata, dan setiap tingkat di atasnya berisi 3 batu bata lebih sedikit daripada tingkat di bawahnya. Tumpukan tersebut terdiri atas 12 tingkat.
+
+Berapakah total banyak batu bata dari tingkat ke-1 sampai tingkat ke-12?', '84 batu bata', '275 batu bata', '282 batu bata', '286 batu bata', '564 batu bata', 'C', 'Jawaban: (C) 282 batu bata
+Konsep soal dan materi:
+Banyak batu bata pada setiap tingkat membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+a = 40 batu bata dan b = −3 batu bata
+U₁₂ = 7
+S₁₂ = 12/2 · (40 + 7)
+S₁₂ = 282', true),
+('e112fa13-d453-54b3-b3e7-588fbf753edb', 'PM', 205, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tumpukan batu bata disusun bertingkat. Tingkat paling bawah terdiri atas 40 batu bata, dan setiap tingkat di atasnya berisi 3 batu bata lebih sedikit daripada tingkat di bawahnya. Tumpukan tersebut terdiri atas 12 tingkat.
+
+Pada tingkat ke berapakah banyak batu bata mencapai tepat 19 batu bata?', '6', '7', '8', '9', '10', 'C', 'Jawaban: (C) 8
+Konsep soal dan materi:
+Banyak batu bata pada setiap tingkat membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+Uₙ = 19
+40 + (n − 1)(−3) = 19
+(n − 1)(−3) = −21
+n − 1 = 7
+n = 8', true),
+('47bb4699-2f4e-500d-93b7-c56d90df7090', 'PM', 206, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tumpukan batu bata disusun bertingkat. Tingkat paling bawah terdiri atas 40 batu bata, dan setiap tingkat di atasnya berisi 3 batu bata lebih sedikit daripada tingkat di bawahnya. Tumpukan tersebut terdiri atas 12 tingkat.
+
+Berapakah total banyak batu bata dari tingkat ke-4 sampai tingkat ke-8?', '94 batu bata', '125 batu bata', '159 batu bata', '170 batu bata', '236 batu bata', 'B', 'Jawaban: (B) 125 batu bata
+Konsep soal dan materi:
+Banyak batu bata pada setiap tingkat membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Jumlah suku ke-p sampai ke-q dapat dihitung dengan Sq − S(p−1).
+Penerapan di soal:
+S₈ = 8/2 · (2(40) + 7(−3)) = 236
+S₃ = 3/2 · (2(40) + 2(−3)) = 111
+S₈ − S₃ = 125', true),
+('10f754b7-4f10-580e-ab3f-b227e53c1edb', 'PM', 207, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tumpukan batu bata disusun bertingkat. Tingkat paling bawah terdiri atas 40 batu bata, dan setiap tingkat di atasnya berisi 3 batu bata lebih sedikit daripada tingkat di bawahnya. Tumpukan tersebut terdiri atas 12 tingkat.
+
+Jika pengurangan banyak batu bata pada setiap tingkat diubah menjadi 2 batu bata (nilai pada tingkat pertama tetap), berapakah total banyak batu bata dari tingkat ke-1 sampai tingkat ke-12?', '216 batu bata', '282 batu bata', '330 batu bata', '348 batu bata', '388 batu bata', 'D', 'Jawaban: (D) 348 batu bata
+Konsep soal dan materi:
+Banyak batu bata pada setiap tingkat membentuk barisan aritmetika dengan suku pertama a dan beda b.
+Uₙ = a + (n − 1)b
+Sₙ = n/2 · (2a + (n − 1)b)
+Penerapan di soal:
+a = 40 dan b = −2
+S₁₂ = 12/2 · (2(40) + 11(−2))
+S₁₂ = 6 · 58 = 348', true),
+('5d31e81e-bbe4-5069-b6d3-8eb213430c4f', 'PM', 208, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah keranjang berisi 15 bola yang identik kecuali warnanya, terdiri atas 7 bola oranye, 5 bola ungu, dan 3 bola abu-abu.
+
+Jika tiga bola diambil sekaligus, berapakah peluang terambilnya tiga bola dengan warna yang berbeda semuanya?', '3/91', '3/26', '3/13', '106/455', '9/13', 'C', 'Jawaban: (C) 3/13
+Konsep soal dan materi:
+Pengambilan sekaligus menggunakan kombinasi: n(S) = C(n, 3).
+Penerapan di soal:
+n(S) = C(15, 3) = 455
+n(E) = 7 × 5 × 3 = 105
+P = 105/455 = 3/13', true),
+('69a06085-5d80-55aa-ae58-2b4103b9b01b', 'PM', 209, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah usaha kopi kemasan menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x kemasan kopi dinyatakan oleh fungsi L(x) = −5x² + 80x − 140. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Berapakah laba bulanan jika terjual 5 kemasan kopi?', 'Rp100.000,00', 'Rp135.000,00', 'Rp160.000,00', 'Rp275.000,00', 'Rp400.000,00', 'B', 'Jawaban: (B) Rp135.000,00
+Konsep soal dan materi:
+Nilai fungsi diperoleh dengan mensubstitusikan nilai x ke dalam fungsi.
+Penerapan di soal:
+L(5) = −5(5)² + 80(5) − 140
+L(5) = -125 + 400 − 140 = 135
+Jadi laba = Rp135.000,00.', true),
+('098801ac-e1d3-5270-b2f5-61ef778d9450', 'PM', 210, '11. Geometri Halaman, Deret Bertingkat & Laba Kuadrat', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah usaha kopi kemasan menghitung bahwa laba bulanannya (dalam ribu rupiah) dari menjual x kemasan kopi dinyatakan oleh fungsi L(x) = −5x² + 80x − 140. Laba bernilai negatif berarti usaha mengalami kerugian.
+
+Agar laba bulanan maksimum, banyak kemasan kopi yang harus terjual adalah…', '7', '8', '13', '16', '80', 'B', 'Jawaban: (B) 8
+Konsep soal dan materi:
+Fungsi kuadrat f(x) = Ax² + Bx + C dengan A < 0 mencapai maksimum di x = −B/(2A).
+Penerapan di soal:
+x = −80/(2 × (−5)) = 8', true),
+('58043106-1a28-522d-a816-51ea69567f1a', 'PM', 211, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pasien menyuntikkan obat sebanyak 480 mg. Kadar obat dalam darah berkurang menjadi setengahnya setiap 6 jam (waktu paruh 6 jam).
+
+Berapakah jumlah obat setelah 24 jam?', '15 mg', '30 mg', '60 mg', '504 mg', '1.920 mg', 'B', 'Jawaban: (B) 30 mg
+Konsep soal dan materi:
+Peluruhan dengan waktu paruh T: N(t) = N₀ · (1/2)^(t/T) = N₀ · 2^(−t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+t/T = 24/6 = 4
+N(24) = 480 · 2^(−4) = 480 · 0,0625
+N(24) = 30 mg', true),
+('254a0a13-5b80-5369-a182-8dc870602b97', 'PM', 212, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pasien menyuntikkan obat sebanyak 480 mg. Kadar obat dalam darah berkurang menjadi setengahnya setiap 6 jam (waktu paruh 6 jam).
+
+Setelah berapa jam jumlah obat menjadi tepat 7,5 mg?', '6', '30', '36', '39', '42', 'C', 'Jawaban: (C) 36
+Konsep soal dan materi:
+Peluruhan dengan waktu paruh T: N(t) = N₀ · (1/2)^(t/T) = N₀ · 2^(−t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+480 · 2^(−t/6) = 7,5
+2^(−t/6) = 0,015625 = 2^(−6)
+t/6 = 6
+t = 36 jam', true),
+('3835858e-c865-5c01-889a-821ba9b801ab', 'PM', 213, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Seorang pasien menyuntikkan obat sebanyak 480 mg. Kadar obat dalam darah berkurang menjadi setengahnya setiap 6 jam (waktu paruh 6 jam).
+
+Berapakah selisih jumlah obat setelah 12 jam dan setelah 30 jam?', '15 mg', '105 mg', '120 mg', '135 mg', '210 mg', 'B', 'Jawaban: (B) 105 mg
+Konsep soal dan materi:
+Peluruhan dengan waktu paruh T: N(t) = N₀ · (1/2)^(t/T) = N₀ · 2^(−t/T).
+Pada soal ini, N₀ adalah jumlah awal dan t adalah waktu.
+Penerapan di soal:
+N(12) = 480 · 2^(−2) = 120 mg
+N(30) = 480 · 2^(−5) = 15 mg
+Selisih = 105 mg', true),
+('8810ee60-5943-5016-8f00-5d4033aa9234', 'PM', 214, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah bola dijatuhkan dari ketinggian 243 cm ke lantai. Setiap kali memantul, bola mencapai ketinggian 2/3 dari ketinggian pantulan sebelumnya.
+
+Pada akhir pantulan ke berapakah tinggi bola mencapai tepat 72 cm?', '1', '2', '3', '4', '5', 'C', 'Jawaban: (C) 3
+Konsep soal dan materi:
+Tinggi bola pada setiap pantulan membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+243 · (2/3)ⁿ = 72
+(2/3)ⁿ = 72/243 = 8/27
+Karena (2/3)³ = 8/27, maka n = 3.', true),
+('1af28a4b-a5c7-5de2-9163-6390610eef56', 'PM', 215, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah bola dijatuhkan dari ketinggian 243 cm ke lantai. Setiap kali memantul, bola mencapai ketinggian 2/3 dari ketinggian pantulan sebelumnya.
+
+Berapakah selisih tinggi bola pada akhir pantulan ke-2 dan akhir pantulan ke-3?', '24 cm', '36 cm', '72 cm', '108 cm', '180 cm', 'B', 'Jawaban: (B) 36 cm
+Konsep soal dan materi:
+Tinggi bola pada setiap pantulan membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+a = 243 dan r = 2/3
+U₂ = 108
+U₃ = 72
+Selisih = 36', true),
+('5d6f8137-51cb-595a-b796-2adf4b5f7e18', 'PM', 216, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah bola dijatuhkan dari ketinggian 243 cm ke lantai. Setiap kali memantul, bola mencapai ketinggian 2/3 dari ketinggian pantulan sebelumnya.
+
+Jika tinggi bola pada akhir pantulan ke-1 sampai akhir pantulan ke-4 dijumlahkan, berapakah hasilnya?', '48 cm', '342 cm', '390 cm', '422 cm', '633 cm', 'C', 'Jawaban: (C) 390 cm
+Konsep soal dan materi:
+Tinggi bola pada setiap pantulan membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Penerapan di soal:
+a = 243 dan r = 2/3
+Suku-sukunya: 162 + 108 + 72 + 48
+Jumlah = 390', true),
+('5076f42f-3d8d-5d9a-a7fa-07a0f30ffbac', 'PM', 217, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Sebuah bola dijatuhkan dari ketinggian 243 cm ke lantai. Setiap kali memantul, bola mencapai ketinggian 2/3 dari ketinggian pantulan sebelumnya.
+
+Perbandingan tinggi bola pada akhir pantulan ke-4 dengan tinggi bola pada akhir pantulan ke-1 adalah…', '4 : 9', '16 : 81', '8 : 27', '27 : 8', '6 : 9', 'C', 'Jawaban: (C) 8 : 27
+Konsep soal dan materi:
+Tinggi bola pada setiap pantulan membentuk barisan geometri dengan nilai awal a dan rasio r.
+Uₙ = a · rⁿ
+Sₙ = a · r · (1 − rⁿ)/(1 − r) untuk penjumlahan suku ke-1 sampai ke-n.
+Perbandingan dua suku: Uq : Up = r^(q − p) : 1
+Penerapan di soal:
+Uq : Up = (2/3)³
+= 8/27
+Jadi perbandingannya 8 : 27.', true),
+('bcb8f3e2-8bfb-5fb9-86e4-4b85b1d74b84', 'PM', 218, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Sebuah sekolah mengadakan beberapa kegiatan yang melibatkan penyusunan kode, panitia, dan tempat duduk. Tersedia 8 siswa putra dan 4 siswi putri sebagai calon peserta kegiatan.
+
+Dari seluruh calon peserta, akan dibentuk tim beranggotakan 5 orang yang paling sedikit memuat 1 siswi putri. Banyak tim yang dapat dibentuk adalah…', '56', '735', '736', '792', '1.320', 'C', 'Jawaban: (C) 736
+Konsep soal dan materi:
+"Paling sedikit 1" dapat dihitung dengan komplemen: (semua kemungkinan) − (tidak ada yang memenuhi syarat).
+Penerapan di soal:
+Semua tim: C(12, 5) = 792
+Tim tanpa putri (semua putra): C(8, 5) = 56
+Banyak tim = 792 − 56 = 736', true),
+('8c2b161a-78fc-5d6f-9b06-0333244d2c39', 'PM', 219, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Seorang tukang kayu membuat kursi (x buah) dan meja (y buah). Setiap kursi membutuhkan 2 lembar papan dan 1 jam pengerjaan, sedangkan setiap meja membutuhkan 1 lembar papan dan 3 jam pengerjaan. Persediaan papan 50 lembar dan waktu pengerjaan tersedia 75 jam. Keuntungan sebuah kursi Rp60.000,00 dan sebuah meja Rp80.000,00.
+
+Jika hanya kursi yang diproduksi (tanpa meja), banyak kursi paling banyak yang dapat dibuat adalah…', '20', '25', '35', '50', '75', 'B', 'Jawaban: (B) 25
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Kendala:
+Papan: 2x + 1y ≤ 50
+Waktu pengerjaan: 1x + 3y ≤ 75
+x ≥ 0, y ≥ 0
+Untuk y = 0: x ≤ 50/2 = 25 dan x ≤ 75/1 = 75.
+Kedua kendala harus terpenuhi, sehingga x paling banyak 25.', true),
+('264e5e3f-08fb-5353-a62a-c894970f46e9', 'PM', 220, '12. Peluruhan Waktu Paruh, Deret Pantulan & Pencacahan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Seorang tukang kayu membuat kursi (x buah) dan meja (y buah). Setiap kursi membutuhkan 2 lembar papan dan 1 jam pengerjaan, sedangkan setiap meja membutuhkan 1 lembar papan dan 3 jam pengerjaan. Persediaan papan 50 lembar dan waktu pengerjaan tersedia 75 jam. Keuntungan sebuah kursi Rp60.000,00 dan sebuah meja Rp80.000,00.
+
+Titik potong kedua garis kendala (x menyatakan banyak kursi dan y menyatakan banyak meja) adalah…', '(20, 15)', '(15, 20)', '(15, 30)', '(10, 25)', '(20, 20)', 'B', 'Jawaban: (B) (15, 20)
+Konsep soal dan materi:
+Model program linear: tentukan pertidaksamaan kendala dan fungsi tujuan, cari titik-titik pojok daerah penyelesaian, lalu bandingkan nilai fungsi tujuan pada tiap titik pojok.
+Penerapan di soal:
+Selesaikan sistem persamaan:
+2x + 1y = 50 … (1)
+1x + 3y = 75 … (2)
+Eliminasi y: (1)×3 − (2)×1 → 5x = 75
+x = 15
+Substitusi ke (1): 2(15) + 1y = 50 → y = 20
+Titik potong = (15, 20).', true),
+('58a413f8-91f4-5997-a3d5-77cf2e0e936b', 'PM', 221, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Raka membeli 2 mangkuk bakso dan 3 es teh dengan membayar Rp45.000,00. Pada toko yang sama, Sinta membeli 5 mangkuk bakso dan 2 es teh dengan membayar Rp85.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Berapakah harga 1 mangkuk bakso?', 'Rp5.000,00', 'Rp14.000,00', 'Rp15.000,00', 'Rp16.000,00', 'Rp18.000,00', 'C', 'Jawaban: (C) Rp15.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 mangkuk bakso dan y = harga 1 es teh. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+2x + 3y = 45.000 … (1)
+5x + 2y = 85.000 … (2)
+Eliminasi y: (1)×2 dan (2)×3
+4x + 6y = 90.000
+15x + 6y = 255.000
+Kurangkan: −11x = −165.000
+x = 15.000
+Jadi harga 1 mangkuk bakso = Rp15.000,00.', true),
+('4787d9c3-bdb4-55e3-9ba6-8461170891f4', 'PM', 222, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Raka membeli 2 mangkuk bakso dan 3 es teh dengan membayar Rp45.000,00. Pada toko yang sama, Sinta membeli 5 mangkuk bakso dan 2 es teh dengan membayar Rp85.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Berapakah harga 1 es teh?', 'Rp4.000,00', 'Rp5.000,00', 'Rp6.000,00', 'Rp8.000,00', 'Rp15.000,00', 'B', 'Jawaban: (B) Rp5.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 mangkuk bakso dan y = harga 1 es teh. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+2x + 3y = 45.000 … (1)
+5x + 2y = 85.000 … (2)
+Eliminasi y: (1)×2 dan (2)×3
+4x + 6y = 90.000
+15x + 6y = 255.000
+Kurangkan: −11x = −165.000
+x = 15.000
+Substitusi x = 15.000 ke (1): 2(15.000) + 3y = 45.000 → 3y = 15.000 → y = 5.000
+Jadi harga 1 es teh = Rp5.000,00.', true),
+('eb967f5a-160b-5034-8c52-ba1ba4fddda8', 'PM', 223, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Mudah', 'Teks 1 untuk soal nomor 1 – 5.
+
+Raka membeli 2 mangkuk bakso dan 3 es teh dengan membayar Rp45.000,00. Pada toko yang sama, Sinta membeli 5 mangkuk bakso dan 2 es teh dengan membayar Rp85.000,00. Harga satuan setiap barang sama untuk semua pembeli.
+
+Berapakah total yang harus dibayar untuk membeli 3 mangkuk bakso dan 4 es teh?', 'Rp60.000,00', 'Rp65.000,00', 'Rp75.000,00', 'Rp80.000,00', 'Rp105.000,00', 'B', 'Jawaban: (B) Rp65.000,00
+Konsep soal dan materi:
+Misalkan x = harga 1 mangkuk bakso dan y = harga 1 es teh. Permasalahan dimodelkan sebagai sistem persamaan linear dua variabel (SPLDV) lalu diselesaikan dengan eliminasi/substitusi.
+Penerapan di soal:
+Dari pembahasan sebelumnya: x = 15.000 dan y = 5.000.
+Total = 3(15.000) + 4(5.000)
+Total = 45.000 + 20.000 = Rp65.000,00', true),
+('230d19ee-1477-5730-8d7a-f686f5ade4c1', 'PM', 224, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tabel berikut menunjukkan banyak pengunjung perpustakaan daerah per hari selama 20 hari.
+
+Tabel (Banyak pengunjung | Banyak hari):
+
+• 20 | 4
+
+• 30 | 3
+
+• 40 | 6
+
+• 50 | 5
+
+• 60 | 2
+
+Berapakah median banyak pengunjung per hari?', '30', '39', '40', '50', '60', 'C', 'Jawaban: (C) 40
+Konsep soal dan materi:
+Median adalah nilai tengah data yang telah terurut. Untuk n genap, median = rata-rata data ke-n/2 dan ke-(n/2 + 1).
+Penerapan di soal:
+Banyak data n = 20, sehingga median adalah rata-rata data ke-10 dan ke-11.
+Frekuensi kumulatif → 20: 4; 30: 7; 40: 13; 50: 18; 60: 20
+Data ke-10 = 40 dan data ke-11 = 40
+Median = (40 + 40)/2 = 40', true),
+('72fa1b4c-93d4-5693-bc59-4dc7afc3af78', 'PM', 225, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tabel berikut menunjukkan banyak pengunjung perpustakaan daerah per hari selama 20 hari.
+
+Tabel (Banyak pengunjung | Banyak hari):
+
+• 20 | 4
+
+• 30 | 3
+
+• 40 | 6
+
+• 50 | 5
+
+• 60 | 2
+
+Berapakah modus banyak pengunjung per hari?', '6', '20', '30', '40', '50', 'D', 'Jawaban: (D) 40
+Konsep soal dan materi:
+Modus adalah nilai yang paling sering muncul (frekuensi terbesar).
+Penerapan di soal:
+Frekuensi terbesar adalah 6, yaitu pada banyak pengunjung 40.
+Jadi modusnya 40.', true),
+('26e6afac-7b9f-5714-aeea-81eac4f22d2a', 'PM', 226, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tabel berikut menunjukkan banyak pengunjung perpustakaan daerah per hari selama 20 hari.
+
+Tabel (Banyak pengunjung | Banyak hari):
+
+• 20 | 4
+
+• 30 | 3
+
+• 40 | 6
+
+• 50 | 5
+
+• 60 | 2
+
+Berapa banyak hari dengan pengunjung lebih dari rata-rata?', '7', '12', '13', '14', '15', 'C', 'Jawaban: (C) 13
+Konsep soal dan materi:
+Bandingkan setiap nilai dengan rata-rata, lalu jumlahkan frekuensinya.
+Penerapan di soal:
+Rata-rata = 39.
+Nilai yang lebih dari 39: 40, 50, 60
+Banyaknya = 6 + 5 + 2 = 13 hari', true),
+('70de9ab3-97d6-56ae-83fd-cc12c94664e6', 'PM', 227, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Sedang', 'Teks 2 untuk soal nomor 6 – 10.
+
+Tabel berikut menunjukkan banyak pengunjung perpustakaan daerah per hari selama 20 hari.
+
+Tabel (Banyak pengunjung | Banyak hari):
+
+• 20 | 4
+
+• 30 | 3
+
+• 40 | 6
+
+• 50 | 5
+
+• 60 | 2
+
+Perhatikan pernyataan berikut!
+(1) Rata-rata banyak pengunjung per hari adalah 49.
+(2) Modus banyak pengunjung per hari adalah 50.
+(3) Median banyak pengunjung per hari adalah 40.
+Nilai kebenaran pernyataan (1), (2), (3) secara berurutan adalah…', 'B, B, B', 'S, B, B', 'S, S, B', 'B, S, B', 'B, B, S', 'C', 'Jawaban: (C) S, S, B
+Konsep soal dan materi:
+Periksa setiap pernyataan dengan menghitung rata-rata, modus, dan median dari tabel.
+Penerapan di soal:
+Pernyataan (1): rata-rata sebenarnya 39, maka pernyataan (1) salah.
+Pernyataan (2): modus sebenarnya 40, maka pernyataan (2) salah.
+Pernyataan (3): median sebenarnya 40, maka pernyataan (3) benar.', true),
+('69a05b24-8252-5d4c-adc0-a29c99007a33', 'PM', 228, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Sulit', 'Teks 3 untuk soal nomor 11 – 15.
+
+Toko Peralatan Rumah Jaya menjual sebuah mesin cuci dengan harga normal Rp3.200.000,00. Pada akhir pekan, toko memberikan diskon 30% untuk semua barang, dan pembeli yang membayar dengan kartu tertentu mendapat diskon tambahan 20% dari harga setelah diskon pertama. Semua harga yang dibayarkan pembeli dikenai PPN sebesar 11%. Selain itu, pemilik toko menabung Rp12.500.000,00 di sebuah bank dengan bunga 6% per tahun.
+
+Selisih saldo tabungan jika dihitung dengan bunga majemuk dan bunga tunggal selama 2 tahun adalah…', 'Rp45.000,00', 'Rp90.000,00', 'Rp1.500.000,00', 'Rp1.545.000,00', 'Rp14.045.000,00', 'A', 'Jawaban: (A) Rp45.000,00
+Konsep soal dan materi:
+Bunga majemuk: Saldo = M · (1 + b)ⁿ, dengan bunga tahun berikutnya dihitung dari saldo sebelumnya.
+Penerapan di soal:
+Bunga majemuk 2 tahun: 12.500.000 × (1 + 6%)² = Rp14.045.000,00
+Bunga tunggal 2 tahun: 12.500.000 × (1 + 6% × 2) = Rp14.000.000,00
+Selisih = 14.045.000 − 14.000.000 = Rp45.000,00', true),
+('b69cab31-4f47-5c4e-bd0b-2807d86877ff', 'PM', 229, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah sepeda motor berangkat dari Desa K menuju Desa L pukul 08.15 dengan kecepatan tetap 45 km/jam. Pada saat yang sama, sebuah mobil berangkat dari Desa L menuju Desa K dengan kecepatan tetap 45 km/jam melalui jalur yang sama. Jarak Desa K dan Desa L adalah 270 km.
+
+Sebuah mobil patroli berangkat dari Desa K menuju Desa L 30 menit setelah sepeda motor berangkat, melalui jalur yang sama dengan kecepatan tetap 60 km/jam. Dalam perjalanan pulang dari Desa L ke Desa K, sepeda motor melaju dengan kecepatan tetap 36 km/jam.
+
+Sepeda motor dan mobil akan berpapasan setelah berjalan selama … jam.', '2', '3', '4', '5', '6', 'B', 'Jawaban: (B) 3
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Dua benda bergerak saling mendekat: kecepatan relatifnya adalah jumlah kedua kecepatan.
+Penerapan di soal:
+Kecepatan relatif = 45 + 45 = 90 km/jam
+Waktu = 270/90 = 3 jam', true),
+('c1ba24fc-4056-5d13-a02b-b5b9485fafd4', 'PM', 230, '13. SPLDV Terapan, Tabel Pengunjung, Diskon & Kecepatan', 'Sulit', 'Teks 4 untuk soal nomor 16 – 20.
+
+Sebuah sepeda motor berangkat dari Desa K menuju Desa L pukul 08.15 dengan kecepatan tetap 45 km/jam. Pada saat yang sama, sebuah mobil berangkat dari Desa L menuju Desa K dengan kecepatan tetap 45 km/jam melalui jalur yang sama. Jarak Desa K dan Desa L adalah 270 km.
+
+Sebuah mobil patroli berangkat dari Desa K menuju Desa L 30 menit setelah sepeda motor berangkat, melalui jalur yang sama dengan kecepatan tetap 60 km/jam. Dalam perjalanan pulang dari Desa L ke Desa K, sepeda motor melaju dengan kecepatan tetap 36 km/jam.
+
+Saat berpapasan, sepeda motor telah menempuh jarak … km dari Desa K.', '35', '135', '145', '155', '235', 'B', 'Jawaban: (B) 135
+Konsep soal dan materi:
+Kecepatan = jarak / waktu, sehingga jarak = kecepatan × waktu dan waktu = jarak / kecepatan.
+Penerapan di soal:
+Waktu berpapasan = 3 jam
+Jarak dari Desa K = 45 × 3 = 135 km', true),
 ('cbb2d67f-c612-5451-afdb-ba085ce11a8e', 'PBM', 101, '01. Kompilasi Pemahaman Bacaan & Menulis', 'Mudah', 'Teks 1 – Orangutan Tapanuli, Kera Besar yang Terancam Punah
 
 Bidang: Saintek (Biologi dan Konservasi)

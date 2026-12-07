@@ -92,10 +92,10 @@ export function LandingView() {
     PROGRAM_TABS.find((tab) => tab.id === activeProgramId) ?? PROGRAM_TABS[0];
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-white text-[var(--ink)]">
+    <div className="min-h-dvh overflow-x-clip bg-white text-[var(--ink)]">
       {/* Top Navbar (Logo Left | 4 Core Features Center | Coin & User/Auth Right) */}
       <nav className="sticky top-0 z-30 border-b border-[var(--border)] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] w-[min(1160px,92%)] items-center justify-between gap-3 lg:gap-4">
+        <div className="mx-auto flex h-[68px] w-[min(1160px,92%)] items-center justify-between gap-2 sm:h-[72px] sm:gap-3 lg:gap-4">
           <Link href="/" className="min-w-0 lg:shrink-0">
             <NassyLogo compact />
           </Link>
@@ -133,10 +133,10 @@ export function LandingView() {
                 <NavbarCoinPill balance={coinBalance} />
                 <Link
                   href="/dashboard"
-                  className="flex items-center gap-2 rounded-xl border border-[#dfe5ee] bg-white px-2.5 py-1.5 text-xs font-bold tracking-wide text-[var(--ink)] transition hover:border-[var(--blue)] sm:gap-2.5 sm:px-3.5 sm:py-2"
+                  className="flex min-h-11 items-center gap-2 rounded-xl border border-[#dfe5ee] bg-white px-2 py-1.5 text-xs font-bold tracking-wide text-[var(--ink)] transition hover:border-[var(--blue)] sm:gap-2.5 sm:px-3.5 sm:py-2"
                 >
                   <AvatarBadge name={currentUser.name} size="sm" />
-                  <span className="max-w-[76px] truncate uppercase sm:max-w-[110px]">
+                  <span className="hidden max-w-[68px] truncate uppercase min-[380px]:inline sm:max-w-[110px]">
                     {currentUser.name.trim().split(/\s+/)[0] ||
                       currentUser.name}
                   </span>
@@ -165,7 +165,7 @@ export function LandingView() {
               type="button"
               aria-label="Toggle menu navigasi"
               onClick={() => setMobileNavOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#dfe5ee] bg-white text-sm font-bold text-[var(--navy)] md:hidden"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#dfe5ee] bg-white text-sm font-bold text-[var(--navy)] md:hidden"
             >
               {mobileNavOpen ? "✕" : "☰"}
             </button>
@@ -173,33 +173,33 @@ export function LandingView() {
         </div>
 
         {mobileNavOpen ? (
-          <div className="border-t border-[var(--border)] bg-white px-4 py-4 md:hidden">
-            <div className="mx-auto flex w-[min(1160px,100%)] flex-col gap-1.5 text-sm font-semibold text-[var(--ink)]">
+          <div className="border-t border-[var(--border)] bg-white px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
+            <div className="mx-auto flex w-[min(1160px,100%)] flex-col gap-1 text-sm font-semibold text-[var(--ink)]">
               <Link
                 href="/bank-soal"
                 onClick={() => setMobileNavOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-[var(--blue-soft)]"
+                className="flex min-h-11 items-center rounded-xl px-3.5 py-2 hover:bg-[var(--blue-soft)]"
               >
                 Materi
               </Link>
               <Link
                 href="/tryout"
                 onClick={() => setMobileNavOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-[var(--blue-soft)]"
+                className="flex min-h-11 items-center rounded-xl px-3.5 py-2 hover:bg-[var(--blue-soft)]"
               >
                 Tryout
               </Link>
               <Link
                 href="/live-class"
                 onClick={() => setMobileNavOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-[var(--blue-soft)]"
+                className="flex min-h-11 items-center rounded-xl px-3.5 py-2 hover:bg-[var(--blue-soft)]"
               >
                 Live Class
               </Link>
               <Link
                 href="/komunitas"
                 onClick={() => setMobileNavOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-[var(--blue-soft)]"
+                className="flex min-h-11 items-center rounded-xl px-3.5 py-2 hover:bg-[var(--blue-soft)]"
               >
                 Komunitas
               </Link>
@@ -211,7 +211,7 @@ export function LandingView() {
                       setMobileNavOpen(false);
                       openAuthModal("login");
                     }}
-                    className="cursor-pointer rounded-lg border border-[var(--border)] bg-white py-2.5 text-xs font-bold text-[var(--navy)]"
+                    className="min-h-11 cursor-pointer rounded-xl border border-[var(--border)] bg-white py-2.5 text-xs font-bold text-[var(--navy)]"
                   >
                     Masuk
                   </button>
@@ -221,7 +221,7 @@ export function LandingView() {
                       setMobileNavOpen(false);
                       openAuthModal("register");
                     }}
-                    className="cursor-pointer rounded-lg bg-[var(--navy)] py-2.5 text-xs font-bold text-white"
+                    className="min-h-11 cursor-pointer rounded-xl bg-[var(--navy)] py-2.5 text-xs font-bold text-white"
                   >
                     Daftar Gratis
                   </button>

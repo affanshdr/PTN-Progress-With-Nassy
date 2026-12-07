@@ -1,8 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "katex/dist/katex.min.css";
 import { NassyProvider } from "@/components/frontend/NassyProvider";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",

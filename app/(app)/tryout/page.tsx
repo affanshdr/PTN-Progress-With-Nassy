@@ -142,15 +142,15 @@ export default function TryoutPage() {
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-[#bfd4ff] bg-gradient-to-r from-[#f4f8ff] via-white to-[#eef4ff] p-5 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-[var(--blue)] shadow-2xs">
-            Pola Soal Selalu Baru · 770 Bank Soal Tryout
+            Terpisah Per Subtes Sesuai UTBK Resmi · 900 Bank Soal Tryout
           </div>
           <h2 className="text-lg font-extrabold text-[var(--navy)]">
-            Tryout Acak Per Sub-Materi (Gratis)
+            Tryout Acak Resmi SNBT (Gratis)
           </h2>
           <p className="max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
-            Setiap sub-materi dipilih <strong>1 soal secara acak</strong> dari{" "}
-            770 soal khusus Tryout (terpisah dari 770 soal Latihan Kelas), jadi
-            pola dan kombinasi soalnya selalu berbeda di tiap percobaan.
+            Setiap subtes dipisah berurutan dengan timer dan kuota soal SNBT resmi
+            (<strong>PU 30m · PPU 15m · PBM 25m · PK 20m · LBI 42,5m · LBE 20m · PM 42,5m</strong>)
+            dan ditarik acak dari 900 bank soal Tryout.
           </p>
         </div>
         <Link

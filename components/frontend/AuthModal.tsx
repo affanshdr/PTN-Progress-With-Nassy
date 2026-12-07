@@ -159,14 +159,14 @@ export function AuthModal() {
         if (event.target === event.currentTarget) closeAuthModal();
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-[460px] overflow-auto rounded-2xl border border-[var(--border)] bg-white p-5 shadow-2xl sm:p-7">
+      <div className="max-h-[90dvh] w-full max-w-[460px] overflow-y-auto rounded-2xl border border-[var(--border)] bg-white p-5 shadow-2xl sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <NassyLogo compact />
           <button
             type="button"
             aria-label="Tutup dialog"
             onClick={closeAuthModal}
-            className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[var(--border)] bg-white text-lg leading-none text-[var(--muted)] transition hover:text-[var(--ink)]"
+            className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-[var(--border)] bg-white text-xl leading-none text-[var(--muted)] transition hover:text-[var(--ink)]"
           >
             ×
           </button>
@@ -207,7 +207,7 @@ export function AuthModal() {
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="Nama kamu"
-                className="w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)]"
+                className="min-h-11 w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
               />
             </div>
           ) : null}
@@ -246,12 +246,12 @@ export function AuthModal() {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Minimal 6 karakter"
-                className="w-full rounded-lg border border-[#dfe4ea] bg-white py-2.5 pr-16 pl-3.5 text-sm outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)]"
+                className="min-h-11 w-full rounded-lg border border-[#dfe4ea] bg-white py-2.5 pr-16 pl-3.5 text-base outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md px-2 py-1 text-xs font-bold text-[var(--muted)] hover:bg-[#f4f7fb] hover:text-[var(--navy)]"
+                className="absolute top-1/2 right-1.5 min-h-9 -translate-y-1/2 cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-bold text-[var(--muted)] hover:bg-[#f4f7fb] hover:text-[var(--navy)]"
               >
                 {showPassword ? "Tutup" : "Lihat"}
               </button>
@@ -271,7 +271,7 @@ export function AuthModal() {
                   id="reg-class"
                   value={className}
                   onChange={(event) => setClassName(event.target.value)}
-                  className="w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)]"
+                  className="min-h-11 w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
                 >
                   {CLASS_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -294,7 +294,7 @@ export function AuthModal() {
                     value={ptn}
                     onChange={(event) => setPtn(event.target.value)}
                     placeholder="Contoh: UI / ITB / UGM"
-                    className="w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)]"
+                    className="min-h-11 w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
                   />
                 </div>
 
@@ -310,7 +310,7 @@ export function AuthModal() {
                     value={major}
                     onChange={(event) => setMajor(event.target.value)}
                     placeholder="Contoh: Teknik Informatika"
-                    className="w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)]"
+                    className="min-h-11 w-full rounded-lg border border-[#dfe4ea] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[var(--blue)] focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
                   />
                 </div>
               </div>
@@ -320,7 +320,7 @@ export function AuthModal() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-1 cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-1 min-h-11 cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting
               ? "Memproses..."

@@ -72,7 +72,7 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
         if (event.target === event.currentTarget) closeProgressModal();
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-[500px] overflow-auto rounded-2xl border border-[#e5eaf1] bg-white p-5 shadow-2xl sm:p-7">
+      <div className="max-h-[90dvh] w-full max-w-[500px] overflow-y-auto rounded-2xl border border-[#e5eaf1] bg-white p-5 shadow-2xl sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
@@ -89,7 +89,7 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
             type="button"
             aria-label="Tutup dialog"
             onClick={closeProgressModal}
-            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#e5eaf1] bg-white text-base font-bold text-[var(--muted)] transition hover:bg-[#f5f8fc] hover:text-[var(--navy)]"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#e5eaf1] bg-white text-xl font-bold text-[var(--muted)] transition hover:bg-[#f5f8fc] hover:text-[var(--navy)]"
           >
             ×
           </button>
@@ -109,7 +109,7 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
               required
               value={date}
               onChange={(event) => setDate(event.target.value)}
-              className="w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)]"
+              className="min-h-11 w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-base outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
             />
           </div>
 
@@ -124,7 +124,7 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
               id="p-subtest"
               value={subtest}
               onChange={(event) => setSubtest(event.target.value)}
-              className="w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)]"
+              className="min-h-11 w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-base outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
             >
               {SUBTESTS.map((item) => (
                 <option key={item} value={item}>
@@ -147,7 +147,7 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
               value={progress}
               onChange={(event) => setProgress(event.target.value)}
               placeholder="Contoh: menyelesaikan 30 soal..."
-              className="min-h-[105px] w-full resize-y rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)]"
+              className="min-h-[105px] w-full resize-y rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-base outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
             />
           </div>
 
@@ -164,7 +164,7 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
               value={target}
               onChange={(event) => setTarget(event.target.value)}
               placeholder="Contoh: masih kesulitan soal cerita..."
-              className="min-h-[105px] w-full resize-y rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)]"
+              className="min-h-[105px] w-full resize-y rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-base outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
             />
           </div>
 
@@ -183,7 +183,7 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
               value={duration}
               onChange={(event) => setDuration(event.target.value)}
               placeholder="120"
-              className="w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)]"
+              className="min-h-11 w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-base outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
             />
           </div>
 
@@ -202,14 +202,14 @@ export function ProgressModal({ initialDate }: { initialDate: string }) {
                 const file = event.target.files?.[0];
                 setProofName(file ? file.name : "");
               }}
-              className="w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)]"
+              className="min-h-11 w-full rounded-lg border border-[#dce4ef] bg-[#f8fafd] px-3 py-2.5 text-base outline-none transition focus:border-[var(--blue)] focus:bg-white focus:ring-3 focus:ring-[var(--blue-soft)] sm:text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSaving}
-            className="mt-1 cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-1 min-h-11 cursor-pointer rounded-lg bg-[var(--navy)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--navy-deep)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSaving ? "Menyimpan..." : "Simpan Progres"}
           </button>
