@@ -219,9 +219,9 @@ export default function TryoutPage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[var(--blue-soft)] px-3 py-1 text-xs font-extrabold text-[var(--blue)]">
-                      Minggu #{item.week_number}
-                    </span>
+                    <h2 className="text-lg font-bold text-[var(--ink)]">
+                      Tryout Mingguan #{item.week_number}
+                    </h2>
 
                     {item.has_attempted ? (
                       <span className="rounded-full bg-[#ecfdf3] px-3 py-1 text-xs font-extrabold text-[#147a4b]">
@@ -245,13 +245,6 @@ export default function TryoutPage() {
                       </span>
                     )}
                   </div>
-
-                  <h2 className="mt-3 text-lg font-bold text-[var(--ink)]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-                    {item.description}
-                  </p>
 
                   <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#f8fafc] p-2.5 text-center sm:p-3">
                     <div>
@@ -352,7 +345,7 @@ export default function TryoutPage() {
               Konfirmasi Pendaftaran Tryout
             </h2>
             <p className="mt-1.5 text-sm text-[var(--muted)]">
-              {confirmTarget.title}
+              Tryout Mingguan #{confirmTarget.week_number}
             </p>
 
             <div className="mt-4 space-y-2 rounded-xl border border-[var(--border)] bg-[#f8fafc] p-4 text-sm">
