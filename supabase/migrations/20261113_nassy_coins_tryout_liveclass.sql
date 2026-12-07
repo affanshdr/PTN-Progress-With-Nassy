@@ -1053,7 +1053,7 @@ begin
       raise exception 'Paket coin tidak dikenal.';
   end case;
 
-  if p_payment_method not in ('QRIS', 'VA_BCA', 'VA_BRI', 'EWALLET_GOPAY', 'EWALLET_OVO') then
+  if p_payment_method not in ('TRANSFER_BSI', 'QRIS', 'VA_BCA', 'VA_BRI', 'EWALLET_GOPAY', 'EWALLET_OVO') then
     raise exception 'Metode pembayaran tidak valid.';
   end if;
 

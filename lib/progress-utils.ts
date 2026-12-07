@@ -131,17 +131,70 @@ export const COIN_PACKAGES: readonly CoinPackageOption[] = [
   },
 ] as const;
 
+export const BSI_PAYMENT_INFO = {
+  bankName: "Bank Syariah Indonesia (BSI)",
+  shortBankName: "BSI",
+  accountNumber: "7270494573",
+  accountHolder: "Andrea Al-Fayed",
+  whatsappDisplay: "+62 822-2070-5131",
+  whatsappE164: "6282220705131",
+  logoPath: "/bsi-logo.svg",
+} as const;
+
 export const PAYMENT_METHODS: ReadonlyArray<{
   code: PaymentMethodCode;
   label: string;
   helper: string;
 }> = [
-  { code: "QRIS", label: "QRIS (Semua E-Wallet / M-Banking)", helper: "Scan QR instan" },
-  { code: "VA_BCA", label: "BCA Virtual Account", helper: "Verifikasi otomatis" },
-  { code: "VA_BRI", label: "BRI Virtual Account", helper: "Verifikasi otomatis" },
-  { code: "EWALLET_GOPAY", label: "GoPay", helper: "Checkout aplikasi Gojek" },
-  { code: "EWALLET_OVO", label: "OVO", helper: "Push notif ke aplikasi OVO" },
+  {
+    code: "TRANSFER_BSI",
+    label: "Transfer Bank BSI",
+    helper: `${BSI_PAYMENT_INFO.accountNumber} a.n. ${BSI_PAYMENT_INFO.accountHolder}`,
+  },
 ] as const;
+
+export function formatPaymentMethodLabel(method: string): string {
+  switch (method) {
+    case "TRANSFER_BSI":
+      return "Transfer Bank BSI";
+    case "QRIS":
+      return "QRIS";
+    case "VA_BCA":
+      return "BCA Virtual Account";
+    case "VA_BRI":
+      return "BRI Virtual Account";
+    case "EWALLET_GOPAY":
+      return "GoPay";
+    case "EWALLET_OVO":
+      return "OVO";
+    default:
+      return method;
+  }
+}
+
+export function buildBsiWhatsappUrl(params: {
+  orderCode: string;
+  packageName: string;
+  coins: number;
+  priceIdr: number;
+  userName?: string;
+  userEmail?: string;
+}): string {
+  const lines = [
+    "Halo Kak Andrea, saya ingin mengirim bukti transfer Top-Up Coin PTN Progress with Nassy:",
+    "",
+    `• Kode Order: ${params.orderCode}`,
+    params.userName ? `• Nama Akun: ${params.userName}` : null,
+    params.userEmail ? `• Email Akun: ${params.userEmail}` : null,
+    `• Paket: ${params.packageName} (${params.coins} Coin)`,
+    `• Nominal Transfer: ${formatIdr(params.priceIdr)}`,
+    `• Tujuan Rekening: BSI ${BSI_PAYMENT_INFO.accountNumber}`,
+    "",
+    "Berikut saya lampirkan bukti transfernya. Mohon bantuannya untuk verifikasi Coin, terima kasih!",
+  ].filter((line): line is string => line !== null);
+
+  return `https://wa.me/${BSI_PAYMENT_INFO.whatsappE164}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 function toLocalIsoDate(date: Date): string {
   const year = date.getFullYear();

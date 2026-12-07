@@ -16,6 +16,7 @@ import {
 } from "@/lib/supabase/client";
 import { isMissingSchemaError } from "@/lib/supabase/errors";
 import type {
+  CoinPackageOption,
   CoinTopupOrder,
   CoinTransaction,
   Profile,
@@ -54,7 +55,7 @@ interface NassyContextValue {
   toggleAuthModalMode: () => void;
   openProgressModal: () => void;
   closeProgressModal: () => void;
-  openTopupModal: () => void;
+  openTopupModal: (packageId?: CoinPackageOption["id"] | unknown) => void;
   closeTopupModal: () => void;
   refreshData: () => Promise<void>;
   refreshWallet: () => Promise<void>;
@@ -87,6 +88,9 @@ export function NassyProvider({ children }: { children: ReactNode }) {
   const [authModalMode, setAuthModalMode] = useState<AuthModalMode>(null);
   const [isProgressModalOpen, setIsProgressModalOpen] = useState(false);
   const [isTopupModalOpen, setIsTopupModalOpen] = useState(false);
+  const [topupInitialPackageId, setTopupInitialPackageId] = useState<
+    CoinPackageOption["id"] | undefined
+  >(undefined);
   const [progressInitialDate, setProgressInitialDate] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -263,12 +267,26 @@ export function NassyProvider({ children }: { children: ReactNode }) {
     setIsProgressModalOpen(false);
   }, []);
 
-  const openTopupModal = useCallback(() => {
-    setIsTopupModalOpen(true);
-  }, []);
+  const openTopupModal = useCallback(
+    (packageId?: CoinPackageOption["id"] | unknown) => {
+      if (
+        packageId === "starter" ||
+        packageId === "pejuang" ||
+        packageId === "intensif" ||
+        packageId === "juara"
+      ) {
+        setTopupInitialPackageId(packageId);
+      } else {
+        setTopupInitialPackageId(undefined);
+      }
+      setIsTopupModalOpen(true);
+    },
+    [],
+  );
 
   const closeTopupModal = useCallback(() => {
     setIsTopupModalOpen(false);
+    setTopupInitialPackageId(undefined);
   }, []);
 
   const logout = useCallback(async () => {
@@ -325,6 +343,7 @@ export function NassyProvider({ children }: { children: ReactNode }) {
       {isTopupModalOpen ? (
         <TopupGatewayModal
           isOpen={isTopupModalOpen}
+          initialPackageId={topupInitialPackageId}
           onClose={closeTopupModal}
         />
       ) : null}

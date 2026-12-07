@@ -164,6 +164,7 @@ export interface CoinTransaction {
 }
 
 export type PaymentMethodCode =
+  | "TRANSFER_BSI"
   | "QRIS"
   | "VA_BCA"
   | "VA_BRI"

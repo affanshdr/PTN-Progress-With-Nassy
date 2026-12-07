@@ -1,11 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
+  BSI_PAYMENT_INFO,
   COIN_PACKAGES,
   COIN_PRICING,
   formatDateTimeId,
   formatIdr,
+  formatPaymentMethodLabel,
   getDaysRemaining,
   isLiveClassPassActive,
 } from "@/lib/progress-utils";
@@ -127,13 +130,51 @@ export default function CoinPage() {
               </div>
               <button
                 type="button"
-                onClick={openTopupModal}
+                onClick={() => openTopupModal(pkg.id)}
                 className="mt-4 w-full cursor-pointer rounded-lg border border-[#dce4ef] bg-white py-2 text-xs font-bold text-[var(--navy)] transition hover:border-[var(--blue)] hover:bg-[var(--blue-soft)] hover:text-[var(--blue)]"
               >
                 Pilih Paket
               </button>
             </div>
           ))}
+        </div>
+
+        {/* BSI Payment Info Banner */}
+        <div className="mt-5 flex flex-col justify-between gap-3.5 rounded-2xl border border-[#bfe6e4] bg-gradient-to-r from-[#f2fbfb] via-white to-[#fffdf7] p-4 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3.5 sm:items-center">
+            <div className="flex h-11 shrink-0 items-center rounded-xl border border-[#d9efee] bg-white px-3 shadow-2xs">
+              <Image
+                src={BSI_PAYMENT_INFO.logoPath}
+                alt={BSI_PAYMENT_INFO.bankName}
+                width={96}
+                height={27}
+                className="h-6 w-auto object-contain"
+              />
+            </div>
+            <div className="text-xs leading-relaxed text-[#475569]">
+              <div className="font-extrabold text-[var(--navy)]">
+                Pembayaran via Transfer Bank BSI
+              </div>
+              <div>
+                No. Rekening{" "}
+                <span className="font-mono font-bold text-[var(--ink)]">
+                  {BSI_PAYMENT_INFO.accountNumber}
+                </span>{" "}
+                (a.n. {BSI_PAYMENT_INFO.accountHolder}) · Kirim bukti transfer
+                ke WhatsApp{" "}
+                <span className="font-bold text-[var(--ink)]">
+                  {BSI_PAYMENT_INFO.whatsappDisplay}
+                </span>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => openTopupModal()}
+            className="shrink-0 cursor-pointer rounded-lg border border-[#00a39d]/30 bg-white px-3.5 py-2 text-xs font-bold text-[#007a75] transition hover:border-[#00a39d] hover:bg-[#e8f8f7]"
+          >
+            Buat Tagihan BSI →
+          </button>
         </div>
       </section>
 
@@ -155,18 +196,26 @@ export default function CoinPage() {
                   </div>
                   <div className="text-xs text-[var(--muted)]">
                     <span className="font-mono">{order.order_code}</span> ·{" "}
-                    {order.payment_method} · {formatDateTimeId(order.created_at)}
+                    {order.status === "pending"
+                      ? "Transfer Bank BSI"
+                      : formatPaymentMethodLabel(order.payment_method)}{" "}
+                    · {formatDateTimeId(order.created_at)}
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {order.status === "pending" ? (
-                    <button
-                      type="button"
-                      onClick={() => setPendingCheckoutOrder(order)}
-                      className="cursor-pointer rounded-lg bg-[var(--blue)] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[var(--blue-hover)]"
-                    >
-                      Lanjut Bayar
-                    </button>
+                    <>
+                      <span className="rounded-full bg-[#fef3c7] px-2.5 py-1 text-xs font-bold text-[#92400e]">
+                        Menunggu Verifikasi
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setPendingCheckoutOrder(order)}
+                        className="cursor-pointer rounded-lg bg-[var(--blue)] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[var(--blue-hover)]"
+                      >
+                        Lihat Rekening / Kirim Bukti
+                      </button>
+                    </>
                   ) : (
                     <span
                       className={`rounded-full px-2.5 py-1 text-xs font-bold ${
@@ -175,7 +224,13 @@ export default function CoinPage() {
                           : "bg-[#f1f5f9] text-[var(--muted)]"
                       }`}
                     >
-                      {order.status === "paid" ? "✓ Lunas" : order.status}
+                      {order.status === "paid"
+                        ? "✓ Lunas"
+                        : order.status === "cancelled"
+                          ? "Dibatalkan"
+                          : order.status === "expired"
+                            ? "Kedaluwarsa"
+                            : order.status}
                     </span>
                   )}
                 </div>
