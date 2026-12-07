@@ -21,6 +21,7 @@ import type {
 } from "@/lib/supabase/types";
 import { useNassy } from "@/components/frontend/NassyProvider";
 import { RichFormattedText } from "@/components/frontend/RichFormattedText";
+import { hasVisibleOption } from "@/lib/tryout-random";
 import {
   SubtestThumbnail,
   VerifiedBadgeIcon,
@@ -669,7 +670,7 @@ export function SubtestPracticeView() {
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Cari sub-materi atau subtes (mis. Tanda Baca, Konjungsi, Gagasan Pokok, Main Idea, Inference)..."
+                placeholder="Cari sub-materi atau subtes (mis. Silogisme, Frasa Sepola, Tanda Baca, Gagasan Pokok, Main Idea)..."
                 aria-label="Cari materi subtes"
                 className="w-full rounded-xl bg-white py-3.5 pr-11 pl-4 text-sm font-medium text-[var(--ink)] shadow-lg outline-none placeholder:text-[#98a2b3] focus:ring-4 focus:ring-white/25"
               />
@@ -1339,7 +1340,11 @@ export function SubtestPracticeView() {
                   />
 
                   <div className="mt-5 grid gap-2.5">
-                    {OPTION_KEYS.map((letter) => {
+                    {OPTION_KEYS.filter(
+                      (letter) =>
+                        letter !== "E" ||
+                        hasVisibleOption(getOptionText(activeQuestion, letter)),
+                    ).map((letter) => {
                       const isSelected = shownChoice === letter;
                       const isSubmitted = Boolean(activeSubmission);
                       const isCorrectKey =

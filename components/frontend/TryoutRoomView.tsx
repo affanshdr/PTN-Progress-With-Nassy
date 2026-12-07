@@ -18,6 +18,7 @@ import type {
 } from "@/lib/supabase/types";
 import { useNassy } from "@/components/frontend/NassyProvider";
 import { RichFormattedText } from "@/components/frontend/RichFormattedText";
+import { hasVisibleOption } from "@/lib/tryout-random";
 
 const OPTION_KEYS: readonly OptionLetter[] = ["A", "B", "C", "D", "E"];
 
@@ -493,7 +494,11 @@ export function TryoutRoomView({ tryoutId }: { tryoutId: string }) {
                   />
 
                   <div className="mt-3 grid gap-1.5 text-xs">
-                    {OPTION_KEYS.map((letter) => {
+                    {OPTION_KEYS.filter(
+                      (letter) =>
+                        letter !== "E" ||
+                        hasVisibleOption(getOptionText(item, letter)),
+                    ).map((letter) => {
                       const isKey = letter === item.correct_option;
                       const isPicked = letter === item.selected_option;
                       return (
@@ -643,7 +648,11 @@ export function TryoutRoomView({ tryoutId }: { tryoutId: string }) {
             />
 
             <div className="mt-5 grid gap-2.5">
-              {OPTION_KEYS.map((letter) => {
+              {OPTION_KEYS.filter(
+                (letter) =>
+                  letter !== "E" ||
+                  hasVisibleOption(getOptionText(currentQuestion, letter)),
+              ).map((letter) => {
                 const selected = currentAnswer === letter;
                 return (
                   <button

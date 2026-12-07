@@ -138,6 +138,29 @@ export default function TryoutPage() {
         }
       />
 
+      {/* Random Per-Subbab Tryout Simulator Card */}
+      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-[#bfd4ff] bg-gradient-to-r from-[#f4f8ff] via-white to-[#eef4ff] p-5 sm:flex-row sm:items-center">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-[var(--blue)] shadow-2xs">
+            Pola Soal Selalu Baru · 770 Bank Soal Tryout
+          </div>
+          <h2 className="text-lg font-extrabold text-[var(--navy)]">
+            Tryout Acak Per Sub-Materi (Gratis)
+          </h2>
+          <p className="max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+            Setiap sub-materi dipilih <strong>1 soal secara acak</strong> dari{" "}
+            770 soal khusus Tryout (terpisah dari 770 soal Latihan Kelas), jadi
+            pola dan kombinasi soalnya selalu berbeda di tiap percobaan.
+          </p>
+        </div>
+        <Link
+          href="/tryout/acak"
+          className="shrink-0 rounded-xl bg-[var(--navy)] px-5 py-3 text-center text-xs font-extrabold text-white transition hover:bg-[var(--blue)] sm:text-sm"
+        >
+          Mulai Tryout Acak →
+        </Link>
+      </section>
+
       {/* Skilvul-style Underlined Status Tabs */}
       <div className="flex flex-wrap items-center gap-6 border-b border-[var(--border)] px-1">
         {(
